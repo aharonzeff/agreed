@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests (pure logic) and smoke tests (stubbed Apps Script)
+        run: npm test
+      - name: No API keys or clasp files committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.clasp(rc)?\.json$'; then echo "clasp file committed"; exit 1; fi
+          if git grep -nE 'AIza[0-9A-Za-z_-]{35}' -- . ':!tests/*'; then echo "Possible Google API key committed"; exit 1; fi

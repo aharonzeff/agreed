@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Invite for Gmail: turn an agreed time into a calendar invite in one tap</title>
+<meta name="description" content="A free, open-source Gmail add-on. It reads the thread, finds the time you agreed on, and prefills a Google Calendar invite with everyone on the thread. Bring your own free Gemini key. No server, no sign-up.">
+<meta property="og:title" content="Meeting Invite for Gmail">
+<meta property="og:description" content="You agreed a time over email. Now send the invite in one tap.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Meeting Invite <small>free &amp; open source</small></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary small" href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Gmail add-on · works on your phone too</span>
+      <h1>You agreed on a time.<br><span class="grad">Now send the invite in one tap.</span></h1>
+      <p class="lead">"Tuesday at 2pm ET works!" ...and now you're copying dates, guessing time zones and pasting email addresses into Google Calendar. Meeting Invite reads the thread and hands you a ready-to-send invite.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install free in 5 minutes</a>
+        <a class="btn ghost" href="https://github.com/OWNER/meeting-invite-for-gmail">View on GitHub</a>
+      </div>
+      <p class="fine">Free and open source (MIT). No account, no server. Uses your own free Gemini key from Google.</p>
+    </div>
+    <div class="mock" aria-label="Illustration: an email thread and the invite card the add-on prefills">
+      <div class="mail">
+        <div class="from"><div class="avatar">SR</div><div><div class="who">Sam Rivera</div><div class="when">to me · 10:42 AM</div></div></div>
+        <p>Great talking! <mark>Monday 7/12 at 9:30</mark> or <mark>Tuesday at 2:00 PM ET</mark> both work for me. Bring Dana if you can.</p>
+        <p style="color:#94a3b8">— Sam | Austin, TX</p>
+      </div>
+      <div class="card" role="img" aria-label="Invite card: Meeting with Globex, Mon Dec 7, 9:30 AM Eastern, 30 minutes, Google Meet, guests Sam and Dana">
+        <div class="bar"><img src="assets/logo.svg" alt=""><div><b>Meeting Invite</b><br><span>Times offered: pick one, check, send</span></div></div>
+        <div class="body">
+          <span class="chip">✓ Mon 7 Dec · 9:30 AM</span> <span class="chip" style="background:#f1f5f9;color:#475569">Tue 8 Dec · 2:00 PM</span>
+          <div class="field"><label>Title</label><div>Meeting with Globex</div></div>
+          <div class="row2">
+            <div class="field"><label>Date</label><div>Mon, Dec 7</div></div>
+            <div class="field"><label>Time</label><div>9:30 AM</div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Time zone</label><div>New York</div></div>
+            <div class="field"><label>Length</label><div>30 min</div></div>
+          </div>
+          <div class="field"><label>Meeting type</label><div>Google Meet</div></div>
+          <div class="field"><label>Guests</label><div>sam@globex.com, dana@globex.com</div></div>
+        </div>
+        <div class="send">Send invite</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The last mile of scheduling is still manual</h2>
+    <p class="sub">Scheduling tools help you <em>find</em> a time. But when the time was agreed in a normal email thread, you're back to doing it by hand.</p>
+    <div class="problem">
+      <div class="pain"><div class="n">🗓️</div><h3>"7/12" means what?</h3><p>July 12 or December 7? Is "2pm" yours or theirs? One slip and someone shows up an hour early.</p></div>
+      <div class="pain"><div class="n">📋</div><h3>Copy, paste, repeat</h3><p>Open Calendar, type a title, set the date, time and zone, add every address from the thread, add a Meet link.</p></div>
+      <div class="pain"><div class="n">📱</div><h3>Worse on a phone</h3><p>Switching between the Gmail and Calendar apps to copy details is slow and fiddly, so invites get put off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, and nothing happens until you tap Send.</p>
+    <div class="steps">
+      <div class="step"><h3>Open the thread</h3><p>Open any email where a time was agreed or offered, on the web or in the Gmail app. Open the Meeting Invite panel.</p></div>
+      <div class="step"><h3>Check the prefilled invite</h3><p>Date, time and time zone worked out from the thread, guests from the thread, a sensible title. Several times offered? Tap one. Edit anything.</p></div>
+      <div class="step"><h3>Tap Send invite</h3><p>Google Calendar creates the event with a fresh Google Meet link (or your in-person location) and emails the invitations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything the invite needs, nothing it doesn't</h2>
+    <p class="sub">Built for the way people actually write times in email.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">🧠</div><h3>Understands real email</h3><p>"Monday 7/12 9:30", "tomorrow at 3", "2-3:30 ET", "next Thursday". It checks the weekday to settle US vs. day/month dates.</p></div>
+      <div class="feat"><div class="ic">🌍</div><h3>Time zones handled</h3><p>Uses an explicit zone if there is one, then clues like the sender's city. Defaults to your Google Calendar's zone and shows your local time.</p></div>
+      <div class="feat"><div class="ic">🎥</div><h3>Google Meet or in person</h3><p>Google Meet by default, with a brand-new link for every invite. Or choose In person and add the address.</p></div>
+      <div class="feat"><div class="ic">👥</div><h3>Right guests, no strangers</h3><p>Everyone on the thread, minus you and no-reply addresses. It never invents an address that isn't in the thread.</p></div>
+      <div class="feat"><div class="ic">🛡️</div><h3>No double-booking</h3><p>Warns if the meeting is already on your calendar, if the time moved later in the thread, or if the hour looks odd for you.</p></div>
+      <div class="feat"><div class="ic">📱</div><h3>Works on your phone</h3><p>Runs inside the Gmail apps for Android and iPhone. Same card, same one tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="control-panel">
+  <div class="wrap panel-grid">
+    <div>
+      <h2>A control panel that tells you what's going on</h2>
+      <p class="sub" style="margin-bottom:18px">Open it from the home card or the add-on's ⋮ menu. Built from simple cards, so it's easy to use on a phone.</p>
+      <ul class="ticks">
+        <li><b>Your account and version</b>, with a link to what's new.</li>
+        <li><b>Your Gemini key</b>, masked to the last 4 characters, with Change, Test and Remove, and whether it works, was rejected, or hit its limit.</li>
+        <li><b>Usage this month</b>: how many AI checks ran with your key.</li>
+        <li><b>Defaults</b>: meeting length, time zone (or follow your calendar), reminder, your organization's name for titles.</li>
+        <li><b>Help, privacy, report a problem, source code</b>, plus a Reset that asks before it deletes anything.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cp" role="img" aria-label="Illustration of the control panel card">
+        <div class="bar"><img src="assets/logo.svg" alt=""><b>Control panel · v1.0.0</b></div>
+        <div class="grp"><h4>Account</h4><div class="kv"><span>Signed in as</span><b>you@example.com</b></div><div class="kv"><span>Version</span><b>Meeting Invite v1.0.0</b></div></div>
+        <div class="grp"><h4>Gemini API key</h4><div class="kv"><span>Key</span><b>••••••••Kq9Z</b></div><div class="kv"><span>Status</span><b class="ok">✅ Works</b></div><div class="kv"><span>Model</span><b>gemini-3.5-flash-lite</b></div><div class="btns"><i>Change key</i><i>Test key</i><i>Remove key</i></div></div>
+        <div class="grp"><h4>Usage</h4><div class="kv"><span>AI checks this month</span><b>42</b></div></div>
+        <div class="grp"><h4>Defaults</h4><div class="kv"><span>Meeting length</span><b>30 min</b></div><div class="kv"><span>Time zone</span><b>Follow my calendar</b></div><div class="kv"><span>Reminder</span><b>Calendar default</b></div></div>
+        <div class="grp" style="border:0"><div class="btns"><i>Help</i><i>Privacy</i><i>Report a problem</i><i>Source code</i><i>Reset all settings…</i></div></div>
+      </div>
+      <div class="placeholder">Screenshot placeholder: control panel in Gmail<small>Replace with a real 1280×800 screenshot before launch</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install it free in about 5 minutes</h2>
+    <p class="sub">For now each person installs a private copy in their own Google account (no coding). A one-click Google Workspace Marketplace listing is planned once Google reviews the app.</p>
+    <div class="install">
+      <ol class="big">
+        <li><b><a href="https://github.com/OWNER/meeting-invite-for-gmail/blob/main/docs/INSTALL.md">Open the template project</a></b><span>Signed in to the Google account you use for Gmail.</span></li>
+        <li><b>Overview → Make a copy</b><span>Click ⓘ Overview in the left bar, then Make a copy at the top right. The copy is yours.</span></li>
+        <li><b>Deploy → Test deployments → Install</b><span>In your copy. Then click Done.</span></li>
+        <li><b>Open Gmail and approve</b><span>Refresh Gmail, open an email, click the Meeting Invite icon on the right. Google says "hasn't verified this app" because it's your own private copy: Advanced → Go to … → Allow.</span></li>
+        <li><b>Paste your free Gemini key</b><span>The setup card links to Google AI Studio. Create a key, paste it, tap Save &amp; test key. Done.</span></li>
+      </ol>
+      <div class="box">
+        <h3>Get the add-on</h3>
+        <p>The step-by-step guide with troubleshooting lives on GitHub, along with the source code.</p>
+        <p><a class="btn primary" href="https://github.com/OWNER/meeting-invite-for-gmail/blob/main/docs/INSTALL.md">Step-by-step install guide</a></p>
+        <p><a class="btn ghost" href="https://github.com/OWNER/meeting-invite-for-gmail">Source code on GitHub</a></p>
+        <p class="fine">Developer? Install with clasp:</p>
+<pre><code>git clone https://github.com/OWNER/meeting-invite-for-gmail
+cd meeting-invite-for-gmail
+clasp create --type standalone --rootDir src
+clasp push</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="privacy">
+  <div class="wrap">
+    <h2>Your email stays between you and Google</h2>
+    <p class="sub">There's no Meeting Invite server. The add-on runs in your own Google account and talks to Google's Gemini AI with your own key.</p>
+    <div class="flow" aria-label="Data flow">
+      <span>Your Gmail thread</span><em>→</em><span>Your Google account</span><em>→</em><span>Google's Gemini API (your key)</span><em>·</em><span class="no">Author's server</span>
+    </div>
+    <div class="privacy">
+      <div class="pain"><h3>Nothing goes to us</h3><p>No account, no tracking, no analytics. The author never sees your email, calendar, key or usage.</p></div>
+      <div class="pain"><h3>Only the open thread</h3><p>Google's add-on permission lets it read only the thread you have open. It can't read other mail or send email.</p></div>
+      <div class="pain"><h3>Free key vs. billing</h3><p>On Google's free tier, Google may use what's sent to improve its products and you may see "busy" errors. Turn on billing for your key and Google doesn't use it for that, with higher limits.</p></div>
+    </div>
+    <p style="margin-top:22px"><a href="privacy.html">Read the full privacy policy →</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>What does it cost?</summary><p>The add-on is free and open source. It uses Google's Gemini AI with your own key. On Google's free tier that costs nothing (with daily and per-minute limits). If you turn on billing for your key, a check costs a fraction of a cent, roughly $1–2 a month for someone who opens about 30 threads every workday. That's an estimate; Google bills you directly.</p></details>
+    <details><summary>How do I get a free Gemini key? Do I need a paid plan?</summary><p>No paid plan needed. Go to <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, sign in with any Google account, click Create API key and copy it. The add-on's setup card links straight there and has a Test key button. Google's terms say the Gemini API is for people 18 and over.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. After the one-time install on a computer, it shows up in the Gmail app on Android and iPhone: open a thread, scroll to the bottom and tap the Meeting Invite icon.</p></details>
+    <details><summary>Does it work with Google Workspace (work or school) accounts?</summary><p>Yes, unless your admin blocks it. Some organizations restrict unreviewed apps or Apps Script. If you see a "blocked" message, ask your admin to allow it, or use a personal Gmail account. Many companies also need billing turned on for the Gemini key so email isn't used by Google to improve its products.</p></details>
+    <details><summary>Can I set up an in-person meeting?</summary><p>Yes. Choose "In person" as the meeting type and enter the address or place; it goes on the calendar event and no video link is added. If the thread mentions a café or office, the location is often prefilled for you.</p></details>
+    <details><summary>Is every Google Meet link new?</summary><p>Yes. Each invite creates its own Calendar event with its own new Meet link.</p></details>
+    <details><summary>The thread mentions Zoom or Teams. What happens?</summary><p>The add-on creates Google Meet links. If the thread mentions another video tool it tells you, so you can switch to In person or paste your own link into the description.</p></details>
+    <details><summary>Why does Google say the app "hasn't verified" it?</summary><p>Because you installed your own private copy, which Google hasn't reviewed. That's normal for personal Apps Script projects. The code is open source, so you or anyone can check it. A verified Google Workspace Marketplace listing is planned.</p></details>
+    <details><summary>Will it send anything without asking me?</summary><p>No. Nothing is created until you tap Send invite. The add-on never sends email itself; Google Calendar sends the invitations for the event you created.</p></details>
+    <details><summary>What if Gemini is busy or my key hits its limit?</summary><p>You'll see a plain message ("Gemini is busy, tap Re-check" or "usage limit reached") and you can still fill in the invite by hand. Free keys are busier; billing raises the limits.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Meeting Invite contributors · <a href="https://github.com/OWNER/meeting-invite-for-gmail/blob/main/LICENSE">MIT License</a></div>
+    <div><a href="privacy.html">Privacy</a> · <a href="https://github.com/OWNER/meeting-invite-for-gmail">GitHub</a> · <a href="https://github.com/OWNER/meeting-invite-for-gmail/issues">Report a problem</a></div>
+    <div style="flex-basis:100%">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet and Gemini are trademarks of Google LLC.</div>
+  </div>
+</footer>
+</body>
+</html>

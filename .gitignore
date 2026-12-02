@@ -1,0 +1,24 @@
+# clasp: your project id and credentials never belong in git
+.clasp.json
+.clasprc.json
+**/.clasprc.json
+creds.json
+client_secret*.json
+
+# keys and local secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+**/*apikey*
+**/*api_key*
+
+# Node / OS noise
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# local screenshots of the site (regenerate: python3 scripts/screenshot-site.py)
+screenshots-site/
