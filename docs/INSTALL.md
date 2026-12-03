@@ -1,4 +1,4 @@
-# Install Meeting Invite (no coding)
+# Install Agreed (no coding)
 
 Time: about 5 minutes, on a computer (Chrome, Edge, Firefox or Safari). After that it also works in the
 Gmail app on your phone. You need a Google account and a Gemini API key, free or paid (step 5 shows how and what the difference is).
@@ -15,7 +15,7 @@ is the fallback: it gives the same result without opening anyone else's project.
 ## Option A: copy the template (recommended)
 
 **1. Open the template project.**
-Click the template link: **[Meeting Invite template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)**
+Click the template link: **[Agreed template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)**
 (view-only, owned by aharonzeff@gmail.com; it contains only the files in [`src/`](../src) and no keys).
 If it doesn't open for you, use [Option B](#option-b-paste-the-files-no-link-needed).
 Make sure you're signed in to the Google account you use for Gmail (check the avatar top right).
@@ -23,8 +23,8 @@ It opens the Apps Script editor in read-only mode.
 
 **2. Make your own copy.**
 In the left bar, click **ⓘ Overview**. At the top right of the Overview page, click **Make a copy**
-(the icon with two pages). A new tab opens with **"Copy of Meeting Invite"**. That copy is yours.
-_(Optional: click the title and rename it "Meeting Invite".)_
+(the icon with two pages). A new tab opens with **"Copy of Agreed"**. That copy is yours.
+_(Optional: click the title and rename it "Agreed".)_
 
 **3. Install it into your Gmail.**
 In your copy, click the blue **Deploy** button (top right) > **Test deployments**.
@@ -34,11 +34,11 @@ from your own project; it is not a trial and does not expire.)_
 
 **4. Open it in Gmail and approve access.**
 Go to Gmail and refresh the page. Open any email. In the right-hand side panel, click the
-**Meeting Invite** icon (a calendar). If you don't see the side panel, click the small **‹** arrow at the
+**Agreed** icon (a calendar). If you don't see the side panel, click the small **‹** arrow at the
 bottom right of Gmail to show it.
 Click **Authorize access**, pick your account, and you'll see **"Google hasn't verified this app"**.
 That's expected: the app is your own private copy that Google hasn't reviewed. Click **Advanced**,
-then **Go to Copy of Meeting Invite (unsafe)**, review the permissions, and click **Allow**.
+then **Go to Copy of Agreed (unsafe)**, review the permissions, and click **Allow**.
 The README explains each permission.
 
 **5. Add your Gemini key (free or paid).**
@@ -77,13 +77,13 @@ In the EEA, Switzerland or the UK, Google's terms allow only paid use, so use a 
 **6. Use it.**
 Open a thread where a time was agreed or offered. The card shows a prefilled invite. Check it, then tap
 **Send invite**. On your phone: open the thread in the Gmail app, scroll to the bottom, and tap the
-Meeting Invite icon.
+Agreed icon.
 
 ---
 
 ## Option B: paste the files (fallback, no link needed)
 
-1. Go to https://script.google.com and click **New project**. Rename it "Meeting Invite".
+1. Go to https://script.google.com and click **New project**. Rename it "Agreed".
 2. Click **⚙ Project Settings** (left bar) and tick **Show "appsscript.json" manifest file in editor**.
 3. Back in **Editor** (`< >` icon), open `appsscript.json` and replace everything with the contents of
    [`src/appsscript.json`](../src/appsscript.json).

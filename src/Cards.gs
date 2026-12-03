@@ -1,5 +1,5 @@
 /**
- * Meeting Invite add-on: CardService UI. Kept narrow and tap-friendly for the
+ * Agreed add-on: CardService UI. Kept narrow and tap-friendly for the
  * Gmail mobile app (no wide grids; one action per row).
  */
 var Cards = {
@@ -62,7 +62,7 @@ var Cards = {
   /** Unexpected exception outside analyze_ (e.g. Gmail read failed). Never shown as "Nothing found". */
   fatal_: function (err) {
     var msg = String(err && err.message || err);
-    try { console.log('[MeetingInvite] fatal ' + msg.slice(0, 200)); } catch (e) {}
+    try { console.log('[Agreed] fatal ' + msg.slice(0, 200)); } catch (e) {}
     var s = CardService.newCardSection()
       .addWidget(Cards.warn_('Error: ' + Cards.esc_(msg)))
       .addWidget(CardService.newTextParagraph().setText('Tap Re-check to try again.'));

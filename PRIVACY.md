@@ -2,7 +2,7 @@
 
 _Last updated: December 3, 2026_
 
-Meeting Invite is open-source software that runs **inside your own Google account**
+Agreed is open-source software that runs **inside your own Google account**
 (as a Google Apps Script add-on). There is no server run by the author, no sign-up and no tracking.
 
 ## What happens to your email
@@ -58,7 +58,7 @@ Google may do with the email text, under
   then doesn't use your prompts or responses to improve its products, processes them under its Data
   Processing Addendum, and logs them for a limited time only to detect abuse and for legal
   requirements. A typical check costs a fraction of a cent. How to turn billing on:
-  [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing) or [step 5 of the install guide](https://github.com/aharonzeff/meeting-invite/blob/main/docs/INSTALL.md).
+  [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing) or [step 5 of the install guide](https://github.com/aharonzeff/agreed/blob/main/docs/INSTALL.md).
 - **In the European Economic Area, Switzerland or the UK:** Google's terms allow only paid use when an
   app is made available to users there, so use a **paid key**. (The terms also say the paid-tier data
   rules apply there to all Gemini API use, even free quota.)
@@ -76,5 +76,5 @@ advertising and not read by humans.
 
 ## Contact
 
-Questions: open an issue at https://github.com/aharonzeff/meeting-invite/issues (please don't
+Questions: open an issue at https://github.com/aharonzeff/agreed/issues (please don't
 paste email content or keys).

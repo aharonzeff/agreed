@@ -23,8 +23,8 @@
   ],
   "addOns": {
     "common": {
-      "name": "Meeting Invite",
-      "logoUrl": "https://www.gstatic.com/images/branding/product/1x/calendar_48dp.png",
+      "name": "Agreed",
+      "logoUrl": "https://aharonzeff.github.io/agreed/assets/addon-logo.png",
       "openLinkUrlPrefixes": [
         "https://aistudio.google.com/",
         "https://ai.google.dev/",
@@ -42,7 +42,7 @@
         },
         {
           "label": "Help",
-          "openLink": "https://aharonzeff.github.io/meeting-invite/#install"
+          "openLink": "https://aharonzeff.github.io/agreed/#install"
         }
       ]
     },

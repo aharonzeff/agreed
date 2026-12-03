@@ -1,19 +1,17 @@
-# Meeting Invite for Gmail
-
-> Placeholder name. See "Name" in [docs/LAUNCH-NOTES.md](docs/LAUNCH-NOTES.md).
+# Agreed for Gmail
 
 **You agreed on a time over email. Now turn it into a calendar invite in one tap.**
 
-Meeting Invite is a free, open-source Gmail add-on. Open a thread where you and someone
+Agreed is a free, open-source Gmail add-on. Open a thread where you and someone
 settled on a time ("Tuesday 2pm ET works!") and the add-on reads the thread, works out the
 date, time and time zone, and shows a ready-to-send Google Calendar invite with everyone on
 the thread as guests. Check it, tap **Send invite**, done. It also works in the Gmail apps
 for Android and iPhone.
 
-<p align="center"><img src="docs/media/demo-desktop.gif" alt="Demo: an email says Monday 9:00 AM works for me; Meeting Invite prefills the invite and sends it" width="760"></p>
+<p align="center"><img src="docs/media/demo-desktop.gif" alt="Demo: an email says Monday 9:00 AM works for me; Agreed prefills the invite and sends it" width="760"></p>
 <p align="center"><img src="docs/media/demo-phone.gif" alt="The same flow in the Gmail phone app" width="240"></p>
 
-<sub>Higher quality: [desktop MP4](https://aharonzeff.github.io/meeting-invite/assets/demo-desktop.mp4) · [phone MP4](https://aharonzeff.github.io/meeting-invite/assets/demo-phone.mp4). All people and addresses in the demo are fictional.</sub>
+<sub>Higher quality: [desktop MP4](https://aharonzeff.github.io/agreed/assets/demo-desktop.mp4) · [phone MP4](https://aharonzeff.github.io/agreed/assets/demo-phone.mp4). All people and addresses in the demo are fictional.</sub>
 
 ## What it does
 
@@ -47,10 +45,10 @@ The full click-by-click guide, with screenshots placeholders and troubleshooting
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
 
 1. Open the **template project** (signed in to the Google account you use for Gmail).
-   **[Open the Meeting Invite template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)** (view-only; owned by aharonzeff@gmail.com).
+   **[Open the Agreed template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)** (view-only; owned by aharonzeff@gmail.com).
 2. Click **Overview** (ⓘ in the left bar), then **Make a copy** (top right).
 3. In your copy: **Deploy > Test deployments > Install > Done**.
-4. Refresh Gmail, open any email, and click the **Meeting Invite** icon in the right-hand side panel.
+4. Refresh Gmail, open any email, and click the **Agreed** icon in the right-hand side panel.
    Approve access. Google shows "Google hasn't verified this app" because the copy is your own
    private project: click **Advanced > Go to … (unsafe)** and **Allow**.
 5. Follow the setup card: get a key in Google AI Studio, paste it, pick **Key type** (Free key or
@@ -64,9 +62,9 @@ Prefer not to copy someone else's project, or the link doesn't open for you? Use
 ```bash
 npm install -g @google/clasp
 clasp login                       # once; also turn on https://script.google.com/home/usersettings > Google Apps Script API
-git clone https://github.com/aharonzeff/meeting-invite.git
-cd meeting-invite
-clasp create --type standalone --title "Meeting Invite" --rootDir src
+git clone https://github.com/aharonzeff/agreed.git
+cd agreed
+clasp create --type standalone --title "Agreed" --rootDir src
 clasp push                        # uploads src/*.gs and src/appsscript.json
 clasp open                        # then Deploy > Test deployments > Install
 ```

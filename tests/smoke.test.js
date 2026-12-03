@@ -339,7 +339,7 @@ t('old cached results without meeting fields still prefill as Google Meet', () =
 });
 t('logs never contain the API key and cap text', () => {
   assert.ok(!logged.some(l => l.includes(TEST_KEY) || l.includes('Bearer')));
-  assert.ok(logged.some(l => l.includes('[MeetingInvite v' + api.VERSION + '] prefilter')));
+  assert.ok(logged.some(l => l.includes('[Agreed v' + api.VERSION + '] prefilter')));
   assert.ok(logged.every(l => l.length < 3000));
 });
 
@@ -408,7 +408,7 @@ t('control panel: account, masked key + status, model, version, usage, defaults,
   assert.ok(tx.includes('DecoratedText:••••••••Kq9Z') && !out.includes(TEST_KEY), 'masked key only');
   assert.ok(out.includes('Usage limit reached'), 'status');
   assert.ok(tx.includes('DecoratedText:gemini-3.5-flash-lite'), 'model');
-  assert.ok(tx.includes('DecoratedText:Meeting Invite v' + api.VERSION) && out.includes('Control panel · v' + api.VERSION));
+  assert.ok(tx.includes('DecoratedText:Agreed v' + api.VERSION) && out.includes('Control panel · v' + api.VERSION));
   assert.ok(out.includes('CHANGELOG.md'), 'changelog link');
   ['Change key', 'Test key', 'Remove key', 'Save settings', 'Help', 'Privacy', 'Report a problem', 'Source code', 'Reset all settings…']
     .forEach(b => assert.ok(tx.includes('TextButton:' + b), b));

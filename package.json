@@ -1,8 +1,8 @@
 {
-  "name": "meeting-invite",
-  "version": "1.1.0",
+  "name": "agreed",
+  "version": "1.2.0",
   "private": true,
-  "description": "Gmail add-on: turn an agreed meeting time in an email thread into a Google Calendar invite in one tap. Bring your own free Gemini key.",
+  "description": "Agreed: a Gmail add-on that turns an agreed meeting time in an email thread into a Google Calendar invite in one tap. Bring your own free Gemini key.",
   "license": "MIT",
   "scripts": {
     "test": "node tests/core.test.js && node tests/smoke.test.js",

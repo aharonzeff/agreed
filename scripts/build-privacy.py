@@ -8,21 +8,21 @@ html = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy policy · Meeting Invite for Gmail</title>
-<meta name="description" content="How Meeting Invite handles your email: it goes only from your Google account to Google's Gemini API with your own key. Nothing goes to the author.">
+<title>Privacy policy · Agreed for Gmail</title>
+<meta name="description" content="How Agreed handles your email: it goes only from your Google account to Google's Gemini API with your own key. Nothing goes to the author.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Meeting Invite</a>
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Agreed</a>
   <nav aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a class="btn primary small" href="index.html#install">Install</a></nav>
 </div></header>
 <main class="legal" id="main">
 {body}
-<p><a href="index.html">← Back to Meeting Invite</a></p>
+<p><a href="index.html">← Back to Agreed</a></p>
 </main>
-<footer><div class="wrap"><div>© 2026 Aharon Zeff · MIT License</div><div><a href="index.html">Home</a> · <a href="https://github.com/aharonzeff/meeting-invite">GitHub</a></div></div></footer>
+<footer><div class="wrap"><div>© 2026 Aharon Zeff · MIT License</div><div><a href="index.html">Home</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a></div></div></footer>
 </body>
 </html>
 """

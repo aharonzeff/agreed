@@ -1,5 +1,5 @@
 /**
- * Meeting Invite add-on: thin adapters around Apps Script services
+ * Agreed add-on: thin adapters around Apps Script services
  * (Gmail, Calendar advanced service, UrlFetchApp, Cache, Properties).
  * The only network calls: Google Calendar (via the Calendar service) and the Gemini API
  * (generativelanguage.googleapis.com) with the user's own key.

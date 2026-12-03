@@ -1,0 +1,299 @@
+/**
+ * Agreed: first-run setup card and the control panel (card-only, phone-friendly).
+ * Reachable from the homepage card, from error cards, and from the add-on's ⋮ menu
+ * (universal actions in appsscript.json).
+ */
+var Panel = {
+
+  STATUS_TEXT: {
+    ok: '✅ Works', invalid_key: '❌ Rejected by Google', quota: '⚠ Usage limit reached',
+    busy: '⚠ Gemini was busy at the last test', bad_model: '❌ Model not available for this key',
+    blocked: '❌ Not available (region or billing)', network: '⚠ Couldn\'t reach Gemini at the last test',
+    unknown: '⚠ Last test failed', untested: 'Saved, not tested yet', missing: 'No key yet'
+  },
+
+  keyStatusText_: function (st) { return Panel.STATUS_TEXT[st.state] || Panel.STATUS_TEXT.unknown; },
+
+  keyStatusHelp_: function (st) {
+    switch (st.state) {
+      case 'invalid_key': return 'Google rejected your Gemini key. Tap Change key and paste a fresh one from Google AI Studio.';
+      case 'quota': return 'Your key hit its usage limit. Free keys reset over time; turning on billing in Google AI Studio raises the limits.';
+      case 'bad_model': return 'The model isn\'t available for your key. Clear the Model field to use the default.';
+      default: return '';
+    }
+  },
+
+  /** "Dec 2, 21:56" in the user's zone, or '' */
+  when_: function (ms) { return ms ? Gas.fmt(ms, Gas.homeTz(), "MMM d, HH:mm") : ''; },
+
+  privacyBlurb_: function () {
+    return '<font color="#5f6368">Your emails go only from your Google account to Google\'s Gemini API, using your own key. ' +
+      'Nothing is sent to the author of this add-on, whichever key type you use. ' +
+      'What Google may do with that text depends on your key type.</font>';
+  },
+
+  // ---------------------------------------------------------------- key type (informational only)
+  /** Radio choice Free / Paid, preselected from the saved type (not chosen = Free). */
+  keyTypeInput_: function (fieldName) {
+    var cur = Settings.keyType();
+    var w = CardService.newSelectionInput().setType(CardService.SelectionInputType.RADIO_BUTTON)
+      .setFieldName(fieldName).setTitle('Key type');
+    KEY_TYPE_ORDER.forEach(function (t) { w.addItem(KEY_TYPES[t].label, t, t === cur); });
+    return w;
+  },
+  /** One short plain line per option, shown under the choice. */
+  keyTypeLines_: function () {
+    return CardService.newTextParagraph().setText(KEY_TYPE_ORDER.map(function (t) {
+      return '<b>' + KEY_TYPES[t].label + ':</b> ' + KEY_TYPES[t].line;
+    }).join('<br>'));
+  },
+  /** The chosen type for the panel; a free (or unset) type also gets the warning line. */
+  keyTypeStatus_: function () {
+    var t = Settings.keyType(), out = [];
+    out.push(Cards.text_('Key type', KEY_TYPES[t].label, Settings.keyTypeChosen() ? '' : 'Not chosen yet, so treated as a free key'));
+    if (t === 'free') out.push(Cards.warn_(KEY_TYPES.free.line));
+    else out.push(CardService.newTextParagraph().setText('<font color="#5f6368">' + KEY_TYPES.paid.line + '</font>'));
+    return out;
+  },
+
+  // ---------------------------------------------------------------- setup (first run / change key)
+  /** r (optional): thread result, so a "Create invite by hand" button can be offered. mode: 'setup' | 'change'. */
+  setupCard: function (r, mode) {
+    mode = mode || 'setup';
+    var L = links_();
+    var c = CardService.newCardBuilder().setHeader(Cards.header_(mode === 'change' ? 'Change Gemini key' : 'Welcome! One-minute setup'));
+    if (mode === 'setup') {
+      c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
+        'This add-on reads the open thread, finds the meeting time you agreed on, and prefills a Google Calendar invite.<br><br>' +
+        'It uses Google\'s Gemini AI with <b>your own API key</b> (free or paid), so there is no account to create and the add-on\'s author never sees your email.')));
+    }
+    c.addSection(CardService.newCardSection().setHeader('Step 1 · Get a key')
+      .addWidget(CardService.newTextParagraph().setText(
+        'Open Google AI Studio, sign in with any Google account, tap <b>Create API key</b>, and copy it. A free key needs no credit card. ' +
+        'For a paid key, tap <b>Set up billing</b> next to the key\'s project in AI Studio.'))
+      .addWidget(CardService.newButtonSet().addButton(Cards.linkBtn_('Open Google AI Studio ↗', L.aiStudio))
+        .addButton(Cards.linkBtn_('About paid keys ↗', L.billing))));
+    var s2 = CardService.newCardSection().setHeader('Step 2 · Paste it here')
+      .addWidget(CardService.newTextInput().setFieldName('geminiKey').setTitle('Gemini API key')
+        .setHint('Usually starts with "AIza". Stored only in your Google account.'))
+      .addWidget(Panel.keyTypeInput_('keyType'))
+      .addWidget(Panel.keyTypeLines_());
+    s2.addWidget(CardService.newButtonSet()
+      .addButton(Cards.btn_('Save & test key', 'saveKey', { from: mode }, true)));
+    c.addSection(s2);
+    var s3 = CardService.newCardSection().setHeader('Privacy')
+      .addWidget(CardService.newTextParagraph().setText(Panel.privacyBlurb_()))
+      .addWidget(CardService.newButtonSet().addButton(Cards.linkBtn_('Privacy policy', L.privacy)).addButton(Cards.linkBtn_('Help', L.help)));
+    c.addSection(s3);
+    if (r && r.threadId) {
+      c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText('Not now? You can still create an invite yourself.'))
+        .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Create invite by hand', 'showManualForm', Cards.recheckParams_(r)))));
+    }
+    return c.build();
+  },
+
+  /** Shown after a first-run key is saved and works. */
+  readyCard_: function (res) {
+    var s = CardService.newCardSection()
+      .addWidget(Cards.text_('Gemini key', '✅ ' + Cards.esc_(res.message)));
+    Panel.keyTypeStatus_().forEach(function (w) { s.addWidget(w); });
+    s      .addWidget(CardService.newTextParagraph().setText(
+        'You\'re all set. Open any email thread where you agreed on a time and the invite form appears here.<br><br>' +
+        'On your phone: open the thread in the Gmail app, scroll to the bottom, and tap the <b>' + APP_NAME + '</b> icon.'));
+    return CardService.newCardBuilder().setHeader(Cards.header_('Setup complete')).addSection(s)
+      .setFixedFooter(CardService.newFixedFooter().setPrimaryButton(Cards.btn_('⚙ Control panel', 'openControlPanel', {}, true)))
+      .build();
+  },
+
+  // ---------------------------------------------------------------- control panel
+  controlPanel: function () {
+    var L = links_(), st = Settings.keyStatus(), email = Gas.userEmail(), home = Gas.homeTz();
+    var c = CardService.newCardBuilder().setHeader(Cards.header_('Control panel · v' + VERSION));
+
+    // Account + version
+    c.addSection(CardService.newCardSection().setHeader('Account')
+      .addWidget(Cards.text_('Signed in as', Cards.esc_(email || '(unknown account)')))
+      .addWidget(Cards.text_('Version', APP_NAME + ' v' + VERSION))
+      .addWidget(CardService.newButtonSet().addButton(Cards.linkBtn_('What\'s new', L.changelog))));
+
+    // Gemini key
+    var ks = CardService.newCardSection().setHeader('Gemini API key');
+    if (Settings.hasKey()) {
+      ks.addWidget(Cards.text_('Key', Core.maskKey(Settings.apiKey()), Panel.keyStatusText_(st) + (st.atMs ? ' · tested ' + Panel.when_(st.atMs) : '')));
+      var help = Panel.keyStatusHelp_(st);
+      if (help) ks.addWidget(Cards.warn_(help));
+      ks.addWidget(Cards.text_('Model in use', Cards.esc_(Settings.model()), Settings.get('mi.model') ? 'Custom model' : 'Default model'));
+      Panel.keyTypeStatus_().forEach(function (w) { ks.addWidget(w); });
+      ks.addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Change key', 'showChangeKey', {}))
+        .addButton(Cards.btn_('Test key', 'testSavedKey', {}))
+        .addButton(Cards.btn_('Remove key', 'removeKey', {})));
+    } else {
+      ks.addWidget(Cards.text_('Key', 'No key yet', 'The add-on needs your free Gemini key to read threads.'))
+        .addWidget(Cards.text_('Model in use', Cards.esc_(Settings.model())))
+        .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add key', 'showChangeKey', {}, true)));
+      Panel.keyTypeStatus_().forEach(function (w) { ks.addWidget(w); });
+    }
+    ks.addWidget(Panel.keyTypeInput_('set_keytype'))
+      .addWidget(Panel.keyTypeLines_())
+      .addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Save key type', 'saveKeyType', {}))
+        .addButton(Cards.linkBtn_('About paid keys ↗', L.billing)));
+    c.addSection(ks);
+
+    // Usage
+    c.addSection(CardService.newCardSection().setHeader('Usage')
+      .addWidget(Cards.text_('AI checks this month', String(Settings.usageThisMonth()),
+        'Each check is one Gemini request made with your key. Opening the same thread again uses the cached result.')));
+
+    // Defaults (one form, one Save button)
+    var d = CardService.newCardSection().setHeader('Defaults');
+    var dur = CardService.newSelectionInput().setType(CardService.SelectionInputType.DROPDOWN).setFieldName('set_duration').setTitle('Meeting length');
+    var cur = Settings.durationMin(), durs = [15, 20, 25, 30, 45, 50, 60, 90, 120];
+    if (durs.indexOf(cur) < 0) durs.push(cur);
+    durs.sort(function (a, b) { return a - b; }).forEach(function (m) { dur.addItem(m + ' min', String(m), m === cur); });
+    d.addWidget(dur);
+
+    var tzIn = CardService.newSelectionInput().setType(CardService.SelectionInputType.DROPDOWN).setFieldName('set_tz').setTitle('Time zone');
+    var mode = Settings.tzMode(), calTz = Gas.calendarTz();
+    tzIn.addItem('Follow my Google Calendar' + (calTz ? ' (' + calTz.replace(/_/g, ' ') + ')' : ''), 'calendar', mode === 'calendar');
+    var zones = (mode !== 'calendar' && TZ_CHOICES.indexOf(mode) < 0) ? [mode].concat(TZ_CHOICES) : TZ_CHOICES;
+    zones.forEach(function (z) { tzIn.addItem(z.replace(/_/g, ' '), z, z === mode); });
+    d.addWidget(tzIn);
+
+    var rem = CardService.newSelectionInput().setType(CardService.SelectionInputType.DROPDOWN).setFieldName('set_reminder').setTitle('Reminder on new invites');
+    var rcur = Settings.reminder();
+    [['default', 'My calendar\'s default'], ['none', 'No reminder'], ['5', '5 min before'], ['10', '10 min before'],
+      ['15', '15 min before'], ['30', '30 min before'], ['60', '1 hour before'], ['1440', '1 day before']].forEach(function (o) {
+      rem.addItem(o[1], o[0], o[0] === rcur);
+    });
+    d.addWidget(rem);
+    d.addWidget(CardService.newTextInput().setFieldName('set_company').setTitle('Your organization (optional)')
+      .setHint('Used in titles, e.g. "Acme <> Your org". Leave blank for "Meeting with Acme".').setValue(Settings.company()));
+    d.addWidget(CardService.newTextInput().setFieldName('set_addresses').setTitle('Your other email addresses (optional)')
+      .setHint('Comma separated. They are never added as guests.').setValue(Settings.otherAddresses().join(', ')));
+    d.addWidget(CardService.newTextInput().setFieldName('set_model').setTitle('Model (advanced)')
+      .setHint('Blank = default (' + cfg_('GEMINI_MODEL') + ').').setValue(String(Settings.get('mi.model') || '')));
+    d.addWidget(CardService.newDecoratedText().setTopLabel('Working time zone now').setText(home.replace(/_/g, ' ')).setWrapText(true));
+    d.addWidget(CardService.newButtonSet().addButton(Cards.btn_('Save settings', 'saveSettings', {}, true)));
+    c.addSection(d);
+
+    // Help & links
+    c.addSection(CardService.newCardSection().setHeader('Help & links')
+      .addWidget(CardService.newButtonSet()
+        .addButton(Cards.linkBtn_('Help', L.help))
+        .addButton(Cards.linkBtn_('Privacy', L.privacy))
+        .addButton(Cards.linkBtn_('Report a problem', L.issues))
+        .addButton(Cards.linkBtn_('Source code', L.repo))));
+
+    // Reset
+    c.addSection(CardService.newCardSection().setHeader('Reset')
+      .addWidget(CardService.newTextParagraph().setText('Removes your key, defaults, usage count and dismissed threads from this add-on. Calendar events are not touched.'))
+      .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Reset all settings…', 'confirmReset', {}))));
+    return c.build();
+  },
+
+  confirmResetCard_: function () {
+    var s = CardService.newCardSection()
+      .addWidget(Cards.warn_('Reset everything? This deletes your saved Gemini key, your defaults, your usage count and dismissed threads. You will see the setup card again.'))
+      .addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Yes, reset everything', 'doReset', { confirm: 'yes' }, true))
+        .addButton(Cards.btn_('Cancel', 'cancelNav', {})));
+    return CardService.newCardBuilder().setHeader(Cards.header_('Reset all settings')).addSection(s).build();
+  }
+};
+
+// ------------------------------------------------------------------ handlers (control panel)
+function formStr_(e, k) {
+  var f = (e && e.commonEventObject && e.commonEventObject.formInputs) || {};
+  return f[k] && f[k].stringInputs && f[k].stringInputs.value && f[k].stringInputs.value.length ? String(f[k].stringInputs.value[0]) : '';
+}
+function push_(card) { return CardService.newActionResponseBuilder().setNavigation(CardService.newNavigation().pushCard(card)).build(); }
+
+/** Card button: open the control panel on top of the current card. */
+function openControlPanel(e) { return push_(Panel.controlPanel()); }
+
+/** ⋮ menu (universal action): open the control panel from anywhere. */
+function openControlPanelUniversal(e) {
+  return CardService.newUniversalActionResponseBuilder().displayAddOnCards([Panel.controlPanel()]).build();
+}
+
+function showChangeKey(e) { return push_(Panel.setupCard(null, 'change')); }
+
+/** Save & test key (first run or change). A key Google rejects is NOT saved. */
+function saveKey(e) {
+  var p = (e.commonEventObject && e.commonEventObject.parameters) || {};
+  var key = formStr_(e, 'geminiKey').replace(/\s+/g, '');
+  var problem = Core.keyProblem(key);
+  if (problem) return notify_(problem);
+  var res = Gas.testKey(key);
+  if (!res.ok && (res.kind === 'invalid_key' || res.kind === 'bad_model' || res.kind === 'blocked')) {
+    return notify_('Not saved: ' + res.message);
+  }
+  Settings.set('mi.geminiKey', key);
+  Settings.setKeyType(formStr_(e, 'keyType'));
+  Settings.setKeyStatus(res.ok ? 'ok' : res.kind, res.message);
+  var toast = res.ok ? 'Key saved and working' : 'Key saved. ' + res.message;
+  if (p.from === 'change') {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(CardService.newNavigation().popCard().updateCard(Panel.controlPanel()))
+      .setNotification(CardService.newNotification().setText(toast)).build();
+  }
+  return update_(Panel.readyCard_(res.ok ? res : { message: toast }), toast);
+}
+
+function testSavedKey(e) {
+  if (!Settings.hasKey()) return notify_('No key saved yet.');
+  var res = Gas.testKey();
+  Settings.setKeyStatus(res.ok ? 'ok' : res.kind, res.message);
+  return update_(Panel.controlPanel(), res.ok ? 'Key works' : res.message.slice(0, 120));
+}
+
+/** Control panel: save the key type the user says they have (informational; the key is used the same way). */
+function saveKeyType(e) {
+  if (!Settings.setKeyType(formStr_(e, 'set_keytype'))) return notify_('Pick Free key or Paid key.');
+  return update_(Panel.controlPanel(), 'Key type saved: ' + KEY_TYPES[Settings.keyType()].label);
+}
+
+function removeKey(e) {
+  Settings.set('mi.geminiKey', '');
+  Settings.set('mi.keyStatus', '');
+  return update_(Panel.controlPanel(), 'Key removed');
+}
+
+function saveSettings(e) {
+  var dur = Number(formStr_(e, 'set_duration'));
+  var tz = formStr_(e, 'set_tz') || 'calendar';
+  var rem = formStr_(e, 'set_reminder') || 'default';
+  var model = formStr_(e, 'set_model').trim();
+  // only zones the dropdown offers (Utilities.formatDate silently falls back to GMT for unknown ids)
+  if (tz !== 'calendar' && TZ_CHOICES.indexOf(tz) < 0 && tz !== Settings.tzMode()) return notify_('Unknown time zone.');
+  if (model && !/^[a-z0-9][a-z0-9.\-]{2,60}$/i.test(model)) return notify_('Model names look like "' + cfg_('GEMINI_MODEL') + '".');
+  if (!/^(default|none|\d{1,5})$/.test(rem)) rem = 'default';
+  Settings.set('mi.durationMin', dur >= 5 && dur <= 480 ? String(dur) : '');
+  Settings.set('mi.tzMode', tz === 'calendar' ? '' : tz);
+  Settings.set('mi.reminder', rem === 'default' ? '' : rem);
+  Settings.set('mi.company', formStr_(e, 'set_company').replace(/[\u0000-\u001f{}]+/g, ' ').trim().slice(0, 60));
+  Settings.set('mi.otherAddresses', Core.emails(formStr_(e, 'set_addresses')).slice(0, 10).join(','));
+  Settings.setKeyType(formStr_(e, 'set_keytype'));   // the key type radio is on the same card
+  var oldModel = String(Settings.get('mi.model') || '');
+  Settings.set('mi.model', model);
+  if (model !== oldModel) Settings.set('mi.keyStatus', '');
+  Gas.homeTz_ = '';
+  return update_(Panel.controlPanel(), 'Settings saved');
+}
+
+function confirmReset(e) { return push_(Panel.confirmResetCard_()); }
+
+function doReset(e) {
+  var p = (e.commonEventObject && e.commonEventObject.parameters) || {};
+  if (p.confirm !== 'yes') return notify_('Not reset.');
+  Settings.resetAll();
+  try { CacheService.getUserCache().remove('mi.caltz'); } catch (x) {}
+  Gas.homeTz_ = '';
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().popToRoot().updateCard(Panel.setupCard()))
+    .setNotification(CardService.newNotification().setText('All settings reset')).build();
+}
+
+function cancelNav(e) { return CardService.newActionResponseBuilder().setNavigation(CardService.newNavigation().popCard()).build(); }

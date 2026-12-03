@@ -1,5 +1,5 @@
 /**
- * Meeting Invite: first-run setup card and the control panel (card-only, phone-friendly).
+ * Agreed: first-run setup card and the control panel (card-only, phone-friendly).
  * Reachable from the homepage card, from error cards, and from the add-on's ⋮ menu
  * (universal actions in appsscript.json).
  */

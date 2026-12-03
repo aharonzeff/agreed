@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes to Meeting Invite for Gmail. The version shown in the add-on's
+All notable changes to Agreed (formerly Meeting Invite) for Gmail. The version shown in the add-on's
 control panel is the `VERSION` constant in `src/Config.gs`; keep it, `package.json`
 and this file in sync (the tests check).
+
+## 1.2.0 — 2026-12-03
+
+- Renamed the add-on to **Agreed** (site, docs, card title, and the Apps Script project name).
+- New palette in the Google family, not a copy of Google's brand colors: primary blue `#1A73D9`, with
+  red `#DE3B30`, yellow `#F2B90D` and green `#1E8A46` as accents, on white and light-grey surfaces.
+  New calendar-and-check logo; typography is Inter.
+- Website, privacy page, README and install guide use the new name, colors and logo.
+- The add-on icon (`logoUrl`) now points at the hosted logo on the project site, not Google's Calendar icon.
+- Event-property `createdBy` stays `meeting-invite-addon` so invites already created by 1.0/1.1 still match.
 
 ## 1.1.0 — 2026-12-03
 

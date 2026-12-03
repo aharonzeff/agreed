@@ -1,5 +1,5 @@
 /**
- * Meeting Invite for Gmail (public edition): configuration and per-user settings.
+ * Agreed for Gmail (public edition): configuration and per-user settings.
  *
  * Every user brings their own free Gemini API key (https://aistudio.google.com/apikey).
  * The key and all preferences live in that user's UserProperties: nothing is shared
@@ -11,8 +11,8 @@
  */
 
 /** The one version string. Shown in the control panel and logs; bump it with CHANGELOG.md. */
-var VERSION = '1.1.0';
-var APP_NAME = 'Meeting Invite';
+var VERSION = '1.2.0';
+var APP_NAME = 'Agreed';
 
 var CONFIG = {
   GEMINI_MODEL: 'gemini-3.5-flash-lite',   // default model; users can change it in the control panel
@@ -34,8 +34,8 @@ var CONFIG = {
   FALLBACK_TZ: 'UTC',                 // only if neither the calendar nor the script has a zone
 
   // Links shown in the control panel (GitHub repo and its GitHub Pages site).
-  REPO_URL: 'https://github.com/aharonzeff/meeting-invite',
-  SITE_URL: 'https://aharonzeff.github.io/meeting-invite/',
+  REPO_URL: 'https://github.com/aharonzeff/agreed',
+  SITE_URL: 'https://aharonzeff.github.io/agreed/',
   AI_STUDIO_KEY_URL: 'https://aistudio.google.com/apikey',
   BILLING_HELP_URL: 'https://ai.google.dev/gemini-api/docs/billing',
   GEMINI_TERMS_URL: 'https://ai.google.dev/gemini-api/terms'

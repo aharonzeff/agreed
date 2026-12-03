@@ -1,5 +1,5 @@
 /**
- * Meeting Invite add-on: PURE core logic.
+ * Agreed add-on: PURE core logic.
  * No Apps Script globals are used in this file, so it can be unit-tested in Node
  * (see tests/core.test.js). Anything time-zone or crypto related is injected.
  */

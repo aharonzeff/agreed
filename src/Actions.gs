@@ -1,5 +1,5 @@
 /**
- * Meeting Invite add-on: button handlers.
+ * Agreed add-on: button handlers.
  * createInvite is the ONLY function that writes anything (one calendar event,
  * with a Google Meet link only when the meeting type is Google Meet (not In person), sendUpdates=all).
  */

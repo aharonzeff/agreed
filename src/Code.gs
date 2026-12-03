@@ -1,5 +1,5 @@
 /**
- * Meeting Invite for Gmail (public edition). Each user brings their own Gemini API key.
+ * Agreed for Gmail (public edition). Each user brings their own Gemini API key.
  *
  * Opens on a thread, finds an agreed (or proposed) meeting time, and offers a
  * prefilled Google Calendar invite (Google Meet or In person). NOTHING is written
@@ -40,7 +40,7 @@ function onGmailMessageOpen(e) {
 function log_(what, obj) {
   try {
     var s = JSON.stringify(obj, function (k, v) { return typeof v === 'string' && v.length > 200 ? v.slice(0, 200) + '…' : v; });
-    console.log('[MeetingInvite v' + VERSION + '] ' + what + ' ' + s);
+    console.log('[Agreed v' + VERSION + '] ' + what + ' ' + s);
   } catch (e) { /* ignore */ }
 }
 

@@ -19,7 +19,7 @@ Sources are Google's own docs, linked inline, read on December 2, 2026.
 1. **Standard Google Cloud project.** The Apps Script project must be moved off its default Cloud project:
    "If you intend to publish a script project to the Marketplace as an add-on, it must have its own standard project"
    ([Google Cloud projects for Apps Script](https://developers.google.com/apps-script/guides/cloud-platform-projects)).
-   Create one (e.g. `meeting-invite-prod`), set it in Apps Script > Project Settings, and enable the Google Calendar API
+   Create one (e.g. `agreed-prod`), set it in Apps Script > Project Settings, and enable the Google Calendar API
    and the Marketplace SDK there. Use separate projects for testing and production.
 2. **OAuth consent screen (Google Auth Platform).** User type **External**, publishing status **In production**
    (an Internal or Testing consent screen is a listed reason for rejection, see [App review](https://developers.google.com/workspace/marketplace/about-app-review)).
@@ -73,7 +73,7 @@ Sources are Google's own docs, linked inline, read on December 2, 2026.
    everyone should get a quick legal read on these clauses (or require billing-enabled keys for EEA/CH/UK users).
 3. **Name and logo:** no "Gmail", "Google", "Meet" or "Calendar" in the name or icon
    ([Marketplace branding guidelines](https://developers.google.com/workspace/marketplace/terms/branding)).
-   "Meeting Invite" may also be judged too generic.
+   "Agreed" is short and names the moment; still confirm it is not already taken and is not judged too generic.
 4. **Unverified period:** until verification completes, external users see the unverified-app screen and the project is
    capped at 100 users in total ([When is verification not needed](https://support.google.com/cloud/answer/13464323)).
 

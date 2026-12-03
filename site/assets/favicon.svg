@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Meeting Invite logo">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
-  <rect x="4" y="8" width="56" height="50" rx="12" fill="url(#g)"/>
-  <rect x="4" y="8" width="56" height="14" rx="12" fill="#312e81" opacity=".35"/>
-  <rect x="17" y="3" width="6" height="12" rx="3" fill="#1e1b4b"/>
-  <rect x="41" y="3" width="6" height="12" rx="3" fill="#1e1b4b"/>
-  <path d="M20 38l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Agreed logo">
+  <rect x="6" y="10" width="52" height="48" rx="10" fill="#1A73D9"/>
+  <path d="M16 10h32c5.5 0 10 4.5 10 10v8H6v-8c0-5.5 4.5-10 10-10z" fill="#1558B0"/>
+  <rect x="18" y="4" width="6" height="14" rx="3" fill="#F2B90D"/>
+  <rect x="40" y="4" width="6" height="14" rx="3" fill="#DE3B30"/>
+  <path d="M22 38l8 8 16-17" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
