@@ -17,15 +17,14 @@ is the fallback: it gives the same result without opening anyone else's project.
 Prefer to watch? The [1-minute install video](https://aharonzeff.github.io/agreed/#install-video) on the website walks through the same steps.
 
 **1. Open the template project.**
-Click the template link: **[Agreed template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)**
+Click the template link: **[Agreed template](https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V)**
 (view-only, owned by aharonzeff@gmail.com; it contains only the files in [`src/`](../src) and no keys).
 If it doesn't open for you, use [Option B](#option-b-paste-the-files-no-link-needed).
 Make sure you're signed in to the Google account you use for Gmail (check the avatar top right).
-It opens the Apps Script editor in read-only mode.
+It opens the template's project page (view-only).
 
 **2. Make your own copy.**
-In the left bar, click **ⓘ Overview**. At the top right of the Overview page, click **Make a copy**
-(the icon with two pages). A new tab opens with **"Copy of Agreed"**. That copy is yours.
+At the top right, click **Make a copy** (the icon with two pages). A new tab opens with **"Copy of Agreed"**. That copy is yours.
 _(Optional: click the title and rename it "Agreed".)_
 
 **3. Install it into your Gmail.**

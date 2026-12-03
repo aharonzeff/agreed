@@ -13,7 +13,7 @@ To rename again: `APP_NAME` in `src/Config.gs`, `addOns.common.name` in `src/app
 
 | Placeholder | Where |
 | --- | --- |
-| ~~`TEMPLATE_LINK`~~ **Done (Dec 3, 2026):** https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit | `README.md`, `docs/INSTALL.md`, `site/index.html` |
+| ~~`TEMPLATE_LINK`~~ **Done (Dec 3, 2026):** https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V | `README.md`, `docs/INSTALL.md`, `site/index.html` |
 | Screenshot placeholders | `docs/screenshot-placeholder.png`, site control panel section |
 | ~~Logo~~ **Done (Dec 3, 2026):** `logoUrl` is `https://aharonzeff.github.io/agreed/assets/addon-logo.png` (from `site/assets/logo.svg`). | `src/appsscript.json` |
 | ~~Copyright holder~~ **Done:** `LICENSE` says Aharon Zeff, 2026 | `LICENSE` |
@@ -33,5 +33,5 @@ account if that matters.
 - Name: **Agreed** (chosen Dec 3, 2026; was briefly published as Meeting Invite).
 - Repo: https://github.com/aharonzeff/agreed (public). Site: https://aharonzeff.github.io/agreed/ (GitHub Pages).
 - License holder: Aharon Zeff. Template owner: aharonzeff@gmail.com.
-- Template (Anyone with the link: Viewer, the 8 files from `src/`, no keys): https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit
+- Template (Anyone with the link: Viewer, the 8 files from `src/`, no keys): https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V
 - Not going to the Marketplace yet.

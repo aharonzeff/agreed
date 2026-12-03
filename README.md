@@ -47,8 +47,8 @@ The full click-by-click guide, with screenshots placeholders and troubleshooting
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
 
 1. Open the **template project** (signed in to the Google account you use for Gmail).
-   **[Open the Agreed template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)** (view-only; owned by aharonzeff@gmail.com).
-2. Click **Overview** (ⓘ in the left bar), then **Make a copy** (top right).
+   **[Open the Agreed template](https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V)** (view-only; owned by aharonzeff@gmail.com).
+2. Click **Make a copy** (top right).
 3. In your copy: **Deploy > Test deployments > Install > Done**.
 4. Refresh Gmail, open any email, and click the **Agreed** icon in the right-hand side panel.
    Approve access. Google shows "Google hasn't verified this app" because the copy is your own
