@@ -3,8 +3,8 @@
 Time: about 5 minutes, on a computer (Chrome, Edge, Firefox or Safari). After that it also works in the
 Gmail app on your phone. You need a Google account and a free Gemini API key (step 5 shows how).
 
-There are two ways. **Option A** (copy the template) is the easiest. **Option B** (paste the files)
-does the same thing without needing anyone's template link.
+**Option A** (copy the template) is the main way and takes a few clicks. **Option B** (paste the files)
+is the fallback: it gives the same result without opening anyone else's project.
 
 > Why not one click? A true one-click install needs a public Google Workspace Marketplace listing, which
 > requires Google's app verification and review (see [MARKETPLACE.md](../MARKETPLACE.md)). Until then,
@@ -15,8 +15,9 @@ does the same thing without needing anyone's template link.
 ## Option A: copy the template (recommended)
 
 **1. Open the template project.**
-Click the template link: **coming soon** <!-- TEMPLATE_LINK: replace "coming soon" with the shared Apps Script link -->
-(Not published yet. Until it is, use [Option B](#option-b-paste-the-files-no-link-needed).)
+Click the template link: **[Meeting Invite template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)**
+(view-only, owned by aharonzeff@gmail.com; it contains only the files in [`src/`](../src) and no keys).
+If it doesn't open for you, use [Option B](#option-b-paste-the-files-no-link-needed).
 Make sure you're signed in to the Google account you use for Gmail (check the avatar top right).
 It opens the Apps Script editor in read-only mode.
 
@@ -54,7 +55,7 @@ Meeting Invite icon.
 
 ---
 
-## Option B: paste the files (no link needed)
+## Option B: paste the files (fallback, no link needed)
 
 1. Go to https://script.google.com and click **New project**. Rename it "Meeting Invite".
 2. Click **⚙ Project Settings** (left bar) and tick **Show "appsscript.json" manifest file in editor**.

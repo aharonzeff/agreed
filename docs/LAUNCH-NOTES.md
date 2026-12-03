@@ -17,17 +17,17 @@ To rename: `APP_NAME` in `src/Config.gs`, `addOns.common.name` in `src/appsscrip
 
 | Placeholder | Where |
 | --- | --- |
-| `TEMPLATE_LINK` (view-only link to the template Apps Script project, owned by aharonzeff@gmail.com) | `README.md`, `docs/INSTALL.md`, `site/index.html` (search for `TEMPLATE_LINK`) |
+| ~~`TEMPLATE_LINK`~~ **Done (Dec 3, 2026):** https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit | `README.md`, `docs/INSTALL.md`, `site/index.html` |
 | Screenshot placeholders | `docs/screenshot-placeholder.png`, site control panel section |
 | Logo | `src/appsscript.json` `logoUrl` currently points at Google's Calendar icon (fine for private copies, **not allowed** for a Marketplace listing). Upload `site/assets/logo.svg` as PNG and use that URL. |
-| Copyright holder | `LICENSE` says "Meeting Invite contributors" |
+| ~~Copyright holder~~ **Done:** `LICENSE` says Aharon Zeff, 2026 | `LICENSE` |
 
 ## Making the template link (Option A install)
 
 1. Create a fresh Apps Script project from this repo (clasp push from a clean account, or paste the files).
 2. Don't put any key in it (the code never reads one from Script Properties anyway).
 3. Share > General access > **Anyone with the link: Viewer**. Copy the link into README and docs/INSTALL.md.
-4. Updating: push new code to the same template; users re-copy to get updates.
+4. Updating: push new code to the same template; users re-copy to get updates. Keep it identical to `src/` and never add a key.
 
 The template owner's email shows as the project owner to people who open it. Use a project-specific Google
 account if that matters.
@@ -36,5 +36,6 @@ account if that matters.
 
 - Name: Meeting Invite.
 - Repo: https://github.com/aharonzeff/meeting-invite (public). Site: https://aharonzeff.github.io/meeting-invite/ (GitHub Pages).
-- License holder: Aharon Zeff. Template owner: aharonzeff@gmail.com (link pending).
+- License holder: Aharon Zeff. Template owner: aharonzeff@gmail.com.
+- Template (Anyone with the link: Viewer, the 8 files from `src/`, no keys): https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit
 - Not going to the Marketplace yet.

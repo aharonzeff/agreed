@@ -4,6 +4,11 @@ All notable changes to Meeting Invite for Gmail. The version shown in the add-on
 control panel is the `VERSION` constant in `src/Config.gs`; keep it, `package.json`
 and this file in sync (the tests check).
 
+## Docs — 2026-12-03
+
+- The shared template is live: Option A (copy the template) is now the main install path, with the
+  paste-the-files method as the fallback. No code change; the add-on stays at 1.0.0.
+
 ## 1.0.0 — 2026-12-02
 
 First public release.

@@ -42,8 +42,7 @@ The full click-by-click guide, with screenshots placeholders and troubleshooting
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
 
 1. Open the **template project** (signed in to the Google account you use for Gmail).
-   **Template link coming soon** <!-- TEMPLATE_LINK: replace this line with the shared Apps Script link -->.
-   Until then, use Option B (paste the files) in [docs/INSTALL.md](docs/INSTALL.md#option-b-paste-the-files-no-link-needed).
+   **[Open the Meeting Invite template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)** (view-only; owned by aharonzeff@gmail.com).
 2. Click **Overview** (ⓘ in the left bar), then **Make a copy** (top right).
 3. In your copy: **Deploy > Test deployments > Install > Done**.
 4. Refresh Gmail, open any email, and click the **Meeting Invite** icon in the right-hand side panel.
@@ -51,8 +50,8 @@ The full click-by-click guide, with screenshots placeholders and troubleshooting
    private project: click **Advanced > Go to … (unsafe)** and **Allow**.
 5. Follow the setup card: get a free key in Google AI Studio, paste it, tap **Save & test key**.
 
-No template link yet, or you prefer not to copy someone else's project? Use the
-**paste-the-files** method in [docs/INSTALL.md](docs/INSTALL.md#option-b-paste-the-files-no-link-needed).
+Prefer not to copy someone else's project, or the link doesn't open for you? Use the
+**paste-the-files** fallback in [docs/INSTALL.md](docs/INSTALL.md#option-b-paste-the-files-no-link-needed).
 
 ### Option: install with clasp (developers)
 
