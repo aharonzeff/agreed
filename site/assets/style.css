@@ -170,3 +170,6 @@ ol.big span.keytypes b{display:inline;color:var(--ink,#1f2328)}
 @media (prefers-reduced-motion:reduce){
   .install-vid-frame video{/* keep controls; do not autoplay */}
 }
+
+/* keep anchored sections clear of the sticky nav */
+[id] { scroll-margin-top: 84px; }
