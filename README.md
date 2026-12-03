@@ -129,6 +129,10 @@ Releasing: bump `VERSION` in `src/Config.gs`, `version` in `package.json` and ad
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [PRIVACY.md](PRIVACY.md)
 and [MARKETPLACE.md](MARKETPLACE.md) (what a one-click public listing would need).
 
+## Credits
+
+The [install walkthrough](https://aharonzeff.github.io/agreed/#install-video) on the website has narration (Microsoft Edge neural TTS, voice en-US-AvaNeural) and an original CC0 instrumental bed. Details: [site/assets/CREDITS.md](site/assets/CREDITS.md).
+
 ## License
 
 [MIT](LICENSE)
