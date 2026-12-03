@@ -40,30 +40,18 @@
       </div>
       <p class="fine">Free and open source (MIT). No account, no server. Uses your own Gemini key from Google, free or paid.</p>
     </div>
-    <div class="mock" aria-label="Illustration: an email thread and the invite card the add-on prefills">
-      <div class="mail">
-        <div class="from"><div class="avatar">SR</div><div><div class="who">Sam Rivera</div><div class="when">to me · 10:42 AM</div></div></div>
-        <p>Great talking! <mark>Monday 7/12 at 9:30</mark> or <mark>Tuesday at 2:00 PM ET</mark> both work for me. Bring Dana if you can.</p>
-        <p style="color:#94a3b8">— Sam | Austin, TX</p>
+    <div class="demo" id="demo">
+      <div class="demo-frame demo-desk">
+        <video id="vd" muted loop playsinline preload="none" poster="assets/demo-desktop.png" width="1280" height="760" aria-label="Demo: Meeting Invite turns 'Monday 9:00 AM works for me' into a ready-to-send Google Calendar invite in Gmail on desktop"
+          data-mp4="assets/demo-desktop.mp4" data-webm="assets/demo-desktop.webm"></video>
       </div>
-      <div class="card" role="img" aria-label="Invite card: Meeting with Globex, Mon Dec 7, 9:30 AM Eastern, 30 minutes, Google Meet, guests Sam and Dana">
-        <div class="bar"><img src="assets/logo.svg" alt=""><div><b>Meeting Invite</b><br><span>Times offered: pick one, check, send</span></div></div>
-        <div class="body">
-          <span class="chip">✓ Mon 7 Dec · 9:30 AM</span> <span class="chip" style="background:#f1f5f9;color:#475569">Tue 8 Dec · 2:00 PM</span>
-          <div class="field"><label>Title</label><div>Meeting with Globex</div></div>
-          <div class="row2">
-            <div class="field"><label>Date</label><div>Mon, Dec 7</div></div>
-            <div class="field"><label>Time</label><div>9:30 AM</div></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label>Time zone</label><div>New York</div></div>
-            <div class="field"><label>Length</label><div>30 min</div></div>
-          </div>
-          <div class="field"><label>Meeting type</label><div>Google Meet</div></div>
-          <div class="field"><label>Guests</label><div>sam@globex.com, dana@globex.com</div></div>
-        </div>
-        <div class="send">Send invite</div>
+      <div class="demo-frame demo-phone">
+        <video id="vp" muted loop playsinline preload="none" poster="assets/demo-phone.png" width="540" height="1100" aria-label="Demo: Meeting Invite in the Gmail phone app turns 'Monday 9:00 AM works for me' into a ready-to-send invite"
+          data-mp4="assets/demo-phone.mp4" data-webm="assets/demo-phone.webm"></video>
       </div>
+      <button type="button" class="demo-play" id="dplay" hidden aria-label="Play demo">▶ Play demo</button>
+      <noscript><img src="assets/demo-desktop.png" alt="Meeting Invite demo in Gmail"></noscript>
+      <p class="demo-cap">An email says "Monday 9:00 AM works for me." Tap the add-on, check the invite, send it.</p>
     </div>
   </div>
 </section>
@@ -206,5 +194,24 @@ clasp push</code></pre>
     <div style="flex-basis:100%">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet and Gemini are trademarks of Google LLC.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var wide=matchMedia('(min-width:821px)').matches;
+  var v=document.getElementById(wide?'vd':'vp');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var btn=document.getElementById('dplay');
+  function load(){
+    if(v.dataset.ready)return;v.dataset.ready=1;
+    ['webm','mp4'].forEach(function(t){var s=document.createElement('source');s.src=v.dataset[t];s.type='video/'+t;v.appendChild(s)});
+    v.preload='auto';v.load();
+  }
+  if(reduce){
+    btn.hidden=false;
+    btn.addEventListener('click',function(){load();v.controls=true;v.play();btn.hidden=true});
+  }else{
+    load();v.autoplay=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){btn.hidden=false;btn.onclick=function(){v.play();btn.hidden=true}});
+  }
+})();
+</script>
 </body>
 </html>

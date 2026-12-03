@@ -10,7 +10,10 @@ date, time and time zone, and shows a ready-to-send Google Calendar invite with 
 the thread as guests. Check it, tap **Send invite**, done. It also works in the Gmail apps
 for Android and iPhone.
 
-![Screenshot of the invite card in Gmail (placeholder)](docs/screenshot-placeholder.png)
+<p align="center"><img src="docs/media/demo-desktop.gif" alt="Demo: an email says Monday 9:00 AM works for me; Meeting Invite prefills the invite and sends it" width="760"></p>
+<p align="center"><img src="docs/media/demo-phone.gif" alt="The same flow in the Gmail phone app" width="240"></p>
+
+<sub>Higher quality: [desktop MP4](https://aharonzeff.github.io/meeting-invite/assets/demo-desktop.mp4) · [phone MP4](https://aharonzeff.github.io/meeting-invite/assets/demo-phone.mp4). All people and addresses in the demo are fictional.</sub>
 
 ## What it does
 
