@@ -14,7 +14,7 @@ To rename again: `APP_NAME` in `src/Config.gs`, `addOns.common.name` in `src/app
 | Placeholder | Where |
 | --- | --- |
 | ~~`TEMPLATE_LINK`~~ **Done (Dec 3, 2026):** https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V | `README.md`, `docs/INSTALL.md`, `site/index.html` |
-| Screenshot placeholders | `docs/screenshot-placeholder.png`, site control panel section |
+| ~~Screenshot placeholders~~ **Done (Dec 3, 2026):** control panel in Gmail is `site/assets/settings-panel.png` (and `.webp`). | `site/index.html` (`#control-panel`)
 | ~~Logo~~ **Done (Dec 3, 2026):** `logoUrl` is `https://aharonzeff.github.io/agreed/assets/addon-logo.png` (from `site/assets/logo.svg`). | `src/appsscript.json` |
 | ~~Copyright holder~~ **Done:** `LICENSE` says Aharon Zeff, 2026 | `LICENSE` |
 

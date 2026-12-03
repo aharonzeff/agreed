@@ -113,15 +113,12 @@
       </ul>
     </div>
     <div>
-      <div class="cp" role="img" aria-label="Illustration of the control panel card">
-        <div class="bar"><img src="assets/logo.svg" alt=""><b>Control panel · v1.0.0</b></div>
-        <div class="grp"><h4>Account</h4><div class="kv"><span>Signed in as</span><b>you@example.com</b></div><div class="kv"><span>Version</span><b>Agreed v1.2.0</b></div></div>
-        <div class="grp"><h4>Gemini API key</h4><div class="kv"><span>Key</span><b>••••••••Kq9Z</b></div><div class="kv"><span>Status</span><b class="ok">✅ Works</b></div><div class="kv"><span>Model</span><b>gemini-3.5-flash-lite</b></div><div class="btns"><i>Change key</i><i>Test key</i><i>Remove key</i></div></div>
-        <div class="grp"><h4>Usage</h4><div class="kv"><span>AI checks this month</span><b>42</b></div></div>
-        <div class="grp"><h4>Defaults</h4><div class="kv"><span>Meeting length</span><b>30 min</b></div><div class="kv"><span>Time zone</span><b>Follow my calendar</b></div><div class="kv"><span>Reminder</span><b>Calendar default</b></div></div>
-        <div class="grp" style="border:0"><div class="btns"><i>Help</i><i>Privacy</i><i>Report a problem</i><i>Source code</i><i>Reset all settings…</i></div></div>
-      </div>
-      <div class="placeholder">Screenshot placeholder: control panel in Gmail<small>Replace with a real 1280×800 screenshot before launch</small></div>
+      <figure class="settings-shot">
+        <picture>
+          <source type="image/webp" srcset="assets/settings-panel.webp">
+          <img src="assets/settings-panel.png" width="1280" height="1140" alt="The Agreed control panel open in the Gmail side panel, showing the signed-in account you@example.com, a masked Gemini key, usage this month, and default meeting length, time zone and reminder settings.">
+        </picture>
+      </figure>
     </div>
   </div>
 </section>
@@ -203,8 +200,9 @@ clasp push</code></pre>
 <footer>
   <div class="wrap">
     <div>© 2026 Aharon Zeff · <a href="https://github.com/aharonzeff/agreed/blob/main/LICENSE">MIT License</a></div>
+    <a class="btn primary" href="mailto:aharonzeff@gmail.com?subject=Agreed%20Gmail%20add-on">Contact Me</a>
     <div><a href="privacy.html">Privacy</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
-    <div style="flex-basis:100%">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet and Gemini are trademarks of Google LLC.</div>
+    <div class="legal-note">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet and Gemini are trademarks of Google LLC.</div>
   </div>
 </footer>
 <script>
