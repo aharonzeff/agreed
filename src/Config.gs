@@ -11,7 +11,7 @@
  */
 
 /** The one version string. Shown in the control panel and logs; bump it with CHANGELOG.md. */
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var APP_NAME = 'Meeting Invite';
 
 var CONFIG = {
@@ -36,8 +36,28 @@ var CONFIG = {
   // Links shown in the control panel (GitHub repo and its GitHub Pages site).
   REPO_URL: 'https://github.com/aharonzeff/meeting-invite',
   SITE_URL: 'https://aharonzeff.github.io/meeting-invite/',
-  AI_STUDIO_KEY_URL: 'https://aistudio.google.com/apikey'
+  AI_STUDIO_KEY_URL: 'https://aistudio.google.com/apikey',
+  BILLING_HELP_URL: 'https://ai.google.dev/gemini-api/docs/billing',
+  GEMINI_TERMS_URL: 'https://ai.google.dev/gemini-api/terms'
 };
+
+/**
+ * Key type the user says they have. Purely informational: the key is sent and used the same
+ * way either way; this only drives the privacy notes. Not set = treated as free.
+ * Source for the wording: Gemini API Additional Terms, https://ai.google.dev/gemini-api/terms
+ * ("Unpaid Services" vs "Paid Services": a key is paid when its Cloud project has active billing).
+ */
+var KEY_TYPES = {
+  free: {
+    label: 'Free key',
+    line: 'Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.'
+  },
+  paid: {
+    label: 'Paid key (billing on)',
+    line: 'Google doesn\'t use your data to improve its products. Recommended for work email.'
+  }
+};
+var KEY_TYPE_ORDER = ['free', 'paid'];
 
 /** Returns a config value, preferring a Script Property with the same name. */
 function cfg_(key) {
@@ -59,7 +79,8 @@ function links_() {
   return {
     repo: repo, help: site + '#install', privacy: site + 'privacy.html', faq: site + '#faq',
     issues: repo + '/issues/new?labels=bug&title=' + encodeURIComponent('[v' + VERSION + '] '),
-    changelog: repo + '/blob/main/CHANGELOG.md', aiStudio: cfg_('AI_STUDIO_KEY_URL')
+    changelog: repo + '/blob/main/CHANGELOG.md', aiStudio: cfg_('AI_STUDIO_KEY_URL'),
+    billing: cfg_('BILLING_HELP_URL'), terms: cfg_('GEMINI_TERMS_URL')
   };
 }
 
@@ -69,6 +90,7 @@ function links_() {
  */
 var SETTINGS_DEFAULTS = {
   'mi.geminiKey': '',
+  'mi.keyType': '',               // 'free' | 'paid' | '' (not chosen yet = treated as free)
   'mi.model': '',                 // '' = CONFIG.GEMINI_MODEL
   'mi.durationMin': '',           // '' = CONFIG.DEFAULT_DURATION_MIN
   'mi.tzMode': 'calendar',        // 'calendar' or an IANA zone id
@@ -91,6 +113,16 @@ var Settings = {
 
   apiKey: function () { return String(Settings.get('mi.geminiKey') || '').trim(); },
   hasKey: function () { return !!Settings.apiKey(); },
+  /** 'free' or 'paid'. Anything else (including not chosen) counts as free, so the warning shows. */
+  keyType: function () { return Settings.get('mi.keyType') === 'paid' ? 'paid' : 'free'; },
+  keyTypeChosen: function () { return KEY_TYPE_ORDER.indexOf(String(Settings.get('mi.keyType') || '')) >= 0; },
+  /** Saves 'free' or 'paid'; returns false (and saves nothing) for any other value. */
+  setKeyType: function (t) {
+    t = String(t || '');
+    if (KEY_TYPE_ORDER.indexOf(t) < 0) return false;
+    Settings.set('mi.keyType', t);
+    return true;
+  },
   model: function () { return String(Settings.get('mi.model') || cfg_('GEMINI_MODEL')).trim(); },
   durationMin: function () {
     var n = Number(Settings.get('mi.durationMin'));

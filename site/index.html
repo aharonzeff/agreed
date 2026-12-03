@@ -38,7 +38,7 @@
         <a class="btn primary" href="#install">Install free in 5 minutes</a>
         <a class="btn ghost" href="https://github.com/aharonzeff/meeting-invite">View on GitHub</a>
       </div>
-      <p class="fine">Free and open source (MIT). No account, no server. Uses your own free Gemini key from Google.</p>
+      <p class="fine">Free and open source (MIT). No account, no server. Uses your own Gemini key from Google, free or paid.</p>
     </div>
     <div class="mock" aria-label="Illustration: an email thread and the invite card the add-on prefills">
       <div class="mail">
@@ -144,7 +144,8 @@
         <li><b>Overview → Make a copy</b><span>Click ⓘ Overview in the left bar, then Make a copy at the top right. The copy is yours.</span></li>
         <li><b>Deploy → Test deployments → Install</b><span>In your copy. Then click Done.</span></li>
         <li><b>Open Gmail and approve</b><span>Refresh Gmail, open an email, click the Meeting Invite icon on the right. Google says "hasn't verified this app" because it's your own private copy: Advanced → Go to … → Allow.</span></li>
-        <li><b>Paste your free Gemini key</b><span>The setup card links to Google AI Studio. Create a key, paste it, tap Save &amp; test key. Done.</span></li>
+        <li><b>Paste your Gemini key, free or paid</b><span>The setup card links to Google AI Studio. Create a key, paste it, pick the <strong>Key type</strong>, tap Save &amp; test key. Done.</span>
+          <span class="keytypes"><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.<br><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.<br>Nothing goes to the add-on&#39;s author either way. <a href="#key-type">Free or paid?</a></span></li>
       </ol>
       <div class="box">
         <h3>Get the add-on</h3>
@@ -172,7 +173,7 @@ clasp push</code></pre>
     <div class="privacy">
       <div class="pain"><h3>Nothing goes to us</h3><p>No account, no tracking, no analytics. The author never sees your email, calendar, key or usage.</p></div>
       <div class="pain"><h3>Only the open thread</h3><p>Google's add-on permission lets it read only the thread you have open. It can't read other mail or send email.</p></div>
-      <div class="pain"><h3>Free key vs. billing</h3><p>On Google's free tier, Google may use what's sent to improve its products and you may see "busy" errors. Turn on billing for your key and Google doesn't use it for that, with higher limits.</p></div>
+      <div class="pain"><h3>Free key or paid key</h3><p><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email. <b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email. Nothing goes to the add-on&#39;s author either way.</p></div>
     </div>
     <p style="margin-top:22px"><a href="privacy.html">Read the full privacy policy →</a></p>
   </div>
@@ -182,9 +183,12 @@ clasp push</code></pre>
   <div class="wrap faq">
     <h2>Questions</h2>
     <details><summary>What does it cost?</summary><p>The add-on is free and open source. It uses Google's Gemini AI with your own key. On Google's free tier that costs nothing (with daily and per-minute limits). If you turn on billing for your key, a check costs a fraction of a cent, roughly $1–2 a month for someone who opens about 30 threads every workday. That's an estimate; Google bills you directly.</p></details>
-    <details><summary>How do I get a free Gemini key? Do I need a paid plan?</summary><p>No paid plan needed. Go to <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, sign in with any Google account, click Create API key and copy it. The add-on's setup card links straight there and has a Test key button. Google's terms say the Gemini API is for people 18 and over.</p></details>
+    <details id="key-type" open><summary>Free key or paid key: which should I pick?</summary><p>Nothing goes to the add-on&#39;s author either way. The difference is what Google may do with the email text sent to Gemini, under <a href="https://ai.google.dev/gemini-api/terms">Google&#39;s Gemini API terms</a> (also on the <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing page</a>):</p>
+      <ul><li><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.</li><li><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.</li></ul>
+      <p>In the EEA, Switzerland and the UK, Google&#39;s terms allow only paid use, so use a paid key there. You pick the key type on the setup card or in the control panel; it doesn&#39;t change how the key works, and if you skip it the add-on treats the key as free and shows the warning.</p></details>
+    <details><summary>How do I get a free key, or a paid one?</summary><p><b>Free:</b> go to <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, sign in with any Google account, click Create API key and copy it. No credit card. <b>Paid:</b> in AI Studio, open <a href="https://aistudio.google.com/projects">Projects</a> and click <b>Set up billing</b> next to the key&#39;s project, add a payment method and prepay credit (Google asks for at least $5). The same key then counts as paid. Google&#39;s guide: <a href="https://ai.google.dev/gemini-api/docs/billing">Gemini API billing</a>. The add-on&#39;s setup card links to both and has a Test key button. Google&#39;s terms say the Gemini API is for people 18 and over.</p></details>
     <details><summary>Does it work on my phone?</summary><p>Yes. After the one-time install on a computer, it shows up in the Gmail app on Android and iPhone: open a thread, scroll to the bottom and tap the Meeting Invite icon.</p></details>
-    <details><summary>Does it work with Google Workspace (work or school) accounts?</summary><p>Yes, unless your admin blocks it. Some organizations restrict unreviewed apps or Apps Script. If you see a "blocked" message, ask your admin to allow it, or use a personal Gmail account. Many companies also need billing turned on for the Gemini key so email isn't used by Google to improve its products.</p></details>
+    <details><summary>Does it work with Google Workspace (work or school) accounts?</summary><p>Yes, unless your admin blocks it. Some organizations restrict unreviewed apps or Apps Script. If you see a "blocked" message, ask your admin to allow it, or use a personal Gmail account. For work email, use a paid key (billing on), so Google doesn't use the email text to improve its products.</p></details>
     <details><summary>Can I set up an in-person meeting?</summary><p>Yes. Choose "In person" as the meeting type and enter the address or place; it goes on the calendar event and no video link is added. If the thread mentions a café or office, the location is often prefilled for you.</p></details>
     <details><summary>Is every Google Meet link new?</summary><p>Yes. Each invite creates its own Calendar event with its own new Meet link.</p></details>
     <details><summary>The thread mentions Zoom or Teams. What happens?</summary><p>The add-on creates Google Meet links. If the thread mentions another video tool it tells you, so you can switch to In person or paste your own link into the description.</p></details>

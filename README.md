@@ -26,14 +26,16 @@ for Android and iPhone.
   model, version and what's new, usage this month, defaults (meeting length, time zone that
   follows your calendar, reminder, your organization's name), help links and Reset.
 - **Private by design**: no server, no account. Emails go from your Google account straight
-  to Google's Gemini API with **your own free key**. See [PRIVACY.md](PRIVACY.md).
+  to Google's Gemini API with **your own key, free or paid**. Nothing goes to the add-on's author either way.
+  On a free key, Google may use the email text to improve its products and people may review it;
+  on a paid key (billing on) it doesn't. See [Free or paid key](#free-or-paid-key) and [PRIVACY.md](PRIVACY.md).
 - Nothing is created until you tap **Send invite**. The add-on never sends email itself;
   Google Calendar sends the invitations.
 
 ## What you need
 
 - A Google account (personal Gmail or Google Workspace).
-- A free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). No credit card.
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey): free (no credit card) or paid (billing on).
 - 5 minutes on a computer for the first install (after that it also works on your phone).
 
 ## Install (5 minutes, no coding)
@@ -48,7 +50,8 @@ The full click-by-click guide, with screenshots placeholders and troubleshooting
 4. Refresh Gmail, open any email, and click the **Meeting Invite** icon in the right-hand side panel.
    Approve access. Google shows "Google hasn't verified this app" because the copy is your own
    private project: click **Advanced > Go to … (unsafe)** and **Allow**.
-5. Follow the setup card: get a free key in Google AI Studio, paste it, tap **Save & test key**.
+5. Follow the setup card: get a key in Google AI Studio, paste it, pick **Key type** (Free key or
+   Paid key), and tap **Save & test key**.
 
 Prefer not to copy someone else's project, or the link doesn't open for you? Use the
 **paste-the-files** fallback in [docs/INSTALL.md](docs/INSTALL.md#option-b-paste-the-files-no-link-needed).
@@ -79,6 +82,23 @@ To connect an existing project instead, copy `.clasp.json.example` to `.clasp.js
 | `userinfo.email` | Know which address is yours, so you are not added as your own guest and the control panel can show the signed-in account. |
 
 Not requested: full Gmail access, sending mail, Drive, Contacts, or broad `cloud-platform` access.
+
+
+## Free or paid key
+
+Each user picks a key type on the setup card and in the control panel. **Nothing goes to the add-on's
+author either way.** The choice is informational (the key works the same); it shows what Google may do
+with the email text sent to Gemini, per [Google's Gemini API terms](https://ai.google.dev/gemini-api/terms) and
+[pricing page](https://ai.google.dev/gemini-api/docs/pricing):
+
+| Key type | What it means |
+| --- | --- |
+| **Free key** | Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email. |
+| **Paid key (billing on)** | Google doesn't use your data to improve its products. Recommended for work email. |
+
+A key is paid when its Google Cloud project has active billing ([how to turn it on](https://ai.google.dev/gemini-api/docs/billing), or step 5 of
+[docs/INSTALL.md](docs/INSTALL.md)). In the EEA, Switzerland and the UK,
+Google's terms allow only paid use, so use a paid key there. Unset = treated as free, with the warning shown.
 
 ## Cost
 

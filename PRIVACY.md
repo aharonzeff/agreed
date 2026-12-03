@@ -1,6 +1,6 @@
 # Privacy
 
-_Last updated: December 2, 2026_
+_Last updated: December 3, 2026_
 
 Meeting Invite is open-source software that runs **inside your own Google account**
 (as a Google Apps Script add-on). There is no server run by the author, no sign-up and no tracking.
@@ -24,6 +24,7 @@ sees your emails, your calendar, your key or your usage.
 All stored data lives in your own Google account (Apps Script user properties and cache):
 
 - your Gemini API key (shown only masked, last 4 characters, in the control panel),
+- the key type you picked (Free key or Paid key), which only changes the privacy notes you see,
 - your control panel choices (meeting length, time zone, reminder, organization name,
   other addresses, model),
 - a count of AI checks this month, the last key test result, and threads you dismissed,
@@ -37,23 +38,33 @@ The add-on creates an event only when you tap **Send invite**. Google Calendar t
 invitation to the guests, as it does for any event you create. The add-on also looks at events on
 your calendar around the proposed time to warn about duplicates; that information stays in your account.
 
-## About Google's Gemini API: free tier vs. billing
+## Free key or paid key: what it means for your privacy
 
-Your key is between you and Google, under
-[Google's Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms). Please read them. In short:
+You choose the key, and the add-on asks which kind it is (**Key type** on the setup card and in the
+control panel). **Nothing goes to the add-on's author either way.** The choice is informational: the
+add-on sends the same request with either key and can't check your billing. What changes is what
+Google may do with the email text, under
+[Google's Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms) (see also the
+[pricing page](https://ai.google.dev/gemini-api/docs/pricing), which lists "Content used to improve our products" for the free tier and
+"Content **not** used to improve our products" for the paid tier):
 
-- **Free tier (no billing on the key):** Google says content you send on unpaid services may be
-  used to improve its products, and human reviewers may read it. Free keys also have usage limits,
-  and Google's service is sometimes busy; the add-on then shows "Gemini is busy, tap Re-check".
-- **Billing turned on for the key (paid tier):** Google says it does not use your prompts or
-  responses to improve its products, and paid keys get higher limits and fewer busy errors. A typical
-  check costs a fraction of a cent.
+- **Free key:** Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.
+  Google's terms say that on unpaid services it uses what you submit and the responses to improve its
+  products, that human reviewers may read, annotate and process API input and output (after
+  disconnecting it from your account and key), and not to submit sensitive, confidential or personal
+  information. Free keys also have usage limits and are busier.
+- **Paid key (billing on):** Google doesn't use your data to improve its products. Recommended for work email.
+  A key is paid when its Google Cloud project has an active billing account. Google's terms say it
+  then doesn't use your prompts or responses to improve its products, processes them under its Data
+  Processing Addendum, and logs them for a limited time only to detect abuse and for legal
+  requirements. A typical check costs a fraction of a cent. How to turn billing on:
+  [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing) or [step 5 of the install guide](https://github.com/aharonzeff/meeting-invite/blob/main/docs/INSTALL.md).
+- **In the European Economic Area, Switzerland or the UK:** Google's terms allow only paid use when an
+  app is made available to users there, so use a **paid key**. (The terms also say the paid-tier data
+  rules apply there to all Gemini API use, even free quota.)
 
-- **In the European Economic Area, Switzerland or the UK:** Google's terms say the paid-tier data
-  handling applies to all Gemini API use there, including free quota.
-
-Google's terms also say the Gemini API is for people 18 or older. If your emails are confidential,
-turn on billing for your key (Google AI Studio > Billing) or don't use the add-on on those threads.
+If you leave Key type unset, the add-on treats your key as free and shows the free-key warning.
+Google's terms also say the Gemini API is for people 18 or older.
 
 ## Google user data
 

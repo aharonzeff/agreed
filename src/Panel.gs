@@ -28,8 +28,32 @@ var Panel = {
 
   privacyBlurb_: function () {
     return '<font color="#5f6368">Your emails go only from your Google account to Google\'s Gemini API, using your own key. ' +
-      'Nothing is sent to the author of this add-on. On a free key Google may use what is sent to improve its products; ' +
-      'turning on billing for the key changes that.</font>';
+      'Nothing is sent to the author of this add-on, whichever key type you use. ' +
+      'What Google may do with that text depends on your key type.</font>';
+  },
+
+  // ---------------------------------------------------------------- key type (informational only)
+  /** Radio choice Free / Paid, preselected from the saved type (not chosen = Free). */
+  keyTypeInput_: function (fieldName) {
+    var cur = Settings.keyType();
+    var w = CardService.newSelectionInput().setType(CardService.SelectionInputType.RADIO_BUTTON)
+      .setFieldName(fieldName).setTitle('Key type');
+    KEY_TYPE_ORDER.forEach(function (t) { w.addItem(KEY_TYPES[t].label, t, t === cur); });
+    return w;
+  },
+  /** One short plain line per option, shown under the choice. */
+  keyTypeLines_: function () {
+    return CardService.newTextParagraph().setText(KEY_TYPE_ORDER.map(function (t) {
+      return '<b>' + KEY_TYPES[t].label + ':</b> ' + KEY_TYPES[t].line;
+    }).join('<br>'));
+  },
+  /** The chosen type for the panel; a free (or unset) type also gets the warning line. */
+  keyTypeStatus_: function () {
+    var t = Settings.keyType(), out = [];
+    out.push(Cards.text_('Key type', KEY_TYPES[t].label, Settings.keyTypeChosen() ? '' : 'Not chosen yet, so treated as a free key'));
+    if (t === 'free') out.push(Cards.warn_(KEY_TYPES.free.line));
+    else out.push(CardService.newTextParagraph().setText('<font color="#5f6368">' + KEY_TYPES.paid.line + '</font>'));
+    return out;
   },
 
   // ---------------------------------------------------------------- setup (first run / change key)
@@ -41,15 +65,19 @@ var Panel = {
     if (mode === 'setup') {
       c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
         'This add-on reads the open thread, finds the meeting time you agreed on, and prefills a Google Calendar invite.<br><br>' +
-        'It uses Google\'s Gemini AI with <b>your own free API key</b>, so there is no account to create and no one else sees your email.')));
+        'It uses Google\'s Gemini AI with <b>your own API key</b> (free or paid), so there is no account to create and the add-on\'s author never sees your email.')));
     }
-    c.addSection(CardService.newCardSection().setHeader('Step 1 · Get a free key')
+    c.addSection(CardService.newCardSection().setHeader('Step 1 · Get a key')
       .addWidget(CardService.newTextParagraph().setText(
-        'Open Google AI Studio, sign in with any Google account, tap <b>Create API key</b>, and copy it. No credit card needed.'))
-      .addWidget(CardService.newButtonSet().addButton(Cards.linkBtn_('Open Google AI Studio ↗', L.aiStudio))));
+        'Open Google AI Studio, sign in with any Google account, tap <b>Create API key</b>, and copy it. A free key needs no credit card. ' +
+        'For a paid key, tap <b>Set up billing</b> next to the key\'s project in AI Studio.'))
+      .addWidget(CardService.newButtonSet().addButton(Cards.linkBtn_('Open Google AI Studio ↗', L.aiStudio))
+        .addButton(Cards.linkBtn_('About paid keys ↗', L.billing))));
     var s2 = CardService.newCardSection().setHeader('Step 2 · Paste it here')
       .addWidget(CardService.newTextInput().setFieldName('geminiKey').setTitle('Gemini API key')
-        .setHint('Usually starts with "AIza". Stored only in your Google account.'));
+        .setHint('Usually starts with "AIza". Stored only in your Google account.'))
+      .addWidget(Panel.keyTypeInput_('keyType'))
+      .addWidget(Panel.keyTypeLines_());
     s2.addWidget(CardService.newButtonSet()
       .addButton(Cards.btn_('Save & test key', 'saveKey', { from: mode }, true)));
     c.addSection(s2);
@@ -67,8 +95,9 @@ var Panel = {
   /** Shown after a first-run key is saved and works. */
   readyCard_: function (res) {
     var s = CardService.newCardSection()
-      .addWidget(Cards.text_('Gemini key', '✅ ' + Cards.esc_(res.message)))
-      .addWidget(CardService.newTextParagraph().setText(
+      .addWidget(Cards.text_('Gemini key', '✅ ' + Cards.esc_(res.message)));
+    Panel.keyTypeStatus_().forEach(function (w) { s.addWidget(w); });
+    s      .addWidget(CardService.newTextParagraph().setText(
         'You\'re all set. Open any email thread where you agreed on a time and the invite form appears here.<br><br>' +
         'On your phone: open the thread in the Gmail app, scroll to the bottom, and tap the <b>' + APP_NAME + '</b> icon.'));
     return CardService.newCardBuilder().setHeader(Cards.header_('Setup complete')).addSection(s)
@@ -94,6 +123,7 @@ var Panel = {
       var help = Panel.keyStatusHelp_(st);
       if (help) ks.addWidget(Cards.warn_(help));
       ks.addWidget(Cards.text_('Model in use', Cards.esc_(Settings.model()), Settings.get('mi.model') ? 'Custom model' : 'Default model'));
+      Panel.keyTypeStatus_().forEach(function (w) { ks.addWidget(w); });
       ks.addWidget(CardService.newButtonSet()
         .addButton(Cards.btn_('Change key', 'showChangeKey', {}))
         .addButton(Cards.btn_('Test key', 'testSavedKey', {}))
@@ -102,7 +132,13 @@ var Panel = {
       ks.addWidget(Cards.text_('Key', 'No key yet', 'The add-on needs your free Gemini key to read threads.'))
         .addWidget(Cards.text_('Model in use', Cards.esc_(Settings.model())))
         .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add key', 'showChangeKey', {}, true)));
+      Panel.keyTypeStatus_().forEach(function (w) { ks.addWidget(w); });
     }
+    ks.addWidget(Panel.keyTypeInput_('set_keytype'))
+      .addWidget(Panel.keyTypeLines_())
+      .addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Save key type', 'saveKeyType', {}))
+        .addButton(Cards.linkBtn_('About paid keys ↗', L.billing)));
     c.addSection(ks);
 
     // Usage
@@ -195,6 +231,7 @@ function saveKey(e) {
     return notify_('Not saved: ' + res.message);
   }
   Settings.set('mi.geminiKey', key);
+  Settings.setKeyType(formStr_(e, 'keyType'));
   Settings.setKeyStatus(res.ok ? 'ok' : res.kind, res.message);
   var toast = res.ok ? 'Key saved and working' : 'Key saved. ' + res.message;
   if (p.from === 'change') {
@@ -210,6 +247,12 @@ function testSavedKey(e) {
   var res = Gas.testKey();
   Settings.setKeyStatus(res.ok ? 'ok' : res.kind, res.message);
   return update_(Panel.controlPanel(), res.ok ? 'Key works' : res.message.slice(0, 120));
+}
+
+/** Control panel: save the key type the user says they have (informational; the key is used the same way). */
+function saveKeyType(e) {
+  if (!Settings.setKeyType(formStr_(e, 'set_keytype'))) return notify_('Pick Free key or Paid key.');
+  return update_(Panel.controlPanel(), 'Key type saved: ' + KEY_TYPES[Settings.keyType()].label);
 }
 
 function removeKey(e) {
@@ -232,6 +275,7 @@ function saveSettings(e) {
   Settings.set('mi.reminder', rem === 'default' ? '' : rem);
   Settings.set('mi.company', formStr_(e, 'set_company').replace(/[\u0000-\u001f{}]+/g, ' ').trim().slice(0, 60));
   Settings.set('mi.otherAddresses', Core.emails(formStr_(e, 'set_addresses')).slice(0, 10).join(','));
+  Settings.setKeyType(formStr_(e, 'set_keytype'));   // the key type radio is on the same card
   var oldModel = String(Settings.get('mi.model') || '');
   Settings.set('mi.model', model);
   if (model !== oldModel) Settings.set('mi.keyStatus', '');

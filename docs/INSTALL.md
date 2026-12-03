@@ -1,7 +1,7 @@
 # Install Meeting Invite (no coding)
 
 Time: about 5 minutes, on a computer (Chrome, Edge, Firefox or Safari). After that it also works in the
-Gmail app on your phone. You need a Google account and a free Gemini API key (step 5 shows how).
+Gmail app on your phone. You need a Google account and a Gemini API key, free or paid (step 5 shows how and what the difference is).
 
 **Option A** (copy the template) is the main way and takes a few clicks. **Option B** (paste the files)
 is the fallback: it gives the same result without opening anyone else's project.
@@ -41,12 +41,38 @@ That's expected: the app is your own private copy that Google hasn't reviewed. C
 then **Go to Copy of Meeting Invite (unsafe)**, review the permissions, and click **Allow**.
 The README explains each permission.
 
-**5. Add your free Gemini key.**
-The add-on shows a setup card:
-1. Tap **Open Google AI Studio ↗** (https://aistudio.google.com/apikey), sign in, click **Create API key**,
-   and copy the key (it usually starts with `AIza`).
-2. Paste it into **Gemini API key** and tap **Save & test key**.
-You'll see **Setup complete**. Done!
+**5. Add your Gemini key (free or paid).**
+First decide which kind of key you want. **Nothing goes to the add-on's author either way**; the
+difference is what Google may do with the email text the add-on sends to Gemini
+([Gemini API terms](https://ai.google.dev/gemini-api/terms), [pricing](https://ai.google.dev/gemini-api/docs/pricing)):
+
+| Key type | What it means |
+| --- | --- |
+| **Free key** | Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email. |
+| **Paid key (billing on)** | Google doesn't use your data to improve its products. Recommended for work email. |
+
+In the EEA, Switzerland or the UK, Google's terms allow only paid use, so use a paid key there.
+
+*Get a free key:*
+1. On the setup card, tap **Open Google AI Studio ↗** (https://aistudio.google.com/apikey), sign in and click
+   **Create API key**. Copy the key (it usually starts with `AIza`). No credit card needed.
+
+*Get a paid key (billing on)* (Google's guide: [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing)):
+1. Create a key as above (or use one you have).
+2. In AI Studio open the [Projects](https://aistudio.google.com/projects) or
+   [API keys](https://aistudio.google.com/api-keys) page and click **Set up billing** in the
+   *Billing Tier* column of that key's project.
+3. Pick your country, add your contact details and payment method (or choose an existing billing
+   account), then prepay credit (Google asks for a minimum of $5) or pick Postpay if offered.
+4. Check the project now shows a paid tier on the Projects page (or the
+   [Billing page](https://aistudio.google.com/billing)). The same key is now a paid key.
+
+*Then, in the add-on:*
+1. Paste the key into **Gemini API key**.
+2. Under **Key type**, choose **Free key** or **Paid key (billing on)**. If you skip it, the add-on
+   treats the key as free and shows the free-key warning. The key works the same either way; you can
+   change the type later in **⚙ Control panel > Gemini API key > Save key type**.
+3. Tap **Save & test key**. You'll see **Setup complete**. Done!
 
 **6. Use it.**
 Open a thread where a time was agreed or offered. The card shows a prefilled invite. Check it, then tap
@@ -90,7 +116,7 @@ from https://script.google.com and delete the key in Google AI Studio.
 | No icon in Gmail | Refresh Gmail. Show the side panel (‹ at bottom right). Check you installed from your copy, signed in to the same account. |
 | "This app is blocked" or your admin message | Your Google Workspace admin restricts unreviewed apps or Apps Script. Ask them to allow it (Admin console > Security > Access and data control > API controls), or use a personal Gmail account. |
 | "Gemini key problem" | Control panel > Change key, paste a fresh key from AI Studio. |
-| "Gemini usage limit reached" | Free keys have per-minute and per-day limits. Wait and tap Re-check, or turn on billing for the key in AI Studio. |
+| "Gemini usage limit reached" | Free keys have per-minute and per-day limits. Wait and tap Re-check, or turn on billing for the key in AI Studio (step 5), then set Key type to Paid in the control panel. |
 | "Gemini is busy" | Google's service is overloaded for a moment. Tap Re-check. Happens more on free keys. |
 | Wrong time zone | Control panel > Defaults > Time zone. "Follow my Google Calendar" uses your calendar's zone. |
 | Nothing found but there is a time | Tap Re-check. Or use **Create invite by hand**. |

@@ -150,3 +150,6 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 /* grid children may shrink below their content (long code lines scroll inside <pre>) */
 .hero .wrap>*,.panel-grid>*,.install>*,.problem>*,.steps>*,.features>*,.privacy>*{min-width:0}
+ol.big span.keytypes{display:block;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fafbff;font-size:.92rem;line-height:1.5}
+ol.big span.keytypes b{display:inline;color:var(--ink,#1f2328)}
+.faq ul{margin:6px 0 10px 18px;padding:0}

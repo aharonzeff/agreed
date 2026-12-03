@@ -4,6 +4,19 @@ All notable changes to Meeting Invite for Gmail. The version shown in the add-on
 control panel is the `VERSION` constant in `src/Config.gs`; keep it, `package.json`
 and this file in sync (the tests check).
 
+## 1.1.0 — 2026-12-03
+
+- New **Key type** choice on the setup card and in the control panel: *Free key* or *Paid key (billing on)*.
+  It's stored per user and is informational only (the key works the same either way); it decides which
+  privacy note you see. Not chosen yet = treated as free, with the warning shown.
+  - Free: Google may use the email text sent to Gemini to improve its products, and people may review it.
+    Not recommended for work or sensitive email.
+  - Paid: Google doesn't use your data to improve its products. Recommended for work email.
+- The control panel shows the chosen key type, with an "About paid keys" link to Google's billing guide.
+- Docs, site and privacy policy explain free vs paid keys, with links to Google's Gemini API terms.
+- Manifest: `https://ai.google.dev/` added to the allowed link prefixes (for the billing guide link).
+  Re-paste `appsscript.json` along with the `.gs` files when updating a copy.
+
 ## Docs — 2026-12-03
 
 - The shared template is live: Option A (copy the template) is now the main install path, with the

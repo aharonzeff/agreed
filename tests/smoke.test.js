@@ -25,7 +25,7 @@ function mk(kind) { const p = builder(kind); p.__proxy = p; return p; }
 const CardService = new Proxy({}, { get(t, p) {
   if (p === 'TextButtonStyle') return { FILLED: 'FILLED', OUTLINED: 'OUTLINED' };
   if (p === 'LoadIndicator') return { SPINNER: 'SPINNER', NONE: 'NONE' };
-  if (p === 'SelectionInputType') return { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX' };
+  if (p === 'SelectionInputType') return { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX', RADIO_BUTTON: 'RADIO_BUTTON' };
   if (String(p).startsWith('new')) return () => { const b = builder(String(p).slice(3)); b.__proxy = b; return b; };
   throw new Error('CardService.' + String(p) + ' not stubbed');
 } });
@@ -119,7 +119,7 @@ const logged = []; const realLog = console.log;
 const consoleStub = { log: (m) => logged.push(String(m)) };
 const src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n') +
   '\nreturn { onHomepage, onGmailMessageOpen, recheck, createInvite, selectSlot, showForm, showManualForm, dismiss, undismiss, analyze_, Cards,' +
-  ' Panel, Gas, Settings, VERSION, openControlPanel, openControlPanelUniversal, showChangeKey, saveKey, testSavedKey, removeKey, saveSettings, confirmReset, doReset, cancelNav };';
+  ' Panel, Gas, Settings, VERSION, KEY_TYPES, openControlPanel, openControlPanelUniversal, showChangeKey, saveKey, testSavedKey, removeKey, saveKeyType, saveSettings, confirmReset, doReset, cancelNav };';
 const api0 = null;
 const api = new Function('CardService', 'Utilities', 'GmailApp', 'UrlFetchApp', 'Calendar', 'PropertiesService', 'CacheService', 'ScriptApp', 'Session', 'module', 'console', 'Date',
   src)(CardService, Utilities, GmailApp, UrlFetchApp, Calendar, PropertiesService, CacheService, ScriptApp, Session, undefined, consoleStub, FakeDate);
@@ -416,6 +416,59 @@ t('control panel: account, masked key + status, model, version, usage, defaults,
   assert.ok(out.includes('Follow my Google Calendar (Asia/Jerusalem)'), 'calendar zone option');
   assert.ok(out.includes('/issues/new'), 'issues link');
   assert.ok(tx.includes('DecoratedText:0') || /AI checks this month/.test(out));
+});
+const FREE_LINE = 'Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.';
+const PAID_LINE = 'Google doesn\'t use your data to improve its products. Recommended for work email.';
+const plain = (x) => x.replace(/\\u0027/g, "'");
+t('key type: exact wording, two options, stored as free | paid', () => {
+  assert.strictEqual(api.KEY_TYPES.free.label, 'Free key'); assert.strictEqual(api.KEY_TYPES.free.line, FREE_LINE);
+  assert.strictEqual(api.KEY_TYPES.paid.label, 'Paid key (billing on)'); assert.strictEqual(api.KEY_TYPES.paid.line, PAID_LINE);
+  assert.deepStrictEqual(Object.keys(api.KEY_TYPES), ['free', 'paid']);
+});
+t('key type: not chosen -> treated as Free, setup card offers both with one line each, panel warns', () => {
+  delete store['mi.keyType'];
+  assert.strictEqual(api.Settings.keyType(), 'free'); assert.strictEqual(api.Settings.keyTypeChosen(), false);
+  args2.length = 0;
+  const setup = plain(card(api.Panel.setupCard(null, 'setup')));
+  assert.ok(texts().includes('SelectionInput:keyType'), 'radio on the setup card');
+  assert.ok(setup.includes('RADIO_BUTTON') && setup.includes('"Free key","free",true') && setup.includes('"Paid key (billing on)","paid",false'), setup.slice(0, 300));
+  assert.ok(setup.includes(FREE_LINE) && setup.includes(PAID_LINE), 'one line per option');
+  assert.ok(/Nothing is sent to the author of this add-on, whichever key type/.test(setup));
+  assert.ok(setup.includes('https://ai.google.dev/gemini-api/docs/billing'), 'billing help link');
+  args2.length = 0;
+  const panel = plain(card(api.openControlPanel({})));
+  assert.ok(texts().includes('DecoratedText:Free key') && panel.includes('Not chosen yet, so treated as a free key'), 'shows Free when unset');
+  assert.ok(panel.includes('⚠ ' + FREE_LINE), 'free warning shown');
+  assert.ok(texts().includes('SelectionInput:set_keytype') && texts().includes('TextButton:Save key type'));
+  const man = JSON.parse(fs.readFileSync(path.join(dir, 'appsscript.json'), 'utf8'));
+  assert.ok(man.addOns.common.openLinkUrlPrefixes.includes('https://ai.google.dev/'), 'billing link allowed');
+});
+t('key type: Save key type -> Paid shown with its line and no free warning; bad values are refused', () => {
+  const kt = (v, f) => ({ commonEventObject: { parameters: {}, formInputs: { [f || 'set_keytype']: { stringInputs: { value: [v] } } } } });
+  args2.length = 0;
+  const out = plain(card(api.saveKeyType(kt('paid'))));
+  assert.strictEqual(store['mi.keyType'], 'paid');
+  assert.ok(out.includes('Key type saved: Paid key (billing on)') && texts().includes('DecoratedText:Paid key (billing on)'), out.slice(0, 300));
+  assert.ok(out.includes(PAID_LINE) && !out.includes('⚠ ' + FREE_LINE) && !out.includes('Not chosen yet'));
+  assert.ok(out.includes('"Paid key (billing on)","paid",true'), 'radio preselects the saved type');
+  assert.ok(plain(card(api.saveKeyType(kt('enterprise')))).includes('Pick Free key or Paid key'));
+  assert.strictEqual(store['mi.keyType'], 'paid', 'invalid value ignored');
+  api.saveKeyType(kt('free')); assert.strictEqual(store['mi.keyType'], 'free');
+  args2.length = 0; const back = plain(card(api.openControlPanel({})));
+  assert.ok(back.includes('⚠ ' + FREE_LINE) && !back.includes('Not chosen yet'));
+});
+t('key type: saveKey stores the choice from the setup card; the key is used the same way either way', () => {
+  const sent = {};
+  const capture = (label) => (url, o) => { sent[label] = { url, headers: o.headers, payload: o.payload }; return { getResponseCode: () => 200, getContentText: () => '{"candidates":[{"content":{"parts":[{"text":"OK"}]}}]}' }; };
+  const ev2 = (type) => ({ commonEventObject: { parameters: { from: 'change' }, formInputs: { geminiKey: { stringInputs: { value: [TEST_KEY] } }, keyType: { stringInputs: { value: [type] } } } } });
+  UrlFetchApp.fetch = capture('paid'); api.saveKey(ev2('paid')); assert.strictEqual(store['mi.keyType'], 'paid');
+  UrlFetchApp.fetch = capture('free'); api.saveKey(ev2('free')); assert.strictEqual(store['mi.keyType'], 'free');
+  assert.deepStrictEqual(sent.paid, sent.free, 'key type must not change the request');
+  const se = (o) => ({ commonEventObject: { parameters: {}, formInputs: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { stringInputs: { value: [v] } }])) } });
+  api.saveSettings(se({ set_duration: '30', set_tz: 'calendar', set_reminder: 'default', set_company: '', set_addresses: '', set_model: '', set_keytype: 'paid' }));
+  assert.strictEqual(store['mi.keyType'], 'paid', 'Save settings also keeps the radio on the same card');
+  delete store['mi.keyType'];
+  UrlFetchApp.fetch = okModel; store['mi.keyStatus'] = JSON.stringify({ state: 'ok', atMs: 1 });
 });
 t('control panel is reachable from the ⋮ menu (universal action) and the manifest lists it', () => {
   const out = card(api.openControlPanelUniversal({}));
