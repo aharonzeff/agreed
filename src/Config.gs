@@ -33,9 +33,9 @@ var CONFIG = {
   CACHE_VERSION: 'p1',                // bump on result-format changes so old cached cards are ignored
   FALLBACK_TZ: 'UTC',                 // only if neither the calendar nor the script has a zone
 
-  // Links shown in the control panel. Replace OWNER/REPO once the GitHub repo exists.
-  REPO_URL: 'https://github.com/OWNER/meeting-invite-for-gmail',
-  SITE_URL: 'https://OWNER.github.io/meeting-invite-for-gmail/',
+  // Links shown in the control panel (GitHub repo and its GitHub Pages site).
+  REPO_URL: 'https://github.com/aharonzeff/meeting-invite',
+  SITE_URL: 'https://aharonzeff.github.io/meeting-invite/',
   AI_STUDIO_KEY_URL: 'https://aistudio.google.com/apikey'
 };
 

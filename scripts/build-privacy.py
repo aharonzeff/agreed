@@ -22,7 +22,7 @@ html = f"""<!doctype html>
 {body}
 <p><a href="index.html">← Back to Meeting Invite</a></p>
 </main>
-<footer><div class="wrap"><div>© 2026 Meeting Invite contributors · MIT License</div><div><a href="index.html">Home</a> · <a href="https://github.com/OWNER/meeting-invite-for-gmail">GitHub</a></div></div></footer>
+<footer><div class="wrap"><div>© 2026 Aharon Zeff · MIT License</div><div><a href="index.html">Home</a> · <a href="https://github.com/aharonzeff/meeting-invite">GitHub</a></div></div></footer>
 </body>
 </html>
 """

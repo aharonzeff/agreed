@@ -17,8 +17,7 @@ To rename: `APP_NAME` in `src/Config.gs`, `addOns.common.name` in `src/appsscrip
 
 | Placeholder | Where |
 | --- | --- |
-| `OWNER` (GitHub account or org) | `src/Config.gs` (`REPO_URL`, `SITE_URL`), `src/appsscript.json` (Help link, `openLinkUrlPrefixes`), README, site, SECURITY, CONTRIBUTING, issue template |
-| `TEMPLATE_LINK` (view-only link to the template Apps Script project) | README, `docs/INSTALL.md` |
+| `TEMPLATE_LINK` (view-only link to the template Apps Script project, owned by aharonzeff@gmail.com) | `README.md`, `docs/INSTALL.md`, `site/index.html` (search for `TEMPLATE_LINK`) |
 | Screenshot placeholders | `docs/screenshot-placeholder.png`, site control panel section |
 | Logo | `src/appsscript.json` `logoUrl` currently points at Google's Calendar icon (fine for private copies, **not allowed** for a Marketplace listing). Upload `site/assets/logo.svg` as PNG and use that URL. |
 | Copyright holder | `LICENSE` says "Meeting Invite contributors" |
@@ -33,12 +32,9 @@ To rename: `APP_NAME` in `src/Config.gs`, `addOns.common.name` in `src/appsscrip
 The template owner's email shows as the project owner to people who open it. Use a project-specific Google
 account if that matters.
 
-## Open decisions
+## Decisions (Dec 3, 2026)
 
-1. GitHub account or org for the repo (and so the Pages URL).
-2. Final name (above).
-3. Domain + hosting: GitHub Pages works for the site now (`.github/workflows/pages.yml` deploys `site/`).
-   A Marketplace listing later needs a **custom domain you verify in Google Search Console** (brand verification).
-4. Whether to pursue the Marketplace listing (see MARKETPLACE.md, including the two review risks:
-   asking users for an API key, and the Gemini API terms for EEA/UK/Swiss users and "not for consumer use").
-5. Who owns the template project and the support inbox (GitHub issues is the default support channel).
+- Name: Meeting Invite.
+- Repo: https://github.com/aharonzeff/meeting-invite (public). Site: https://aharonzeff.github.io/meeting-invite/ (GitHub Pages).
+- License holder: Aharon Zeff. Template owner: aharonzeff@gmail.com (link pending).
+- Not going to the Marketplace yet.

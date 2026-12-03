@@ -1,5 +1,5 @@
 {
-  "name": "meeting-invite-for-gmail",
+  "name": "meeting-invite",
   "version": "1.0.0",
   "private": true,
   "description": "Gmail add-on: turn an agreed meeting time in an email thread into a Google Calendar invite in one tap. Bring your own free Gemini key.",

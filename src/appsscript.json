@@ -28,7 +28,7 @@
       "openLinkUrlPrefixes": [
         "https://aistudio.google.com/",
         "https://github.com/",
-        "https://OWNER.github.io/"
+        "https://aharonzeff.github.io/"
       ],
       "homepageTrigger": {
         "runFunction": "onHomepage",
@@ -41,7 +41,7 @@
         },
         {
           "label": "Help",
-          "openLink": "https://OWNER.github.io/meeting-invite-for-gmail/#install"
+          "openLink": "https://aharonzeff.github.io/meeting-invite/#install"
         }
       ]
     },

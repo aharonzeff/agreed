@@ -65,5 +65,5 @@ advertising and not read by humans.
 
 ## Contact
 
-Questions: open an issue at https://github.com/OWNER/meeting-invite-for-gmail/issues (please don't
+Questions: open an issue at https://github.com/aharonzeff/meeting-invite/issues (please don't
 paste email content or keys).

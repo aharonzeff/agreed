@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security problem
-    url: https://github.com/OWNER/meeting-invite-for-gmail/security/advisories/new
+    url: https://github.com/aharonzeff/meeting-invite/security/advisories/new
     about: Please report security issues privately (see SECURITY.md).

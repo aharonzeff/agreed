@@ -13,8 +13,8 @@ Thanks for helping! Bug reports, fixes, translations and docs are all welcome.
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/meeting-invite-for-gmail.git
-cd meeting-invite-for-gmail
+git clone https://github.com/aharonzeff/meeting-invite.git
+cd meeting-invite
 npm test
 ```
 

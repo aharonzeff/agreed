@@ -4,7 +4,7 @@
 
 Please **do not open a public issue** for security problems. Use GitHub's private
 vulnerability reporting: **Security > Report a vulnerability** on this repository
-(https://github.com/OWNER/meeting-invite-for-gmail/security/advisories/new).
+(https://github.com/aharonzeff/meeting-invite/security/advisories/new).
 We aim to reply within 7 days.
 
 Please include the version (Control panel > Account > Version), steps to reproduce, and impact.

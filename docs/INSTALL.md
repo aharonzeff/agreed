@@ -15,7 +15,8 @@ does the same thing without needing anyone's template link.
 ## Option A: copy the template (recommended)
 
 **1. Open the template project.**
-Click the template link: **TEMPLATE_LINK**
+Click the template link: **coming soon** <!-- TEMPLATE_LINK: replace "coming soon" with the shared Apps Script link -->
+(Not published yet. Until it is, use [Option B](#option-b-paste-the-files-no-link-needed).)
 Make sure you're signed in to the Google account you use for Gmail (check the avatar top right).
 It opens the Apps Script editor in read-only mode.
 

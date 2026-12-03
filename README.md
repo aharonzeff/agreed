@@ -41,7 +41,9 @@ for Android and iPhone.
 The full click-by-click guide, with screenshots placeholders and troubleshooting, is in
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
 
-1. Open the **[template project](TEMPLATE_LINK)** (signed in to the Google account you use for Gmail).
+1. Open the **template project** (signed in to the Google account you use for Gmail).
+   **Template link coming soon** <!-- TEMPLATE_LINK: replace this line with the shared Apps Script link -->.
+   Until then, use Option B (paste the files) in [docs/INSTALL.md](docs/INSTALL.md#option-b-paste-the-files-no-link-needed).
 2. Click **Overview** (ⓘ in the left bar), then **Make a copy** (top right).
 3. In your copy: **Deploy > Test deployments > Install > Done**.
 4. Refresh Gmail, open any email, and click the **Meeting Invite** icon in the right-hand side panel.
@@ -57,8 +59,8 @@ No template link yet, or you prefer not to copy someone else's project? Use the
 ```bash
 npm install -g @google/clasp
 clasp login                       # once; also turn on https://script.google.com/home/usersettings > Google Apps Script API
-git clone https://github.com/OWNER/meeting-invite-for-gmail.git
-cd meeting-invite-for-gmail
+git clone https://github.com/aharonzeff/meeting-invite.git
+cd meeting-invite
 clasp create --type standalone --title "Meeting Invite" --rootDir src
 clasp push                        # uploads src/*.gs and src/appsscript.json
 clasp open                        # then Deploy > Test deployments > Install
