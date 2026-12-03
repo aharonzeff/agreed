@@ -41,6 +41,8 @@ for Android and iPhone.
 
 ## Install (5 minutes, no coding)
 
+**[Watch the 1-minute install](https://aharonzeff.github.io/agreed/#install-video)** on the website.
+
 The full click-by-click guide, with screenshots placeholders and troubleshooting, is in
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
 

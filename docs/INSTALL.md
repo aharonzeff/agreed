@@ -14,6 +14,8 @@ is the fallback: it gives the same result without opening anyone else's project.
 
 ## Option A: copy the template (recommended)
 
+Prefer to watch? The [1-minute install video](https://aharonzeff.github.io/agreed/#install-video) on the website walks through the same steps.
+
 **1. Open the template project.**
 Click the template link: **[Agreed template](https://script.google.com/d/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V/edit)**
 (view-only, owned by aharonzeff@gmail.com; it contains only the files in [`src/`](../src) and no keys).
