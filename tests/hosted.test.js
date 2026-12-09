@@ -3,7 +3,7 @@
 // Loads every .gs file with stubbed Apps Script services. Run: node tests/hosted.test.js
 const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
 const dir = path.join(__dirname, '..', 'src');
-const order = ['Config.gs', 'Core.gs', 'Gas.gs', 'Hosted.gs', 'Cards.gs', 'Panel.gs', 'Actions.gs', 'Code.gs'];
+const order = ['Config.gs', 'Core.gs', 'Gas.gs', 'Hosted.gs', 'Stats.gs', 'Cards.gs', 'Panel.gs', 'Actions.gs', 'Code.gs'];
 const HOSTED_KEY = 'AIzaSyHOSTED000000000000000000000000Hk1';
 const USER_KEY = 'AIzaSyUSER00000000000000000000000000Uk2';
 
@@ -101,8 +101,8 @@ const script = {};
 const lock = { held: false, busy: false, acquired: 0, writesOutsideLock: [] };
 const scriptProps = {
   getProperty: k => (k in script ? script[k] : null),
-  setProperty: (k, v) => { if (/^q\./.test(k) && !lock.held) lock.writesOutsideLock.push(k); script[k] = String(v); },
-  deleteProperty: k => { if (/^q\./.test(k) && !lock.held) lock.writesOutsideLock.push(k); delete script[k]; },
+  setProperty: (k, v) => { if (/^(q|s|d)\./.test(k) && !lock.held) lock.writesOutsideLock.push(k); script[k] = String(v); },
+  deleteProperty: k => { if (/^(q|s|d)\./.test(k) && !lock.held) lock.writesOutsideLock.push(k); delete script[k]; },
   getKeys: () => Object.keys(script)
 };
 const PropertiesService = { getScriptProperties: () => scriptProps, getUserProperties: () => userProps };
@@ -117,7 +117,7 @@ const logged = [];
 const consoleStub = { log: m => logged.push(String(m)) };
 
 const src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n') +
-  '\nreturn { onHomepage, onGmailMessageOpen, recheck, analyze_, Cards, Panel, Gas, Hosted, Settings, Core, llmBackend_, openControlPanel, removeKey, showChangeKey, doReset, giveConsent, withdrawConsent };';
+  '\nreturn { onHomepage, onGmailMessageOpen, recheck, analyze_, Cards, Panel, Gas, Hosted, Stats, Settings, Core, llmBackend_, openControlPanel, removeKey, showChangeKey, doReset, giveConsent, withdrawConsent, openUsageStats, refreshUsageStats, saveKey };';
 const api = new Function('CardService', 'Utilities', 'GmailApp', 'UrlFetchApp', 'Calendar', 'PropertiesService', 'CacheService', 'LockService',
   'ScriptApp', 'Session', 'module', 'console', 'Date', src)(CardService, Utilities, GmailApp, UrlFetchApp, Calendar, PropertiesService, CacheService,
   LockService, ScriptApp, Session, undefined, consoleStub, FakeDate);
@@ -378,5 +378,112 @@ t('no address from Google: counts by the temporary user key, or refuses with the
   assert.ok(!JSON.stringify(script).includes('TMPKEY123'), 'temporary key hashed too');
   api.Hosted.release(r.ticket);
   Session.getTemporaryActiveUserKey = () => '';
+});
+
+// ------------------------------------------------------------------ publisher usage stats (Stats.gs)
+const statsKeys = () => Object.keys(script).filter(k => /^(s|d)\./.test(k)).sort();
+const formEv = (fields) => ({ gmail: { accessToken: 'a', messageId: 'm2' + threadN },
+  commonEventObject: { parameters: {}, formInputs: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, { stringInputs: { value: [v] } }])) } });
+t('stats: pure helpers (day offsets, labels, summary, expiry)', () => {
+  const d9 = Date.UTC(2026, 11, 9, 5);
+  assert.strictEqual(Core.dayKeyBefore(d9, 0), '20261209');
+  assert.strictEqual(Core.dayKeyBefore(d9, 9), '20261130');
+  assert.strictEqual(Core.dayLabel('20261209'), 'Dec 9');
+  assert.deepStrictEqual(Core.statsSummary({ a: 10, b: 3, z: 0 }, { b: 2, c: 1 }, { c: 1, d: 1 }, 10), { a: 4, f: 13, o: 3, hl: 1, k: 2 });
+  assert.ok(Core.isExpiredStatsKey('d.20261109', '20261209', 30));
+  assert.ok(!Core.isExpiredStatsKey('d.20261110', '20261209', 30), '30 days including today');
+  assert.ok(!Core.isExpiredStatsKey('q.20260101.s1', '20261209', 30));
+  assert.ok(!Core.isExpiredStatsKey('OWNER_EMAIL', '20261209', 30));
+});
+t('stats: only the OWNER_EMAIL account sees the Publisher section, and only in hosted mode', () => {
+  delete script.OWNER_EMAIL;
+  as('alex@acme.example'); args2.length = 0; card(api.openControlPanel({}));
+  assert.ok(!texts().includes('TextButton:Usage stats (publisher)'));
+  script.OWNER_EMAIL = 'Owner@Example.com';
+  args2.length = 0; card(api.openControlPanel({}));
+  assert.ok(!texts().includes('TextButton:Usage stats (publisher)'), 'another user must not see it');
+  args2.length = 0; let out = card(api.openUsageStats({}));
+  assert.ok(!out.includes('Usage stats · publisher only'), 'handler refuses other users');
+  as('owner@example.com'); args2.length = 0; card(api.openControlPanel({}));
+  assert.ok(texts().includes('TextButton:Usage stats (publisher)'), 'owner sees it (case-insensitive)');
+  const saved = script.HOSTED_GEMINI_KEY; delete script.HOSTED_GEMINI_KEY;
+  args2.length = 0; card(api.openControlPanel({}));
+  assert.ok(!texts().includes('TextButton:Usage stats (publisher)'), 'template copies (no hosted mode) never show it');
+  script.HOSTED_GEMINI_KEY = saved;
+});
+t('stats: today counts active users, free checks, own-key checks, users at the limit, own-key users', () => {
+  Object.keys(script).filter(k => /^(q|s|d)\./.test(k)).forEach(k => delete script[k]);
+  // u1: 10 free checks -> at the limit
+  as('u1@x.example'); for (let i = 0; i < 10; i++) openThread();
+  // u2: 2 free checks
+  as('u2@x.example'); openThread(); openThread();
+  // u3: own key, 3 checks
+  as('u3@x.example'); userProps.setProperty('mi.geminiKey', USER_KEY);
+  openThread(); openThread(); openThread();
+  // u4: saves an own key (no check)
+  as('u4@x.example'); api.saveKey(formEv({ geminiKey: USER_KEY }));
+  const h = api.Stats.history(30);
+  assert.strictEqual(h.length, 30);
+  const t0 = h[0];
+  assert.strictEqual(t0.day, today());
+  assert.strictEqual(t0.f, 12, JSON.stringify(t0));
+  assert.strictEqual(t0.o, 3, JSON.stringify(t0));
+  assert.strictEqual(t0.hl, 1, JSON.stringify(t0));
+  assert.strictEqual(t0.k, 2, JSON.stringify(t0));
+  assert.strictEqual(t0.a, 4, JSON.stringify(t0));
+  const dump = JSON.stringify(script);
+  assert.ok(!/u1@|u2@|u3@|u4@|owner@|example/i.test(dump.replace(/"(HOSTED_GEMINI_KEY|OWNER_EMAIL)":"[^"]*"/g, '')), 'no emails in script properties: ' + dump);
+  statsKeys().forEach(k => assert.ok(/^(s|d)\.\d{8}/.test(k), k));
+});
+t('stats: owner card shows today, global cap status and history, without emails or ids', () => {
+  as('owner@example.com'); args2.length = 0;
+  const out = card(api.openUsageStats({}));
+  assert.ok(out.includes('pushCard'));
+  const tx = texts();
+  assert.ok(out.includes('Usage stats · publisher only'), out.slice(0, 300));
+  assert.ok(tx.includes('DecoratedText:4'), 'active users: ' + tx);
+  assert.ok(tx.includes('DecoratedText:15'), 'total checks 12+3');
+  assert.ok(/12 free checks · 3 on users/.test(out), 'breakdown in bottom label');
+  assert.ok(/12 of 2000/.test(tx), 'global cap: ' + tx);
+  assert.ok(/Last 30 days/.test(out));
+  assert.ok(!/@/.test(tx.replace(/DecoratedText:[^|]*publisher[^|]*\|?/g, '')), 'no emails on the card');
+  const ids = Object.values(script).join(' ').match(/[0-9a-f]{16}/g) || [];
+  ids.forEach(id => assert.ok(!out.includes(id), 'hashed id shown'));
+  args2.length = 0; const r = card(api.refreshUsageStats({}));
+  assert.ok(r.includes('updateCard'));
+});
+t('stats: global cap hits are counted per user', () => {
+  script.HOSTED_DAILY_GLOBAL_CAP = '12';
+  as('u5@x.example'); openThread();   // refused: 12 free checks already used today
+  as('u5@x.example'); openThread();   // again: same user
+  const t0 = api.Stats.history(1)[0];
+  assert.strictEqual(t0.g, 1, JSON.stringify(t0));
+  delete script.HOSTED_DAILY_GLOBAL_CAP;
+});
+t('stats: day rollover folds yesterday into a summary and deletes per-id counters; 30-day prune', () => {
+  const y = today();
+  NOW += 86400000;   // next UTC day
+  as('u2@x.example'); openThread();   // first check of the new day triggers the rollover
+  assert.ok(script['d.' + y], 'summary for yesterday: ' + Object.keys(script).join(','));
+  assert.ok(!Object.keys(script).some(k => new RegExp('^(q|s)\\.' + y + '\\.').test(k)), 'yesterday per-id counters deleted');
+  const h = api.Stats.history(30);
+  assert.strictEqual(h[0].f, 1);
+  assert.strictEqual(h[1].day, y);
+  assert.strictEqual(h[1].f, 12, JSON.stringify(h[1]));
+  assert.strictEqual(h[1].a, 4);
+  // an old summary 31 days back is pruned
+  const old = Core.dayKeyBefore(NOW, 31);
+  script['d.' + old] = '{"a":9}';
+  api.Stats.history(30);
+  assert.ok(!('d.' + old in script), 'old summary pruned');
+  assert.ok(script['d.' + y]);
+});
+t('stats: a busy lock never blocks a user; stats are skipped', () => {
+  lock.busy = true;
+  as('u6@x.example'); userProps.setProperty('mi.geminiKey', USER_KEY);
+  const n0 = calls.length; openThread();
+  assert.strictEqual(calls.length, n0 + 1, 'own-key check still runs');
+  lock.busy = false;
+  assert.deepStrictEqual(lock.writesOutsideLock, [], 'stats writes happen under the script lock');
 });
 console.log('\n' + ok + ' hosted tests passed');

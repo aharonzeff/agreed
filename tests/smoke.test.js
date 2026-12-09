@@ -3,7 +3,7 @@
 // The clock is frozen at Tue 2026-12-01 12:00 UTC so the dated scenarios never go stale.
 const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
 const dir = path.join(__dirname, '..', 'src');
-const order = ['Config.gs', 'Core.gs', 'Gas.gs', 'Hosted.gs', 'Cards.gs', 'Panel.gs', 'Actions.gs', 'Code.gs'];
+const order = ['Config.gs', 'Core.gs', 'Gas.gs', 'Hosted.gs', 'Stats.gs', 'Cards.gs', 'Panel.gs', 'Actions.gs', 'Code.gs'];
 const FIXED_NOW = Date.UTC(2026, 11, 1, 12);
 const RealDate = Date;
 class FakeDate extends RealDate { constructor(...a) { if (a.length) super(...a); else super(FIXED_NOW); } static now() { return FIXED_NOW; } }

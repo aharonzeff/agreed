@@ -15,7 +15,7 @@
  */
 
 /** The one version string. Shown in the control panel and logs; bump it with CHANGELOG.md. */
-var VERSION = '1.3.0';
+var VERSION = '1.3.1';
 var APP_NAME = 'Agreed';
 
 var CONFIG = {

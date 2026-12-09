@@ -786,6 +786,50 @@ var Core = (function () {
     return 'Free AI checks are switched off right now.' + own;
   }
 
+  /** The UTC day key (YYYYMMDD) n days before the day of ms. */
+  function dayKeyBefore(ms, n) { return dayKey(Number(ms) - n * 86400000); }
+
+  /** "20261209" -> "Dec 9" (UTC). */
+  function dayLabel(day) {
+    var mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var m = /^(\d{4})(\d{2})(\d{2})$/.exec(String(day));
+    return m ? mons[Number(m[2]) - 1] + ' ' + Number(m[3]) : String(day);
+  }
+
+  /**
+   * One day's usage summary from hashed-id counters.
+   * hosted: {uid: free checks}, own: {uid: own-key checks}, gem: {uid: 1} (own Gemini key saved).
+   * perUser: free checks per user per day.
+   * Returns {a, f, o, hl, k, g}: active users (union of all ids), free checks, own-key checks,
+   * users who reached the per-user free limit, users who saved their own key, counted cap hits (filled by caller).
+   */
+  function statsSummary(hosted, own, gem, perUser) {
+    var active = {}, f = 0, o = 0, hl = 0, k = 0;
+    Object.keys(hosted || {}).forEach(function (id) {
+      var n = Number(hosted[id]) || 0;
+      if (n <= 0) return;
+      active[id] = 1; f += n;
+      if (perUser > 0 && n >= perUser) hl++;
+    });
+    Object.keys(own || {}).forEach(function (id) {
+      var n = Number(own[id]) || 0;
+      if (n <= 0) return;
+      active[id] = 1; o += n;
+    });
+    Object.keys(gem || {}).forEach(function (id) { if (gem[id]) { active[id] = 1; k++; } });
+    return { a: Object.keys(active).length, f: f, o: o, hl: hl, k: k };
+  }
+
+  /** True if key is a stats property (s.YYYYMMDD.xNN shards or d.YYYYMMDD daily summary) older than keepDays. */
+  function isExpiredStatsKey(key, today, keepDays) {
+    var m = /^(?:s|d)\.(\d{8})(?:\.|$)/.exec(String(key));
+    if (!m) return false;
+    var day = m[1];
+    // day < today - (keepDays - 1)
+    var t = Date.UTC(+today.slice(0, 4), +today.slice(4, 6) - 1, +today.slice(6, 8));
+    return day < dayKeyBefore(t, keepDays - 1);
+  }
+
   // ------------------------------------------------------------ duplicates
   /**
    * time: {startMs,endMs}. attendeeEmails: []. own: events created by this add-on for this thread.
@@ -833,7 +877,8 @@ var Core = (function () {
     monthKey: monthKey, remindersFor: remindersFor, isPersonalDomain: isPersonalDomain, dateFromPickerMs: dateFromPickerMs, dateToPickerMs: dateToPickerMs,
     weekdayOf: weekdayOf, isAutomated: isAutomated,
     dayKey: dayKey, nextUtcMidnight: nextUtcMidnight, clampInt: clampInt, hex: hex, quotaShard: quotaShard,
-    quotaDecision: quotaDecision, isStaleQuotaKey: isStaleQuotaKey, limitMessage: limitMessage
+    quotaDecision: quotaDecision, isStaleQuotaKey: isStaleQuotaKey, limitMessage: limitMessage,
+    dayKeyBefore: dayKeyBefore, dayLabel: dayLabel, statsSummary: statsSummary, isExpiredStatsKey: isExpiredStatsKey
   };
 })();
 

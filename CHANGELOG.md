@@ -4,6 +4,18 @@ All notable changes to Agreed (formerly Meeting Invite) for Gmail. The version s
 control panel is the `VERSION` constant in `src/Config.gs`; keep it, `package.json`
 and this file in sync (the tests check).
 
+## 1.3.1 — 2026-12-09
+
+- **Private usage stats for the publisher** (`src/Stats.gs`, hosted mode only). When the Script Property
+  `OWNER_EMAIL` holds the publisher's Google account, that account's control panel shows a **Publisher**
+  section with a **Usage stats (publisher)** button. The card shows, per UTC day: active users, AI checks
+  (free checks and checks on users' own keys), users who hit the per-user free limit, users on their own
+  key, the global cap status and users turned away by it, and the last 30 days. Counts only: users are
+  counted by the same one-way hashed id as the free-check counters; no email address is stored or shown.
+  Everyone else, and every template copy, sees nothing new.
+- Earlier days' per-user counters are now folded into a daily totals summary (`d.YYYYMMDD`) before they are
+  deleted, so per-user data still never outlives its day. Summaries are kept for 30 days, then pruned.
+
 ## 1.3.0 — 2026-12-09
 
 Groundwork for the Google Workspace Marketplace edition (one-click install). Copies of the template are

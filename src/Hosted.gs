@@ -18,6 +18,7 @@
  *   HOSTED_DAILY_GLOBAL_CAP    free checks for everyone per day (default 2000, max 10000, 0 = off)
  *   HOSTED_MODEL               model for hosted checks (default CONFIG.GEMINI_MODEL)
  *   HOSTED_SALT                optional random string mixed into the user hash
+ *   OWNER_EMAIL                publisher's Google account: shows the private usage stats (Stats.gs)
  */
 var Hosted = {
   KEY_PROP: 'HOSTED_GEMINI_KEY',
@@ -57,13 +58,9 @@ var Hosted = {
     try { var o = JSON.parse(Hosted.props_().getProperty(k) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
   },
 
-  /** Deletes counters from earlier days (runs under the lock, once per day). */
+  /** Folds earlier days' counters into daily stats summaries and deletes them (under the lock, once per day). */
   cleanup_: function (today) {
-    try {
-      var p = Hosted.props_();
-      p.getKeys().filter(function (k) { return Core.isStaleQuotaKey(k, today); })
-        .forEach(function (k) { p.deleteProperty(k); });
-    } catch (e) { /* best effort */ }
+    try { Stats.rollup_(today); } catch (e) { /* best effort */ }
   },
 
   /** {used, limit, left, resetMs} for the current user today. No lock: display only. */
@@ -89,7 +86,10 @@ var Hosted = {
       if (totalRaw === null) Hosted.cleanup_(day);              // first check of the day
       var total = Number(totalRaw) || 0, shard = Hosted.readShard_(sk), used = Number(shard[uid]) || 0;
       var d = Core.quotaDecision(used, total, Hosted.perUser(), Hosted.globalCap());
-      if (!d.ok) return { ok: false, reason: d.reason, left: d.left, ticket: null };
+      if (!d.ok) {
+        if (d.reason === 'global') Stats.recordGlobalHit_(day, uid);   // publisher stats only
+        return { ok: false, reason: d.reason, left: d.left, ticket: null };
+      }
       shard[uid] = used + 1;
       p.setProperty(sk, JSON.stringify(shard));
       p.setProperty(tk, String(total + 1));

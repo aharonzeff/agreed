@@ -31,7 +31,8 @@ The code is the same. Hosted mode switches on only when the deployment's Script 
 - The counter id is the first 16 hex characters of SHA-256(`agreed-quota|` + salt + email). The email is
   never stored. Salt: Script Property `HOSTED_SALT` if set, else the script ID.
 - Counters live in Script Properties as `q.YYYYMMDD.sNN` (32 JSON shards) and `q.YYYYMMDD.all`.
-  The first check of a new UTC day deletes the previous day's counters.
+  The first check of a new UTC day folds the previous day's counters into a daily totals summary
+  (`d.YYYYMMDD`, see below) and then deletes the previous day's per-user counters.
 - Updates run under `LockService.getScriptLock()`, so two users at the same moment can't overshoot a limit.
   If the lock can't be had within 8 seconds the user sees "Lots of people are using Agreed right now".
 - In hosted mode, execution logs keep only state fields (status, counts, error kind). Subjects, evidence,
@@ -47,6 +48,7 @@ The code is the same. Hosted mode switches on only when the deployment's Script 
 | `HOSTED_DAILY_GLOBAL_CAP` | `2000` | Clamped to 0-10,000. |
 | `HOSTED_MODEL` | `gemini-3.5-flash-lite` | Model for free checks. Users' own keys use their own Model setting. |
 | `HOSTED_SALT` | script ID | Optional random string for the counter hash. Set once; changing it resets today's counts. |
+| `OWNER_EMAIL` | (none) | The publisher's Google account. Only this account sees the **Usage stats (publisher)** button. |
 
 Keep the Marketplace Apps Script project private (no viewers or editors besides the publisher), separate
 from the shared template, and restrict the Gemini key in Google Cloud to the Generative Language API.
@@ -55,3 +57,42 @@ from the shared template, and restrict the Gemini key in Google Cloud to the Gen
 
 At gemini-3.5-flash-lite list prices ($0.30 per million input tokens, $2.50 per million output tokens) a check
 costs about $0.002, so the default global cap bounds free checks at about $4 a day (about $120 a month).
+
+## Private usage stats (publisher only)
+
+Open Gmail as the account in `OWNER_EMAIL` → open the Agreed side panel → ⋮ menu → **Control panel** →
+**Publisher** → **Usage stats (publisher)**. **Refresh** redraws it. Nobody else sees the section, and the
+`openUsageStats` / `refreshUsageStats` handlers check the owner again before showing anything. Without
+`OWNER_EMAIL`, or without hosted mode (template copies), there is no stats view.
+
+| On the card | Meaning (UTC day) |
+| --- | --- |
+| Active users | Unique hashed users who ran an AI check (free or own key) or saved their own key that day |
+| AI checks | Successful AI checks: free checks on the hosted key + checks on users' own keys |
+| Users who hit the 10/day free limit | Users whose free checks reached `HOSTED_DAILY_PER_USER` |
+| Users on their own key | Users who ran a check with their own Gemini key, or saved one, that day |
+| Global cap today | Free checks used today of `HOSTED_DAILY_GLOBAL_CAP`, percent, left, and how many users were turned away by the cap |
+| Last 30 days | One line per day with the same numbers (days with no use are hidden) |
+
+Storage (Script Properties):
+
+| Key | Content | Kept |
+| --- | --- | --- |
+| `s.YYYYMMDD.oNN` | `{hashedId: own-key checks}` in 32 shards | Today only |
+| `s.YYYYMMDD.kNN` | `{hashedId: 1}` own key saved | Today only |
+| `s.YYYYMMDD.gNN` | `{hashedId: 1}` turned away by the global cap | Today only |
+| `d.YYYYMMDD` | Daily totals `{a, f, o, hl, k, g}` (no ids) | 30 days |
+
+At the first check, or the first stats view, of a new UTC day, earlier days' `q.*` and `s.*` counters are
+folded into `d.YYYYMMDD` and deleted; summaries older than 30 days are pruned. Per-user (hashed-id) data
+therefore never outlives its UTC day. Size: today's shards grow with users (a hashed id plus count is about
+25 bytes; 32 shards hold tens of thousands of users within the 9 KB per-property limit), and 30 summaries
+are a few KB, well inside the 500 KB store.
+
+Stats writes use the script lock and are best effort: if the lock is busy, the user's check still runs and
+that one stats event is skipped.
+
+**Installs** are not counted here: Apps Script add-ons get no install event. Google shows install counts
+(domain, seat and individual installs) and listing visits on the **Analytics** tab of the Google Workspace
+Marketplace SDK in the Cloud console, and install events in Google Analytics if you opt in
+([Get analytics about app usage](https://developers.google.com/workspace/marketplace/use-analytics)).

@@ -162,6 +162,7 @@ var Gas = {
     } else {
       Settings.bumpUsage();
       r = Gas.geminiFetch_(Settings.apiKey(), Settings.model(), body);
+      if (r.code === 200) Stats.recordOwnCheck();   // publisher stats (hosted deployments only)
       if (r.code !== 200) {
         var err = Gas.geminiError_(r.code, r.text);
         if (err.kind === 'invalid_key' || err.kind === 'quota' || err.kind === 'bad_model') Settings.setKeyStatus(err.kind, '');

@@ -76,6 +76,42 @@ var Panel = {
     return c.build();
   },
 
+
+  /** Publisher-only stats: today, global cap, and 30 days of daily totals (no ids, no emails). */
+  statsCard_: function () {
+    var rows = Stats.history(Stats.KEEP_DAYS), t = rows[0];
+    var cap = Hosted.globalCap(), per = Hosted.perUser();
+    var hostedToday = t.f;
+    var c = CardService.newCardBuilder().setHeader(Cards.header_('Usage stats · publisher only'));
+    var today = CardService.newCardSection().setHeader('Today (' + Core.dayLabel(t.day) + ', UTC)');
+    today.addWidget(Cards.text_('Active users', String(t.a), 'Unique users who used the AI or saved their own key'))
+      .addWidget(Cards.text_('AI checks', String(t.f + t.o), t.f + ' free checks · ' + t.o + ' on users\' own keys'))
+      .addWidget(Cards.text_('Users who hit the ' + per + '/day free limit', String(t.hl)))
+      .addWidget(Cards.text_('Users on their own key', String(t.k), 'Used or saved their own Gemini key today'));
+    c.addSection(today);
+
+    var g = CardService.newCardSection().setHeader('Global cap today');
+    if (cap <= 0 || per <= 0) {
+      g.addWidget(Cards.text_('Free checks', 'Switched off', 'HOSTED_DAILY_GLOBAL_CAP or HOSTED_DAILY_PER_USER is 0'));
+    } else {
+      var pct = Math.min(100, Math.round(hostedToday * 100 / cap));
+      g.addWidget(Cards.text_('Free checks used', hostedToday + ' of ' + cap, pct + '% · ' + Math.max(0, cap - hostedToday) + ' left · resets at midnight UTC'));
+    }
+    g.addWidget(Cards.text_('Users turned away by the global cap', String(t.g)));
+    c.addSection(g);
+
+    var lines = rows.filter(function (r, i) { return i === 0 || r.a || r.f || r.o || r.k || r.g; }).map(function (r) {
+      return '<b>' + Core.dayLabel(r.day) + '</b> · ' + r.a + ' users · ' + (r.f + r.o) + ' checks (' + r.f + ' free) · ' +
+        r.hl + ' at limit · ' + r.k + ' own key' + (r.g ? ' · ' + r.g + ' hit global cap' : '');
+    });
+    c.addSection(CardService.newCardSection().setHeader('Last ' + Stats.KEEP_DAYS + ' days (UTC)')
+      .addWidget(CardService.newTextParagraph().setText(lines.join('<br>')))
+      .addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Counts only. Users are counted by a one-way code; no email addresses are stored.</font>')));
+    c.addSection(CardService.newCardSection().addWidget(CardService.newButtonSet()
+      .addButton(Cards.btn_('Refresh', 'refreshUsageStats', {}))));
+    return c.build();
+  },
+
   // ---------------------------------------------------------------- key type (informational only)
   /** Radio choice Free / Paid, preselected from the saved type (not chosen = Free). */
   keyTypeInput_: function (fieldName) {
@@ -245,6 +281,13 @@ var Panel = {
     d.addWidget(CardService.newButtonSet().addButton(Cards.btn_('Save settings', 'saveSettings', {}, true)));
     c.addSection(d);
 
+    // Publisher only (Script Property OWNER_EMAIL, hosted mode): private usage stats
+    if (Stats.isOwner_()) {
+      c.addSection(CardService.newCardSection().setHeader('Publisher')
+        .addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Only you see this section.</font>'))
+        .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Usage stats (publisher)', 'openUsageStats', {}))));
+    }
+
     // Help & links
     c.addSection(CardService.newCardSection().setHeader('Help & links')
       .addWidget(CardService.newButtonSet()
@@ -300,6 +343,7 @@ function saveKey(e) {
   Settings.set('mi.geminiKey', key);
   Settings.setKeyType(formStr_(e, 'keyType'));
   Settings.setKeyStatus(res.ok ? 'ok' : res.kind, res.message);
+  Stats.recordKeySaved();   // publisher stats (hosted deployments only)
   var toast = res.ok ? 'Key saved and working' : 'Key saved. ' + res.message;
   if (p.from === 'change') {
     return CardService.newActionResponseBuilder()
@@ -379,3 +423,15 @@ function doReset(e) {
 }
 
 function cancelNav(e) { return CardService.newActionResponseBuilder().setNavigation(CardService.newNavigation().popCard()).build(); }
+
+/** Publisher only: private usage stats card. Anyone else gets the control panel. */
+function openUsageStats(e) {
+  if (!Stats.isOwner_()) return update_(Panel.controlPanel(), '');
+  return push_(Panel.statsCard_());
+}
+
+/** Publisher only: redraw the stats card in place. */
+function refreshUsageStats(e) {
+  if (!Stats.isOwner_()) return update_(Panel.controlPanel(), '');
+  return update_(Panel.statsCard_(), 'Updated');
+}
