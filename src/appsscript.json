@@ -24,12 +24,13 @@
   "addOns": {
     "common": {
       "name": "Agreed",
-      "logoUrl": "https://aharonzeff.github.io/agreed/assets/addon-logo.png",
+      "logoUrl": "https://agreed.aharonzeff.com/assets/addon-logo.png",
       "openLinkUrlPrefixes": [
         "https://aistudio.google.com/",
         "https://ai.google.dev/",
         "https://github.com/",
-        "https://aharonzeff.github.io/"
+        "https://aharonzeff.github.io/",
+        "https://agreed.aharonzeff.com/"
       ],
       "homepageTrigger": {
         "runFunction": "onHomepage",
@@ -42,7 +43,7 @@
         },
         {
           "label": "Help",
-          "openLink": "https://aharonzeff.github.io/agreed/#install"
+          "openLink": "https://agreed.aharonzeff.com/#install"
         }
       ]
     },

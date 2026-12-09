@@ -554,7 +554,7 @@ t('Reset all settings asks first, then wipes only this user\'s settings and show
 t('public edition ships no personal data, no hardcoded key, and only narrow scopes', () => {
   const files = fs.readdirSync(dir).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
   // the public repo/site owner handle is allowed in URLs; nothing else personal
-  const scrubbed = files.replace(/github\.com\/aharonzeff\/|aharonzeff\.github\.io\//g, '');
+  const scrubbed = files.replace(/github\.com\/aharonzeff\/|aharonzeff\.github\.io\/|(agreed\.)?aharonzeff\.com\//g, '');
   assert.ok(!/aharon|zeff|five ?blocks|fiveblocks|pinny|@gmail\.com['"]|AIza[0-9A-Za-z_-]{30,}/i.test(scrubbed), 'personal data or key in src/');
   assert.ok(!/getScriptProperties\(\)\.getProperty\('GEMINI_API_KEY'\)/.test(files));
   const man = JSON.parse(fs.readFileSync(path.join(dir, 'appsscript.json'), 'utf8'));

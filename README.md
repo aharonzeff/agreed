@@ -11,7 +11,7 @@ for Android and iPhone.
 <p align="center"><img src="docs/media/demo-desktop.gif" alt="Demo: an email says Monday 9:00 AM works for me; Agreed prefills the invite and sends it" width="760"></p>
 <p align="center"><img src="docs/media/demo-phone.gif" alt="The same flow in the Gmail phone app" width="240"></p>
 
-<sub>Higher quality: [desktop MP4](https://aharonzeff.github.io/agreed/assets/demo-desktop.mp4) · [phone MP4](https://aharonzeff.github.io/agreed/assets/demo-phone.mp4). All people and addresses in the demo are fictional.</sub>
+<sub>Higher quality: [desktop MP4](https://agreed.aharonzeff.com/assets/demo-desktop.mp4) · [phone MP4](https://agreed.aharonzeff.com/assets/demo-phone.mp4). All people and addresses in the demo are fictional.</sub>
 
 ## What it does
 
@@ -41,7 +41,7 @@ for Android and iPhone.
 
 ## Install (5 minutes, no coding)
 
-**[Watch the 1-minute install](https://aharonzeff.github.io/agreed/#install-video)** on the website.
+**[Watch the 1-minute install](https://agreed.aharonzeff.com/#install-video)** on the website.
 
 The full click-by-click guide, with troubleshooting, is in
 **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
@@ -131,7 +131,7 @@ and [MARKETPLACE.md](MARKETPLACE.md) (what a one-click public listing would need
 
 ## Credits
 
-The [install walkthrough](https://aharonzeff.github.io/agreed/#install-video) on the website has narration (Microsoft Edge neural TTS, voice en-US-AvaNeural) and an original CC0 instrumental bed. Details: [site/assets/CREDITS.md](site/assets/CREDITS.md).
+The [install walkthrough](https://agreed.aharonzeff.com/#install-video) on the website has narration (Microsoft Edge neural TTS, voice en-US-AvaNeural) and an original CC0 instrumental bed. Details: [site/assets/CREDITS.md](site/assets/CREDITS.md).
 
 ## License
 

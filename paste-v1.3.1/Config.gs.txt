@@ -45,7 +45,7 @@ var CONFIG = {
 
   // Links shown in the control panel (GitHub repo and its GitHub Pages site).
   REPO_URL: 'https://github.com/aharonzeff/agreed',
-  SITE_URL: 'https://aharonzeff.github.io/agreed/',
+  SITE_URL: 'https://agreed.aharonzeff.com/',
   AI_STUDIO_KEY_URL: 'https://aistudio.google.com/apikey',
   BILLING_HELP_URL: 'https://ai.google.dev/gemini-api/docs/billing',
   GEMINI_TERMS_URL: 'https://ai.google.dev/gemini-api/terms'

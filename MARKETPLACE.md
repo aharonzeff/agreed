@@ -26,7 +26,7 @@ Sources are Google's own docs, linked inline, read on December 2, 2026.
    Add exactly the scopes in `src/appsscript.json`: the manifest, consent screen and Marketplace SDK scopes must match.
 3. **Brand verification** ([Verification requirements](https://support.google.com/cloud/answer/13464321)):
    - Homepage on a **domain you own and verify in Google Search Console**. It must describe the app and link the privacy policy.
-     A `*.github.io` address can't be verified as yours, so this needs a custom domain (e.g. `meetinginvite.app` pointed at GitHub Pages).
+     A `*.github.io` address can't be verified as yours, so this needs a custom domain: **agreed.aharonzeff.com** (chosen Dec 9, 2026; CNAME `agreed` → `aharonzeff.github.io` in Cloudflare, DNS only).
    - Privacy policy on the same domain, linked from the homepage and the consent screen (ours: `site/privacy.html`).
    - App name and logo that don't use Google trademarks, and up-to-date project contacts.
 4. **Sensitive scope verification:**
