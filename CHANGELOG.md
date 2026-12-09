@@ -4,6 +4,28 @@ All notable changes to Agreed (formerly Meeting Invite) for Gmail. The version s
 control panel is the `VERSION` constant in `src/Config.gs`; keep it, `package.json`
 and this file in sync (the tests check).
 
+## 1.3.0 — 2026-12-09
+
+Groundwork for the Google Workspace Marketplace edition (one-click install). Copies of the template are
+unchanged: hosted mode only switches on in a deployment whose Script Properties hold `HOSTED_GEMINI_KEY`.
+
+- **Hosted mode** (`src/Hosted.gs`): users without their own key get **10 free AI checks per day** on the
+  deployment's paid Gemini key. First run needs no key: the homepage shows the free checks left today.
+- **Your own key always wins.** Add one in the control panel for unlimited checks; remove it to go back to
+  the free checks. The custom Model setting applies only to your own key.
+- **Global daily safety cap** (default 2,000 checks per UTC day, max 10,000). Both limits are Script
+  Properties: `HOSTED_DAILY_PER_USER`, `HOSTED_DAILY_GLOBAL_CAP` (0 turns free checks off), plus `HOSTED_MODEL`.
+- Counting is per user per UTC day under a one-way hash (SHA-256 of a salt and the address, 16 hex
+  characters); the address itself is never stored. Counters sit in Script Properties (32 shards plus a daily
+  total), updated under `LockService` so concurrent users can't overshoot; yesterday's counters are deleted
+  on the first check of a new day. A failed AI call gives the check back.
+- Friendly limit cards ("Free checks used up for today", "Free checks paused for today") with the reset time
+  in the user's zone, an **Add my own key** button, and the manual invite form.
+- Errors on the hosted key never mark the user's own key as broken.
+- In hosted mode the execution logs redact email content (subjects, evidence, addresses, times), because
+  every user's logs land in the deployment owner's Cloud project.
+- New tests: `tests/hosted.test.js`.
+
 ## 1.2.0 — 2026-12-03
 
 - Renamed the add-on to **Agreed** (site, docs, card title, and the Apps Script project name).

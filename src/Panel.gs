@@ -27,10 +27,21 @@ var Panel = {
   when_: function (ms) { return ms ? Gas.fmt(ms, Gas.homeTz(), "MMM d, HH:mm") : ''; },
 
   privacyBlurb_: function () {
+    if (llmBackend_() === 'hosted') {
+      return '<font color="#5f6368">The open thread is sent to Google\'s Gemini API on Agreed\'s paid plan, so Google doesn\'t use it to improve its products. ' +
+        'Agreed doesn\'t store your emails; it keeps only a daily count of your free checks under a one-way code made from your address. ' +
+        'With your own key, your key is used instead.</font>';
+    }
     return '<font color="#5f6368">Your emails go only from your Google account to Google\'s Gemini API, using your own key. ' +
       'Nothing is sent to the author of this add-on, whichever key type you use. ' +
       'What Google may do with that text depends on your key type.</font>';
   },
+
+  /** "02:00" (the user's zone) for a reset instant. */
+  resetLocal_: function (ms) { return Gas.fmt(ms, Gas.homeTz(), 'HH:mm'); },
+
+  /** The card to show when nothing is selected: setup only if the AI can't run without a key. */
+  firstCard_: function () { return aiReady_() ? Cards.homepage() : Panel.setupCard(); },
 
   // ---------------------------------------------------------------- key type (informational only)
   /** Radio choice Free / Paid, preselected from the saved type (not chosen = Free). */
@@ -61,7 +72,13 @@ var Panel = {
   setupCard: function (r, mode) {
     mode = mode || 'setup';
     var L = links_();
-    var c = CardService.newCardBuilder().setHeader(Cards.header_(mode === 'change' ? 'Change Gemini key' : 'Welcome! One-minute setup'));
+    var hosted = llmBackend_() !== 'none' && !Settings.hasKey();
+    var c = CardService.newCardBuilder().setHeader(Cards.header_(mode === 'change' ? (hosted ? 'Add your own Gemini key' : 'Change Gemini key') : 'Welcome! One-minute setup'));
+    if (mode === 'change' && hosted) {
+      c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
+        'Optional. With your own key you get <b>unlimited checks</b>, and your key is used instead of the free daily checks. ' +
+        'Remove it any time to go back to the free checks.')));
+    }
     if (mode === 'setup') {
       c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
         'This add-on reads the open thread, finds the meeting time you agreed on, and prefills a Google Calendar invite.<br><br>' +
@@ -118,7 +135,17 @@ var Panel = {
 
     // Gemini key
     var ks = CardService.newCardSection().setHeader('Gemini API key');
-    if (Settings.hasKey()) {
+    var hostedOn = Hosted.enabled();
+    if (!Settings.hasKey() && hostedOn) {
+      var q = Hosted.status();
+      ks.addWidget(Cards.text_('Using', 'Agreed\'s included AI (free)',
+        q.left + ' of ' + q.limit + ' free checks left today · resets ' + Panel.resetLocal_(q.resetMs) + ' your time'))
+        .addWidget(Cards.text_('Model in use', Cards.esc_(Hosted.model())))
+        .addWidget(CardService.newTextParagraph().setText('Want unlimited checks? Add your own Gemini API key. It is used instead of the free checks.'))
+        .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add your own key', 'showChangeKey', {}, true))
+          .addButton(Cards.linkBtn_('Get a key ↗', L.aiStudio)));
+    } else if (Settings.hasKey()) {
+      if (hostedOn) ks.addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Your own key is used for every check, so there is no daily limit.</font>'));
       ks.addWidget(Cards.text_('Key', Core.maskKey(Settings.apiKey()), Panel.keyStatusText_(st) + (st.atMs ? ' · tested ' + Panel.when_(st.atMs) : '')));
       var help = Panel.keyStatusHelp_(st);
       if (help) ks.addWidget(Cards.warn_(help));
@@ -134,17 +161,20 @@ var Panel = {
         .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add key', 'showChangeKey', {}, true)));
       Panel.keyTypeStatus_().forEach(function (w) { ks.addWidget(w); });
     }
-    ks.addWidget(Panel.keyTypeInput_('set_keytype'))
-      .addWidget(Panel.keyTypeLines_())
-      .addWidget(CardService.newButtonSet()
-        .addButton(Cards.btn_('Save key type', 'saveKeyType', {}))
-        .addButton(Cards.linkBtn_('About paid keys ↗', L.billing)));
+    if (Settings.hasKey() || !hostedOn) {   // key type only matters for the user's own key
+      ks.addWidget(Panel.keyTypeInput_('set_keytype'))
+        .addWidget(Panel.keyTypeLines_())
+        .addWidget(CardService.newButtonSet()
+          .addButton(Cards.btn_('Save key type', 'saveKeyType', {}))
+          .addButton(Cards.linkBtn_('About paid keys ↗', L.billing)));
+    }
     c.addSection(ks);
 
     // Usage
     c.addSection(CardService.newCardSection().setHeader('Usage')
       .addWidget(Cards.text_('AI checks this month', String(Settings.usageThisMonth()),
-        'Each check is one Gemini request made with your key. Opening the same thread again uses the cached result.')));
+        (Settings.hasKey() || !hostedOn ? 'Each check is one Gemini request made with your key.' : 'Each check is one Gemini request (free checks included).') +
+        ' Opening the same thread again uses the cached result.')));
 
     // Defaults (one form, one Save button)
     var d = CardService.newCardSection().setHeader('Defaults');
@@ -173,7 +203,7 @@ var Panel = {
     d.addWidget(CardService.newTextInput().setFieldName('set_addresses').setTitle('Your other email addresses (optional)')
       .setHint('Comma separated. They are never added as guests.').setValue(Settings.otherAddresses().join(', ')));
     d.addWidget(CardService.newTextInput().setFieldName('set_model').setTitle('Model (advanced)')
-      .setHint('Blank = default (' + cfg_('GEMINI_MODEL') + ').').setValue(String(Settings.get('mi.model') || '')));
+      .setHint('Blank = default (' + cfg_('GEMINI_MODEL') + ').' + (hostedOn ? ' Used only with your own key.' : '')).setValue(String(Settings.get('mi.model') || '')));
     d.addWidget(CardService.newDecoratedText().setTopLabel('Working time zone now').setText(home.replace(/_/g, ' ')).setWrapText(true));
     d.addWidget(CardService.newButtonSet().addButton(Cards.btn_('Save settings', 'saveSettings', {}, true)));
     c.addSection(d);
@@ -258,7 +288,7 @@ function saveKeyType(e) {
 function removeKey(e) {
   Settings.set('mi.geminiKey', '');
   Settings.set('mi.keyStatus', '');
-  return update_(Panel.controlPanel(), 'Key removed');
+  return update_(Panel.controlPanel(), Hosted.enabled() ? 'Key removed. Back to the free daily checks' : 'Key removed');
 }
 
 function saveSettings(e) {
@@ -292,7 +322,7 @@ function doReset(e) {
   try { CacheService.getUserCache().remove('mi.caltz'); } catch (x) {}
   Gas.homeTz_ = '';
   return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().popToRoot().updateCard(Panel.setupCard()))
+    .setNavigation(CardService.newNavigation().popToRoot().updateCard(Panel.firstCard_()))
     .setNotification(CardService.newNotification().setText('All settings reset')).build();
 }
 

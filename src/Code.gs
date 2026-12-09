@@ -12,10 +12,13 @@
  *        Panel.gs (first-run setup + control panel).
  */
 
-/** Homepage (panel opened with no message selected). First run shows the setup card. */
+/**
+ * Homepage (panel opened with no message selected). First run shows the setup card,
+ * except in hosted mode, where no key is needed and the homepage explains the free checks.
+ */
 function onHomepage(e) {
   try {
-    return [Settings.hasKey() ? Cards.homepage() : Panel.setupCard()];
+    return [Panel.firstCard_()];
   } catch (err) {
     return [Cards.fatal_(err)];
   }
@@ -26,7 +29,7 @@ function onGmailMessageOpen(e) {
   try {
     GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken);
     var ctx = Gas.loadThread(e.gmail.messageId);
-    if (!Settings.hasKey()) return [Panel.setupCard({ threadId: ctx.threadId, cacheKey: ctx.cacheKey })];
+    if (!aiReady_()) return [Panel.setupCard({ threadId: ctx.threadId, cacheKey: ctx.cacheKey })];
     var cached = Gas.cacheGet(ctx.cacheKey);
     if (cached) log_('cache hit', { key: ctx.cacheKey, state: cached.state });
     var r = cached || analyze_(ctx, false);
@@ -36,10 +39,24 @@ function onGmailMessageOpen(e) {
   }
 }
 
-/** Diagnostic log (Apps Script > Executions). Never logs API keys; text capped at 200 chars. */
+/**
+ * Diagnostic log (Apps Script > Executions). Never logs API keys; text capped at 200 chars.
+ * In hosted mode every user's logs land in the deployment owner's Cloud project, so email
+ * content (subjects, evidence, addresses, times) is redacted and only state fields are kept.
+ */
+var LOG_SAFE_KEYS = ['state', 'status', 'modelStatus', 'reason', 'backend', 'kind', 'ok', 'force', 'messages', 'confidence',
+  'slots', 'invite_sender', 'outcome'];
 function log_(what, obj) {
   try {
-    var s = JSON.stringify(obj, function (k, v) { return typeof v === 'string' && v.length > 200 ? v.slice(0, 200) + '…' : v; });
+    var hosted = false;
+    try { hosted = Hosted.enabled(); } catch (x) {}
+    var s = JSON.stringify(obj, function (k, v) {
+      if (hosted && typeof v === 'string' && k !== '' && LOG_SAFE_KEYS.indexOf(k) < 0) {
+        var kind = k === 'error' && /^GEMINI:[a-z_]+:/.exec(v);
+        return kind ? kind[0] + ' [redacted]' : '[redacted]';
+      }
+      return typeof v === 'string' && v.length > 200 ? v.slice(0, 200) + '…' : v;
+    });
     console.log('[Agreed v' + VERSION + '] ' + what + ' ' + s);
   } catch (e) { /* ignore */ }
 }

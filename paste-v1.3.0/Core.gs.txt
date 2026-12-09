@@ -730,6 +730,62 @@ var Core = (function () {
     return { useDefault: false, overrides: [{ method: 'popup', minutes: n }] };
   }
 
+  // ------------------------------------------------------------ hosted mode: free daily checks (Marketplace edition)
+  /** 'YYYYMMDD' (UTC) for daily counters. Free checks reset at midnight UTC for everyone. */
+  function dayKey(ms) { return new Date(Number(ms)).toISOString().slice(0, 10).replace(/-/g, ''); }
+
+  /** The next midnight UTC after ms (when the free checks come back). */
+  function nextUtcMidnight(ms) {
+    var d = new Date(Number(ms));
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+  }
+
+  /** Whole number in [lo, hi]; anything else (blank, NaN, fractions rounded) falls back to def. */
+  function clampInt(v, lo, hi, def) {
+    if (v === null || v === undefined || v === '') return def;
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) return def;
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  /** Bytes (signed or unsigned) -> lowercase hex. */
+  function hex(bytes) {
+    return (bytes || []).map(function (b) { var x = (b < 0 ? b + 256 : b).toString(16); return x.length < 2 ? '0' + x : x; }).join('');
+  }
+
+  /** Which shard (0..shards-1) holds a user's counter; from the first byte of their hashed id. */
+  function quotaShard(idHex, shards) { return parseInt(String(idHex).slice(0, 2), 16) % shards; }
+
+  /**
+   * May this user run one more free check today?
+   * used: this user's checks today. total: everyone's checks today.
+   * Returns {ok, reason: ''|'user'|'global'|'off', left} where left = this user's checks left after this one.
+   */
+  function quotaDecision(used, total, perUser, globalCap) {
+    used = Number(used) || 0; total = Number(total) || 0;
+    if (perUser <= 0 || globalCap <= 0) return { ok: false, reason: 'off', left: 0 };
+    if (used >= perUser) return { ok: false, reason: 'user', left: 0 };
+    if (total >= globalCap) return { ok: false, reason: 'global', left: Math.max(0, perUser - used) };
+    return { ok: true, reason: '', left: perUser - used - 1 };
+  }
+
+  /** True if a Script Property key is a daily counter (q.YYYYMMDD.*) from a day other than today. */
+  function isStaleQuotaKey(key, today) {
+    var m = /^q\.(\d{8})\./.exec(String(key));
+    return !!m && m[1] !== today;
+  }
+
+  /**
+   * The friendly limit message. reason: 'user' | 'global' | 'off'. resetLocal: e.g. "02:00" in the user's zone.
+   */
+  function limitMessage(reason, perUser, resetLocal) {
+    var back = resetLocal ? ' They come back at ' + resetLocal + ' your time (midnight UTC).' : ' They come back at midnight UTC.';
+    var own = ' For unlimited checks right now, add your own Gemini API key in the control panel. It takes about a minute, and your key is then used instead.';
+    if (reason === 'user') return 'You\'ve used all ' + perUser + ' free AI checks for today.' + back + own;
+    if (reason === 'global') return 'Agreed\'s free AI checks are used up for today. There is a daily total so the add-on can stay free for everyone.' + back + own;
+    return 'Free AI checks are switched off right now.' + own;
+  }
+
   // ------------------------------------------------------------ duplicates
   /**
    * time: {startMs,endMs}. attendeeEmails: []. own: events created by this add-on for this thread.
@@ -775,7 +831,9 @@ var Core = (function () {
     sanitizeTitle: sanitizeTitle, buildTitle: buildTitle, defaultTitleTemplates: defaultTitleTemplates,
     identityFor: identityFor, maskKey: maskKey, keyProblem: keyProblem, classifyGeminiError: classifyGeminiError,
     monthKey: monthKey, remindersFor: remindersFor, isPersonalDomain: isPersonalDomain, dateFromPickerMs: dateFromPickerMs, dateToPickerMs: dateToPickerMs,
-    weekdayOf: weekdayOf, isAutomated: isAutomated
+    weekdayOf: weekdayOf, isAutomated: isAutomated,
+    dayKey: dayKey, nextUtcMidnight: nextUtcMidnight, clampInt: clampInt, hex: hex, quotaShard: quotaShard,
+    quotaDecision: quotaDecision, isStaleQuotaKey: isStaleQuotaKey, limitMessage: limitMessage
   };
 })();
 

@@ -6,12 +6,16 @@
  * between users and nothing is sent anywhere except Google's Gemini API.
  *
  * Advanced: any CONFIG value below can be overridden for a whole installation by a
- * Script Property of the same name (Project Settings > Script properties). The
+ * Script Property of the same name (Project Settings > Script properties). A user's
  * Gemini key is NEVER read from Script Properties, so it cannot leak into a shared copy.
+ *
+ * Hosted mode (Marketplace edition, see Hosted.gs): only when the deployment's Script
+ * Properties hold HOSTED_GEMINI_KEY, users without a key get free daily checks on it.
+ * Copies of the template have no such property, so they behave exactly as before.
  */
 
 /** The one version string. Shown in the control panel and logs; bump it with CHANGELOG.md. */
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 var APP_NAME = 'Agreed';
 
 var CONFIG = {
@@ -32,6 +36,12 @@ var CONFIG = {
   CACHE_SECONDS: 21600,               // 6 hours (CacheService maximum)
   CACHE_VERSION: 'p1',                // bump on result-format changes so old cached cards are ignored
   FALLBACK_TZ: 'UTC',                 // only if neither the calendar nor the script has a zone
+
+  // Hosted mode only (ignored unless Script Property HOSTED_GEMINI_KEY is set). Override per deployment
+  // with Script Properties of the same name.
+  HOSTED_DAILY_PER_USER: 10,          // free AI checks per user per UTC day
+  HOSTED_DAILY_GLOBAL_CAP: 2000,      // safety cap: free checks for everyone per UTC day (max 10000)
+  HOSTED_MODEL: '',                   // '' = GEMINI_MODEL
 
   // Links shown in the control panel (GitHub repo and its GitHub Pages site).
   REPO_URL: 'https://github.com/aharonzeff/agreed',
@@ -153,8 +163,17 @@ var Settings = {
   resetAll: function () { Settings.props_().deleteAllProperties(); }
 };
 
-/** Which LLM backend is ready: 'devapi' (the user's own key) | 'none'. */
-function llmBackend_() { return Settings.hasKey() ? 'devapi' : 'none'; }
+/**
+ * Which LLM backend is ready: 'devapi' (the user's own key, always first) |
+ * 'hosted' (free daily checks on the deployment's key) | 'none'.
+ */
+function llmBackend_() {
+  if (Settings.hasKey()) return 'devapi';
+  return Hosted.enabled() ? 'hosted' : 'none';
+}
+
+/** True when the add-on can read threads without asking for a key first. */
+function aiReady_() { return llmBackend_() !== 'none'; }
 
 /** Common time zones offered in the dropdowns (the extracted / chosen zone is added if missing). */
 var TZ_CHOICES = [

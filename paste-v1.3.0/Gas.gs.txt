@@ -2,7 +2,7 @@
  * Agreed add-on: thin adapters around Apps Script services
  * (Gmail, Calendar advanced service, UrlFetchApp, Cache, Properties).
  * The only network calls: Google Calendar (via the Calendar service) and the Gemini API
- * (generativelanguage.googleapis.com) with the user's own key.
+ * (generativelanguage.googleapis.com) with the user's own key, or the hosted key (Hosted.gs).
  */
 var Gas = {
 
@@ -112,7 +112,7 @@ var Gas = {
 
   // ------------------------------------------------------------ LLM
   /**
-   * One call to the Gemini Developer API with the user's own key.
+   * One call to the Gemini Developer API (the user's own key, or the hosted key in hosted mode).
    * Returns {code, text}. Network failures become code 0.
    */
   geminiFetch_: function (key, model, body) {
@@ -137,21 +137,36 @@ var Gas = {
     return err;
   },
 
-  /** Calls the model with the user's key and returns the parsed JSON object. */
+  /**
+   * Calls the model and returns the parsed JSON object. Uses the user's own key when there is one;
+   * otherwise (hosted mode) reserves one free daily check and uses the deployment's key.
+   */
   llm: function (system, user) {
-    var key = Settings.apiKey();
-    if (!key) throw new Error('NOT_CONFIGURED');
+    var backend = llmBackend_();
+    if (backend === 'none') throw new Error('NOT_CONFIGURED');
     var body = {
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: Core.SCHEMA, maxOutputTokens: 4096 }
     };
-    Settings.bumpUsage();
-    var r = Gas.geminiFetch_(key, Settings.model(), body);
-    if (r.code !== 200) {
-      var err = Gas.geminiError_(r.code, r.text);
-      if (err.kind === 'invalid_key' || err.kind === 'quota' || err.kind === 'bad_model') Settings.setKeyStatus(err.kind, '');
-      throw err;
+    var r;
+    if (backend === 'hosted') {
+      var res = Hosted.reserve();
+      if (!res.ok) throw Hosted.limitError_(res);
+      Settings.bumpUsage();
+      r = Gas.geminiFetch_(Hosted.key_(), Hosted.model(), body);
+      if (r.code !== 200) {
+        Hosted.release(res.ticket);   // a failed call doesn't use up a free check
+        throw Hosted.hostedError_(r.code, r.text);
+      }
+    } else {
+      Settings.bumpUsage();
+      r = Gas.geminiFetch_(Settings.apiKey(), Settings.model(), body);
+      if (r.code !== 200) {
+        var err = Gas.geminiError_(r.code, r.text);
+        if (err.kind === 'invalid_key' || err.kind === 'quota' || err.kind === 'bad_model') Settings.setKeyStatus(err.kind, '');
+        throw err;
+      }
     }
     var json = JSON.parse(r.text);
     var parts = (((json.candidates || [])[0] || {}).content || {}).parts || [];
@@ -159,8 +174,10 @@ var Gas = {
     if (!text && json.promptFeedback && json.promptFeedback.blockReason) {
       throw new Error('GEMINI:blocked:Gemini declined to read this thread (' + json.promptFeedback.blockReason + '). You can fill in the invite by hand.');
     }
-    var st = Settings.keyStatus();
-    if (st.state !== 'ok') Settings.setKeyStatus('ok', '');
+    if (backend === 'devapi') {
+      var st = Settings.keyStatus();
+      if (st.state !== 'ok') Settings.setKeyStatus('ok', '');
+    }
     return Core.parseModelJson(text);
   },
 

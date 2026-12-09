@@ -50,8 +50,15 @@ var Cards = {
       .addWidget(CardService.newTextParagraph().setText(
         'Open an email thread. If a meeting time was agreed or offered, I\'ll prefill a Calendar invite. Choose Google Meet or In person on the form.<br><br>' +
         'Just sent a reply that sets the time? Tap <b>Re-check thread</b> on the thread card.'))
-      .addWidget(Cards.text_('Gemini key', Panel.keyStatusText_(st), 'Checks this month: ' + Settings.usageThisMonth()));
-    if (st.state === 'invalid_key' || st.state === 'quota' || st.state === 'bad_model') s.addWidget(Cards.warn_(Panel.keyStatusHelp_(st)));
+    if (llmBackend_() === 'hosted') {
+      var q = Hosted.status();
+      s.addWidget(Cards.text_('Free AI checks', q.left + ' of ' + q.limit + ' left today',
+        'No key needed. Resets at ' + Panel.resetLocal_(q.resetMs) + ' your time. Want unlimited? Add your own key in the control panel.'));
+      s.addWidget(CardService.newTextParagraph().setText(Panel.privacyBlurb_()));
+    } else {
+      s.addWidget(Cards.text_('Gemini key', Panel.keyStatusText_(st), 'Checks this month: ' + Settings.usageThisMonth()));
+      if (st.state === 'invalid_key' || st.state === 'quota' || st.state === 'bad_model') s.addWidget(Cards.warn_(Panel.keyStatusHelp_(st)));
+    }
     return CardService.newCardBuilder().setHeader(Cards.header_('Ready · v' + VERSION)).addSection(s)
       .setFixedFooter(CardService.newFixedFooter().setPrimaryButton(Cards.btn_('⚙ Control panel', 'openControlPanel', {}, true)))
       .build();
@@ -92,10 +99,15 @@ var Cards = {
   errorForm_: function (r) {
     var kind = r.errorKind || 'unknown';
     var titles = { invalid_key: 'Gemini key problem', quota: 'Gemini usage limit reached', busy: 'Gemini is busy',
-      network: 'Couldn\'t reach Gemini', bad_model: 'Model not available', blocked: 'Gemini unavailable' };
+      network: 'Couldn\'t reach Gemini', bad_model: 'Model not available', blocked: 'Gemini unavailable',
+      limit_user: 'Free checks used up for today', limit_global: 'Free checks paused for today', hosted_down: 'AI temporarily unavailable' };
     var c = CardService.newCardBuilder().setHeader(Cards.header_(titles[kind] || 'Couldn\'t read this thread'));
     var s = CardService.newCardSection().addWidget(Cards.warn_((kind === 'unknown' ? 'Error: ' : '') + Cards.esc_(r.error || 'Unknown error')));
-    if (kind === 'invalid_key' || kind === 'bad_model' || kind === 'blocked' || kind === 'quota') {
+    if (kind === 'limit_user' || kind === 'limit_global' || kind === 'hosted_down') {
+      s.addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Add my own key', 'showChangeKey', {}, true))
+        .addButton(Cards.btn_('⚙ Control panel', 'openControlPanel', {})));
+    } else if (kind === 'invalid_key' || kind === 'bad_model' || kind === 'blocked' || kind === 'quota') {
       s.addWidget(CardService.newButtonSet().addButton(Cards.btn_('⚙ Open control panel', 'openControlPanel', {})));
     }
     s.addWidget(CardService.newTextParagraph().setText('You can still fill in the invite by hand below.'));
