@@ -59,8 +59,9 @@ var Panel = {
       'You get <b>' + per + ' free AI checks a day</b>. No key or account needed.')));
     c.addSection(CardService.newCardSection().setHeader('Before you turn it on')
       .addWidget(CardService.newTextParagraph().setText(
-        'When you open a thread with this panel open, Agreed sends its latest messages (up to ' + cfg_('MAX_MESSAGES_TO_LLM') +
-        ': senders, recipients, dates, subject and trimmed text) to <b>Google\'s Gemini API</b> to find the meeting time. ' +
+        'When you open a thread with this panel open, Agreed sends its subject and latest messages (up to ' + cfg_('MAX_MESSAGES_TO_LLM') +
+        ': senders, recipients, dates and trimmed text), the closing lines of each sender\'s first message (usually a signature, for their time zone), ' +
+        'and your address and time zone to <b>Google\'s Gemini API</b> to find the meeting time. ' +
         'It is sent on Agreed\'s paid Gemini plan, so Google doesn\'t use it to train or improve its models.<br><br>' +
         'Agreed doesn\'t store your emails or send them anywhere else. It keeps only a daily count of your free checks, ' +
         'under a one-way code made from your address.'))
