@@ -11,6 +11,10 @@ unchanged: hosted mode only switches on in a deployment whose Script Properties 
 
 - **Hosted mode** (`src/Hosted.gs`): users without their own key get **10 free AI checks per day** on the
   deployment's paid Gemini key. First run needs no key: the homepage shows the free checks left today.
+- **One-tap agreement before anything is sent** (hosted mode): the first-run card says what Agreed reads,
+  that it goes to Google's Gemini API on a paid plan (not used for training), and what is kept. Nothing is
+  sent until the user taps **Turn on Agreed**; the control panel can turn AI reading off again. This follows
+  the Google Workspace user data policy's in-app disclosure and consent rule.
 - **Your own key always wins.** Add one in the control panel for unlimited checks; remove it to go back to
   the free checks. The custom Model setting applies only to your own key.
 - **Global daily safety cap** (default 2,000 checks per UTC day, max 10,000). Both limits are Script

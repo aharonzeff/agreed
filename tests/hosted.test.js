@@ -117,7 +117,7 @@ const logged = [];
 const consoleStub = { log: m => logged.push(String(m)) };
 
 const src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n') +
-  '\nreturn { onHomepage, onGmailMessageOpen, recheck, analyze_, Cards, Panel, Gas, Hosted, Settings, Core, llmBackend_, openControlPanel, removeKey, showChangeKey, doReset };';
+  '\nreturn { onHomepage, onGmailMessageOpen, recheck, analyze_, Cards, Panel, Gas, Hosted, Settings, Core, llmBackend_, openControlPanel, removeKey, showChangeKey, doReset, giveConsent, withdrawConsent };';
 const api = new Function('CardService', 'Utilities', 'GmailApp', 'UrlFetchApp', 'Calendar', 'PropertiesService', 'CacheService', 'LockService',
   'ScriptApp', 'Session', 'module', 'console', 'Date', src)(CardService, Utilities, GmailApp, UrlFetchApp, Calendar, PropertiesService, CacheService,
   LockService, ScriptApp, Session, undefined, consoleStub, FakeDate);
@@ -127,7 +127,8 @@ let ok = 0; const t = (n, f) => { f(); ok++; console.log('ok -', n); };
 const card = x => JSON.stringify(x, (k, v) => (k === '__proxy' ? undefined : v));
 const texts = () => args2.join('|');
 const ev = () => ({ gmail: { accessToken: 'a', messageId: 'm2' + threadN }, commonEventObject: { parameters: {}, formInputs: {} } });
-const as = (email) => { who = email; api.Gas.homeTz_ = ''; };
+let autoConsent = false;
+const as = (email) => { who = email; api.Gas.homeTz_ = ''; if (autoConsent && email && !userProps.getProperty('mi.aiConsent')) userProps.setProperty('mi.aiConsent', String(NOW)); };
 const newThread = () => { threadN++; };
 const openThread = () => { newThread(); args2.length = 0; return card(api.onGmailMessageOpen(ev())); };
 const quotaKeys = () => Object.keys(script).filter(k => /^q\./.test(k));
@@ -187,10 +188,30 @@ t('no HOSTED_GEMINI_KEY: no key means the setup card, and Gemini is never called
 });
 
 // ------------------------------------------------------------------ hosted mode on
-t('hosted on: first run needs no key; homepage shows free checks left and the privacy note', () => {
+t('hosted on: first run needs no key, explains what is sent, and sends nothing before "Turn on Agreed"', () => {
   script.HOSTED_GEMINI_KEY = HOSTED_KEY;
   as('alex@acme.example');
   assert.strictEqual(api.llmBackend_(), 'hosted');
+  args2.length = 0; let out = card(api.onHomepage({}));
+  assert.ok(!texts().includes('TextInput:geminiKey'), 'no key field on first run');
+  assert.ok(texts().includes('TextButton:Turn on Agreed') && /Google.s Gemini API/.test(out) && /doesn.t use it to train/.test(out), out.slice(0, 600));
+  assert.ok(/10 free AI checks a day/.test(out) && texts().includes('TextButton:Use my own Gemini key instead'));
+  const n0 = calls.length;
+  out = openThread();
+  assert.strictEqual(calls.length, n0, 'Gemini called before consent');
+  assert.ok(texts().includes('TextButton:Turn on Agreed') && texts().includes('TextButton:Create invite by hand'));
+  api.recheck(ev());
+  assert.strictEqual(calls.length, n0, 'Re-check must not bypass consent');
+  assert.strictEqual(quotaKeys().length, 0);
+  args2.length = 0; out = card(api.giveConsent(ev()));
+  assert.ok(userProps.getProperty('mi.aiConsent'), 'consent recorded');
+  assert.strictEqual(calls.length, n0 + 1, 'the open thread is read right after the tap');
+  assert.strictEqual(usedBy('alex@acme.example'), 1);
+  // reset the counter so the following tests start from zero
+  Object.keys(script).filter(k => /^q\./.test(k)).forEach(k => delete script[k]);
+  autoConsent = true;
+});
+t('hosted on, agreed: homepage shows free checks left and the privacy note', () => {
   args2.length = 0; const out = card(api.onHomepage({}));
   assert.ok(!texts().includes('TextInput:geminiKey'), 'no key field on first run');
   assert.ok(out.includes('10 of 10 left today'), out.slice(0, 400));
@@ -322,9 +343,21 @@ t('a new UTC day resets everyone and deletes yesterday\'s counters (keeps the ke
   assert.strictEqual(usedBy('alex@acme.example'), 1); assert.strictEqual(total(), 1);
   assert.strictEqual(script.HOSTED_GEMINI_KEY, HOSTED_KEY);
 });
-t('Reset all settings in hosted mode lands on the homepage, not the setup card', () => {
+t('control panel can turn AI reading off; then nothing is sent until it is turned on again', () => {
+  args2.length = 0; let out = card(api.openControlPanel({}));
+  assert.ok(/On since/.test(out) && texts().includes('TextButton:Turn off AI reading'));
+  out = card(api.withdrawConsent({}));
+  assert.ok(/no longer sent to Gemini/.test(out) && !userProps.getProperty('mi.aiConsent'));
+  const n0 = calls.length;
+  openThread();
+  assert.strictEqual(calls.length, n0);
+  assert.ok(texts().includes('TextButton:Turn on Agreed'));
+  userProps.setProperty('mi.aiConsent', String(NOW));
+});
+t('Reset all settings in hosted mode clears the agreement and lands on the welcome card, not the setup card', () => {
   args2.length = 0; api.doReset({ commonEventObject: { parameters: { confirm: 'yes' } } });
-  assert.ok(!texts().includes('TextInput:geminiKey') && /left today/.test(texts()), texts());
+  assert.ok(!texts().includes('TextInput:geminiKey') && texts().includes('TextButton:Turn on Agreed'), texts());
+  userProps.setProperty('mi.aiConsent', String(NOW));
 });
 t('hosted logs redact email content and never contain a key', () => {
   const all = logged.join('\n');

@@ -41,7 +41,39 @@ var Panel = {
   resetLocal_: function (ms) { return Gas.fmt(ms, Gas.homeTz(), 'HH:mm'); },
 
   /** The card to show when nothing is selected: setup only if the AI can't run without a key. */
-  firstCard_: function () { return aiReady_() ? Cards.homepage() : Panel.setupCard(); },
+  firstCard_: function () {
+    if (!aiReady_()) return Panel.setupCard();
+    return needsConsent_() ? Panel.welcomeCard_() : Cards.homepage();
+  },
+
+  /**
+   * Hosted mode first run: what Agreed reads, where it goes, what is kept, then one tap to agree.
+   * Nothing is sent to Gemini before the tap. r (optional): thread, for the manual-invite button.
+   */
+  welcomeCard_: function (r) {
+    var L = links_(), per = Hosted.perUser();
+    var c = CardService.newCardBuilder().setHeader(Cards.header_('Welcome! No setup needed'));
+    c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
+      'Agreed reads the email thread you have open, finds the meeting time you agreed on, and prefills a Google Calendar invite. ' +
+      'Nothing goes on your calendar until you tap <b>Send invite</b>.<br><br>' +
+      'You get <b>' + per + ' free AI checks a day</b>. No key or account needed.')));
+    c.addSection(CardService.newCardSection().setHeader('Before you turn it on')
+      .addWidget(CardService.newTextParagraph().setText(
+        'When you open a thread with this panel open, Agreed sends its latest messages (up to ' + cfg_('MAX_MESSAGES_TO_LLM') +
+        ': senders, recipients, dates, subject and trimmed text) to <b>Google\'s Gemini API</b> to find the meeting time. ' +
+        'It is sent on Agreed\'s paid Gemini plan, so Google doesn\'t use it to train or improve its models.<br><br>' +
+        'Agreed doesn\'t store your emails or send them anywhere else. It keeps only a daily count of your free checks, ' +
+        'under a one-way code made from your address.'))
+      .addWidget(CardService.newButtonSet()
+        .addButton(Cards.btn_('Turn on Agreed', 'giveConsent', Cards.recheckParams_(r || {}), true))
+        .addButton(Cards.linkBtn_('Privacy policy', L.privacy)))
+      .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Use my own Gemini key instead', 'showChangeKey', {}))));
+    if (r && r.threadId) {
+      c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText('Not now? You can still create an invite yourself.'))
+        .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Create invite by hand', 'showManualForm', Cards.recheckParams_(r)))));
+    }
+    return c.build();
+  },
 
   // ---------------------------------------------------------------- key type (informational only)
   /** Radio choice Free / Paid, preselected from the saved type (not chosen = Free). */
@@ -138,12 +170,16 @@ var Panel = {
     var hostedOn = Hosted.enabled();
     if (!Settings.hasKey() && hostedOn) {
       var q = Hosted.status();
+      var cs = Number(Settings.get('mi.aiConsent')) || 0;
       ks.addWidget(Cards.text_('Using', 'Agreed\'s included AI (free)',
         q.left + ' of ' + q.limit + ' free checks left today · resets ' + Panel.resetLocal_(q.resetMs) + ' your time'))
+        .addWidget(Cards.text_('Reading threads with AI', cs ? 'On since ' + Panel.when_(cs) : 'Off (not turned on yet)'))
         .addWidget(Cards.text_('Model in use', Cards.esc_(Hosted.model())))
         .addWidget(CardService.newTextParagraph().setText('Want unlimited checks? Add your own Gemini API key. It is used instead of the free checks.'))
         .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add your own key', 'showChangeKey', {}, true))
-          .addButton(Cards.linkBtn_('Get a key ↗', L.aiStudio)));
+          .addButton(Cards.linkBtn_('Get a key ↗', L.aiStudio)))
+        .addWidget(CardService.newButtonSet().addButton(cs ? Cards.btn_('Turn off AI reading', 'withdrawConsent', {})
+          : Cards.btn_('Turn on Agreed', 'giveConsent', {})));
     } else if (Settings.hasKey()) {
       if (hostedOn) ks.addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Your own key is used for every check, so there is no daily limit.</font>'));
       ks.addWidget(Cards.text_('Key', Core.maskKey(Settings.apiKey()), Panel.keyStatusText_(st) + (st.atMs ? ' · tested ' + Panel.when_(st.atMs) : '')));
@@ -311,6 +347,21 @@ function saveSettings(e) {
   if (model !== oldModel) Settings.set('mi.keyStatus', '');
   Gas.homeTz_ = '';
   return update_(Panel.controlPanel(), 'Settings saved');
+}
+
+/**
+ * Welcome card "Turn on Agreed": records the user's agreement, then reads the open thread (if any).
+ */
+function giveConsent(e) {
+  Settings.set('mi.aiConsent', String(Date.now()));
+  if (e && e.gmail && e.gmail.messageId) return recheck(e);
+  return update_(Cards.homepage(), 'Agreed is on');
+}
+
+/** Control panel: stop sending threads to Gemini on the hosted key (until turned on again). */
+function withdrawConsent(e) {
+  Settings.set('mi.aiConsent', '');
+  return update_(Panel.controlPanel(), 'AI reading is off. Threads are no longer sent to Gemini.');
 }
 
 function confirmReset(e) { return push_(Panel.confirmResetCard_()); }

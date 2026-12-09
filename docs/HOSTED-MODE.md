@@ -14,6 +14,9 @@ The code is the same. Hosted mode switches on only when the deployment's Script 
 
 ## Rules
 
+- **Agree first.** The first-run card explains what is sent to Gemini and what is kept. Nothing is sent
+  until the user taps **Turn on Agreed** (stored per user as `mi.aiConsent`). The control panel can turn it
+  off again; Reset clears it. Users with their own key skip this card.
 - **Own key first.** A user who saves their own key in the control panel always uses it (unlimited, no
   free check counted). Removing it goes back to the free checks.
 - **Per user:** `HOSTED_DAILY_PER_USER` free checks per UTC day (default 10).

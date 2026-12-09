@@ -107,7 +107,8 @@ var SETTINGS_DEFAULTS = {
   'mi.reminder': 'default',       // 'default' | 'none' | minutes
   'mi.company': '',               // optional: your organization name, used in titles
   'mi.otherAddresses': '',        // optional: other addresses of yours, comma separated
-  'mi.keyStatus': ''              // JSON {state, atMs, detail}
+  'mi.keyStatus': '',             // JSON {state, atMs, detail}
+  'mi.aiConsent': ''              // hosted mode: ms when the user tapped "Turn on Agreed" ('' = not yet)
 };
 
 var Settings = {
@@ -174,6 +175,13 @@ function llmBackend_() {
 
 /** True when the add-on can read threads without asking for a key first. */
 function aiReady_() { return llmBackend_() !== 'none'; }
+
+/**
+ * Hosted mode only: the user hasn't yet agreed (one tap on the welcome card) to threads being
+ * sent to Gemini on the deployment's key. Nothing is sent until they do. Users with their own
+ * key chose that themselves when they pasted it.
+ */
+function needsConsent_() { return llmBackend_() === 'hosted' && !Settings.get('mi.aiConsent'); }
 
 /** Common time zones offered in the dropdowns (the extracted / chosen zone is added if missing). */
 var TZ_CHOICES = [

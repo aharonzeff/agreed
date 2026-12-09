@@ -12,11 +12,11 @@ Add ONE new file (+ > Script, name it exactly "Hosted"):
 Replace these files (changed in 1.3.0):
 
   Cards.gs          <- paste from Cards.gs.txt   (homepage + limit cards)
-  Code.gs           <- paste from Code.gs.txt    (first card, log redaction)
+  Code.gs           <- paste from Code.gs.txt    (first card, consent, log redaction)
   Config.gs         <- paste from Config.gs.txt  (VERSION 1.3.0, HOSTED_* defaults)
   Core.gs           <- paste from Core.gs.txt    (quota helpers)
   Gas.gs            <- paste from Gas.gs.txt     (own key first, then hosted)
-  Panel.gs          <- paste from Panel.gs.txt   (control panel in hosted mode)
+  Panel.gs          <- paste from Panel.gs.txt   (welcome/consent card, control panel)
 
 Unchanged in 1.3.0 (no need to paste): Actions.gs, appsscript.json.
 

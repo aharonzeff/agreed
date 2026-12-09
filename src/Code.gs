@@ -30,6 +30,7 @@ function onGmailMessageOpen(e) {
     GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken);
     var ctx = Gas.loadThread(e.gmail.messageId);
     if (!aiReady_()) return [Panel.setupCard({ threadId: ctx.threadId, cacheKey: ctx.cacheKey })];
+    if (needsConsent_()) return [Panel.welcomeCard_({ threadId: ctx.threadId, cacheKey: ctx.cacheKey })];
     var cached = Gas.cacheGet(ctx.cacheKey);
     if (cached) log_('cache hit', { key: ctx.cacheKey, state: cached.state });
     var r = cached || analyze_(ctx, false);
@@ -75,6 +76,7 @@ function analyze_(ctx, force) {
     lastFrom: ctx.messages.length ? ctx.messages[ctx.messages.length - 1].from : '' });
   if (!pf.ok) return finish_(ctx, Object.assign(base, { state: 'skipped', reason: pf.reason, why: 'Pre-filter: ' + pf.reason }), !force);
   if (llmBackend_() === 'none') return Object.assign(base, { state: 'notConfigured' });
+  if (needsConsent_()) return Object.assign(base, { state: 'needsConsent' });
 
   var r;
   try {

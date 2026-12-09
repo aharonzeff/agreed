@@ -88,6 +88,7 @@ var Cards = {
         .addWidget(CardService.newTextParagraph().setText('The thread says this meeting was cancelled.'))
         .addWidget(Cards.text_('Evidence', r.evidence))], r);
       case 'notConfigured': return Panel.setupCard(r);
+      case 'needsConsent': return Panel.welcomeCard_(r);
       case 'error': return Cards.errorForm_(r);
       case 'skipped':
       case 'nothing': return Cards.nothing_(r);
