@@ -164,3 +164,61 @@ ol.big span.keytypes b{display:inline;color:var(--ink,#1f2328)}
 
 /* keep anchored sections clear of the sticky nav */
 [id] { scroll-margin-top: 84px; }
+
+/* ---- one-click edition (site-one-click) ---- */
+/* pre-launch / post-launch text switch; with no JavaScript the page stays in the pre-launch state */
+html.is-live [data-state="soon"]{display:none!important}
+html:not(.is-live) [data-state="live"]{display:none!important}
+.btn.big{padding:15px 28px;font-size:1.08rem}
+.notice{display:inline-block;background:#fef7e0;border:1px solid #f9dd7a;color:#5f4300;border-radius:12px;padding:10px 16px;font-size:.95rem;margin:6px auto 0;max-width:40em;text-align:left}
+.notice a{color:#5f4300;font-weight:600}
+.hero .fine{margin:8px 0}
+.hero .fine strong{color:var(--ink)}
+
+/* free vs own key */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.plan.main{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--shadow)}
+.plan h3{margin:0 0 4px;font-size:1.25rem}
+.plan .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:#e8f0fe;color:var(--brand);margin-bottom:10px}
+.plan .tag.opt{background:#f1f3f4;color:var(--muted)}
+.plan .big-n{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0}
+.plan ul{padding-left:20px;margin:12px 0 0;color:var(--muted)}
+.plan li{margin:6px 0}
+.plans-note{max-width:none;color:var(--soft);font-size:.95rem;margin-top:18px}
+
+/* in-app screenshots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shot{margin:0}
+.shot img{width:100%;max-width:380px;height:auto;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);background:#f8f9fa}
+.shot figcaption{max-width:380px;margin:12px auto 0;color:var(--muted);font-size:.95rem}
+.shot figcaption b{color:var(--ink);display:block;margin-bottom:2px}
+.fine.center{text-align:center}
+
+/* permissions list */
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:24px 0 0;padding:0;list-style:none}
+.asks li{padding-left:30px;position:relative;color:var(--muted)}
+.asks li:before{content:"→";position:absolute;left:0;color:var(--brand);font-weight:800}
+.asks b{color:var(--ink)}
+
+/* host-it-yourself teaser */
+.selfhost{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.selfhost .box p:last-child{margin-bottom:0}
+
+/* legal pages: tables and TODO marks */
+.legal table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95em}
+.legal th,.legal td{border:1px solid #e0e3e7;padding:8px 10px;text-align:left;vertical-align:top}
+.legal th{background:#f8f9fa}
+mark.todo{background:#fff3cd;color:#5f4300;border:1px dashed #d9a400;border-radius:6px;padding:1px 6px;font-weight:600}
+
+@media (max-width:900px){
+  .plans,.selfhost,.asks{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+}
+.plans>*,.shots>*,.asks>*,.selfhost>*{min-width:0}
+
+/* before launch the install buttons are informational, not links to a real listing */
+html:not(.is-live) .btn[data-install]{background:#fff;color:var(--brand);border-color:var(--brand);box-shadow:none;cursor:default}
+html:not(.is-live) .btn[data-install]:hover{background:#fff;transform:none}
+html.is-live .notice{display:none}
+.hero .notice{margin:4px auto 10px}

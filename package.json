@@ -5,7 +5,7 @@
   "description": "Agreed: a Gmail add-on that turns an agreed meeting time in an email thread into a Google Calendar invite in one tap. Bring your own free Gemini key.",
   "license": "MIT",
   "scripts": {
-    "test": "node tests/core.test.js && node tests/smoke.test.js && node tests/hosted.test.js",
+    "test": "node tests/core.test.js && node tests/smoke.test.js && node tests/hosted.test.js && node tests/site.test.js",
     "push": "clasp push",
     "open": "clasp open"
   },

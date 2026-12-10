@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agreed for Gmail: turn an agreed time into a calendar invite in one tap</title>
-<meta name="description" content="A free, open-source Gmail add-on. It reads the thread, finds the time you agreed on, and prefills a Google Calendar invite with everyone on the thread. Bring your own free Gemini key. No server, no sign-up.">
+<meta name="description" content="Agreed is a free Gmail add-on. Install it from Google Workspace Marketplace in one click, with no key and no setup. It reads the thread, finds the time you agreed on, and prefills a Google Calendar invite.">
+<link rel="canonical" href="https://agreed.aharonzeff.com/">
 <meta property="og:title" content="Agreed for Gmail">
-<meta property="og:description" content="You agreed a time over email. Now send the invite in one tap.">
+<meta property="og:description" content="You agreed a time over email. Now send the invite in one tap. One-click install, no key, no setup.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://agreed.aharonzeff.com/">
 <meta name="theme-color" content="#1a73d9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site-config.js"></script>
+<script src="assets/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,10 +26,10 @@
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Agreed <small>free &amp; open source</small></a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#features">Features</a>
+      <a href="#pricing">Free &amp; unlimited</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
-      <a class="btn primary small" href="#install">Install</a>
+      <a class="btn primary small" href="#install" data-install aria-disabled="true"><span data-state="soon">Coming soon</span><span data-state="live">Install</span></a>
     </nav>
   </div>
 </header>
@@ -34,15 +38,16 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Gmail add-on · works on your phone too</span>
+      <span class="eyebrow"><span data-state="soon">Gmail add-on · coming soon to Google Workspace Marketplace</span><span data-state="live">Gmail add-on · one-click install · works on your phone too</span></span>
       <h1>You agreed on a time.<br><span class="grad">Now send the invite in one tap.</span></h1>
-      <p class="lead">"Tuesday at 2pm ET works!" ...and now you're copying dates, guessing time zones and pasting email addresses into Google Calendar. Agreed reads the thread and hands you a ready-to-send invite.</p>
+      <p class="lead">"Tuesday at 2pm ET works!" ...and now you're copying dates, guessing time zones and pasting email addresses into Google Calendar. Agreed reads the thread and hands you a ready-to-send invite. Install it in one click: no key, no setup.</p>
       <div class="cta">
-        <a class="btn primary" href="#install">Install free in 5 minutes</a>
-        <a class="btn ghost" href="https://github.com/aharonzeff/agreed">View on GitHub</a>
+        <a class="btn primary big" href="#install" data-install aria-disabled="true"><span data-state="soon">Coming soon to Google Workspace Marketplace</span><span data-state="live">Install from Google Workspace Marketplace</span></a>
+        <a class="btn ghost" href="#how">See how it works</a>
       </div>
-      <p class="fine"><a href="#install-video">Watch the 1-minute install</a></p>
-      <p class="fine">Free and open source (MIT). No account, no server. Uses your own Gemini key from Google, free or paid.</p>
+      <p class="fine" data-state="live">One click, no key, no setup. Optional: add your own Gemini key for unlimited checks.</p>
+      <p class="notice" data-state="soon"><strong>Not live yet.</strong> Google is still reviewing Agreed for the Marketplace. Want it today? <a href="self-host.html">Run your own copy</a> (about 5 minutes, with your own Gemini key), or <a href="mailto:aharonzeff@gmail.com?subject=Tell%20me%20when%20Agreed%20is%20on%20the%20Marketplace">email me</a> and I'll tell you when it's live.</p>
+      <p class="fine">Free to use · 10 AI checks a day included · Open source (MIT)</p>
     </div>
     <div class="demo" id="demo">
       <div class="demo-frame demo-desk">
@@ -55,7 +60,7 @@
       </div>
       <button type="button" class="demo-play" id="dplay" hidden aria-label="Play demo">▶ Play demo</button>
       <noscript><img src="assets/demo-desktop.png" alt="Agreed demo in Gmail"></noscript>
-      <p class="demo-cap">An email says "Monday 9:00 AM works for me." Tap the add-on, check the invite, send it.</p>
+      <p class="demo-cap">An email says "Monday 9:00 AM works for me." Tap the add-on, check the invite, send it. (Fictional people and addresses.)</p>
     </div>
   </div>
 </section>
@@ -74,11 +79,11 @@
 
 <section class="alt" id="how">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Three steps, and nothing happens until you tap Send.</p>
+    <h2>One click to install, one tap to send</h2>
+    <p class="sub">Nothing to set up, and nothing lands on your calendar until you tap Send.</p>
     <div class="steps">
-      <div class="step"><h3>Open the thread</h3><p>Open any email where a time was agreed or offered, on the web or in the Gmail app. Open the Agreed panel.</p></div>
-      <div class="step"><h3>Check the prefilled invite</h3><p>Date, time and time zone worked out from the thread, guests from the thread, a sensible title. Several times offered? Tap one. Edit anything.</p></div>
+      <div class="step"><h3>Install it from the Marketplace</h3><p>One click in Google Workspace Marketplace. Google shows you what Agreed is allowed to do and you approve it. No key to paste, no account to make, no project to copy.</p></div>
+      <div class="step"><h3>Open a thread and check the invite</h3><p>Open an email where a time was agreed or offered, on the web or in the Gmail app, then open the Agreed panel. The first time, it shows what it sends to Gemini and waits for you to tap <b>Turn on Agreed</b>. Then you get a prefilled invite: date, time zone, guests and a sensible title. Several times offered? Tap one. Edit anything.</p></div>
       <div class="step"><h3>Tap Send invite</h3><p>Google Calendar creates the event with a fresh Google Meet link (or your in-person location) and emails the invitations.</p></div>
     </div>
   </div>
@@ -94,105 +99,137 @@
       <div class="feat"><div class="ic">🎥</div><h3>Google Meet or in person</h3><p>Google Meet by default, with a brand-new link for every invite. Or choose In person and add the address.</p></div>
       <div class="feat"><div class="ic">👥</div><h3>Right guests, no strangers</h3><p>Everyone on the thread, minus you and no-reply addresses. It never invents an address that isn't in the thread.</p></div>
       <div class="feat"><div class="ic">🛡️</div><h3>No double-booking</h3><p>Warns if the meeting is already on your calendar, if the time moved later in the thread, or if the hour looks odd for you.</p></div>
-      <div class="feat"><div class="ic">📱</div><h3>Works on your phone</h3><p>Runs inside the Gmail apps for Android and iPhone. Same card, same one tap.</p></div>
+      <div class="feat"><div class="ic">📱</div><h3>Works on your phone</h3><p>Install it once in Gmail on a computer, and it also shows up in the Gmail apps for Android and iPhone. Same card, same one tap.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="control-panel">
-  <div class="wrap panel-grid">
-    <div>
-      <h2>A control panel that tells you what's going on</h2>
-      <p class="sub" style="margin-bottom:18px">Open it from the home card or the add-on's ⋮ menu. Built from simple cards, so it's easy to use on a phone.</p>
-      <ul class="ticks">
-        <li><b>Your account and version</b>, with a link to what's new.</li>
-        <li><b>Your Gemini key</b>, masked to the last 4 characters, with Change, Test and Remove, and whether it works, was rejected, or hit its limit.</li>
-        <li><b>Usage this month</b>: how many AI checks ran with your key.</li>
-        <li><b>Defaults</b>: meeting length, time zone (or follow your calendar), reminder, your organization's name for titles.</li>
-        <li><b>Help, privacy, report a problem, source code</b>, plus a Reset that asks before it deletes anything.</li>
-      </ul>
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <h2>Free to start. Unlimited if you want.</h2>
+    <p class="sub">The AI that reads your thread is Google's Gemini. Agreed pays for a small daily allowance so you don't have to set anything up.</p>
+    <div class="plans">
+      <div class="plan main">
+        <span class="tag">Included · no setup</span>
+        <h3>10 free AI checks a day</h3>
+        <div class="big-n">$0</div>
+        <ul>
+          <li>Runs on Agreed's own paid Gemini plan. Nothing to sign up for or pay.</li>
+          <li>10 per person per day. They come back at midnight UTC, and the add-on shows the time in your own zone.</li>
+          <li>Reopening a thread you've already checked doesn't use one. Re-check does. A check that fails isn't counted.</li>
+          <li>There's also a daily total for everyone, so the add-on can stay free. If it's used up, the add-on says so and you can try tomorrow or add your own key.</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tag opt">Optional</span>
+        <h3>Your own Gemini key</h3>
+        <div class="big-n">Unlimited</div>
+        <ul>
+          <li>Paste a key from Google AI Studio in the control panel (about a minute). It's used instead of the included checks.</li>
+          <li>You pay Google directly if your key is on a paid plan: a fraction of a cent per check.</li>
+          <li>Your key's own terms decide what Google may do with the text. A paid key (billing on) isn't used to improve Google's products; a free key may be, so it's not recommended for work email.</li>
+          <li>Remove it any time to go back to the included checks.</li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <figure class="settings-shot">
-        <picture>
-          <source type="image/webp" srcset="assets/settings-panel.webp">
-          <img src="assets/settings-panel.png" width="1280" height="1140" alt="The Agreed control panel open in the Gmail side panel, showing the signed-in account you@example.com, a masked Gemini key, usage this month, and default meeting length, time zone and reminder settings.">
-        </picture>
+    <p class="plans-note">Out of free checks, or Gemini is busy? You can always fill in the invite by hand. The form is right there in the panel.</p>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>What you'll see in Gmail</h2>
+    <p class="sub">Agreed lives in Gmail's side panel, as simple cards that work the same on a phone.</p>
+    <div class="shots">
+      <figure class="shot">
+        <picture><source type="image/webp" srcset="assets/shot-welcome.webp"><img src="assets/shot-welcome.png" width="760" height="1444" alt="Agreed's first card in the Gmail side panel: Welcome, no setup needed. It lists what is sent to Google's Gemini API and has a Turn on Agreed button, a Privacy policy link and an option to use your own Gemini key instead."></picture>
+        <figcaption><b>First time: you say yes</b>Agreed explains exactly what it sends to Gemini and waits for you to tap Turn on Agreed.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture><source type="image/webp" srcset="assets/shot-limit.webp"><img src="assets/shot-limit.png" width="760" height="1444" alt="Agreed's card when the 10 free daily checks are used up: a plain message with the time they come back, an Add my own key button, and the invite form still open to fill in by hand."></picture>
+        <figcaption><b>Used your 10 checks?</b>Wait for tomorrow, add your own key for unlimited checks, or fill in the invite by hand.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture><source type="image/webp" srcset="assets/shot-panel.webp"><img src="assets/shot-panel.png" width="760" height="1444" alt="The Agreed control panel in the Gmail side panel: the signed-in account, Using Agreed's included AI with 7 of 10 free checks left today, buttons to add your own key or turn off AI reading, and usage this month."></picture>
+        <figcaption><b>Control panel</b>Free checks left, your own key (optional), turn AI reading off, defaults, help, and a Reset that asks first.</figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <h2>Install it free in about 5 minutes</h2>
-    <p class="sub">For now each person installs a private copy in their own Google account (no coding). A one-click Google Workspace Marketplace listing is planned once Google reviews the app.</p>
-    <div class="install-vid" id="install-video">
-      <p class="install-vid-label">Watch the 1-minute install</p>
-      <div class="install-vid-frame">
-        <video id="vinstall" controls playsinline preload="metadata" poster="assets/install-video.png" width="1280" height="800" aria-label="One-minute walkthrough of installing Agreed: copy the template, install it in Gmail, approve access, and paste your Gemini key">
-          <source src="assets/install-video.webm" type="video/webm">
-          <source src="assets/install-video.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    <div class="install">
-      <ol class="big">
-        <li><b><a href="https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V" target="_blank" rel="noopener">Open the template project ↗</a></b><span>Signed in to the Google account you use for Gmail. It opens the template's project page (view-only).</span></li>
-        <li><b>Click Make a copy (top right)</b><span>The copy is yours. A new tab opens with “Copy of Agreed.”</span></li>
-        <li><b>Deploy → Test deployments → Install</b><span>In your copy. Then click Done.</span></li>
-        <li><b>Open Gmail and approve</b><span>Refresh Gmail, open an email, click the Agreed icon on the right. Google says "hasn't verified this app" because it's your own private copy: Advanced → Go to … → Allow.</span></li>
-        <li><b>Paste your Gemini key, free or paid</b><span>The setup card links to Google AI Studio. Create a key, paste it, pick the <strong>Key type</strong>, tap Save &amp; test key. Done.</span>
-          <span class="keytypes"><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.<br><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.<br>Nothing goes to the add-on&#39;s author either way. <a href="#key-type">Free or paid?</a></span></li>
-      </ol>
-      <div class="box">
-        <h3>Get the add-on</h3>
-        <p>Start from the template, then follow steps 2–5. The step-by-step guide (with a paste-the-files fallback and troubleshooting) lives on GitHub with the source code.</p>
-        <p><a class="btn primary" href="https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V" target="_blank" rel="noopener">Open the template ↗</a></p>
-        <p><a class="btn ghost" href="https://github.com/aharonzeff/agreed/blob/main/docs/INSTALL.md">Step-by-step install guide</a></p>
-        <p><a class="btn ghost" href="https://github.com/aharonzeff/agreed">Source code on GitHub</a></p>
-        <p class="fine">Developer? Install with clasp:</p>
-<pre><code>git clone https://github.com/aharonzeff/agreed
-cd agreed
-clasp create --type standalone --rootDir src
-clasp push</code></pre>
-      </div>
-    </div>
+    <p class="fine center" style="margin-top:18px">Screens are illustrations of the add-on's cards, with fictional people and addresses.</p>
   </div>
 </section>
 
 <section class="alt" id="privacy">
   <div class="wrap">
-    <h2>Your email stays between you and Google</h2>
-    <p class="sub">There's no Agreed server. The add-on runs in your own Google account and talks to Google's Gemini AI with your own key.</p>
+    <h2>Your email isn't stored. Here's exactly what happens.</h2>
+    <p class="sub">Agreed has no inbox copy, no database of your mail and no sign-up. This is the whole path.</p>
     <div class="flow" aria-label="Data flow">
-      <span>Your Gmail thread</span><em>→</em><span>Your Google account</span><em>→</em><span>Google's Gemini API (your key)</span><em>·</em><span class="no">Author's server</span>
+      <span>The thread you open</span><em>→</em><span>Agreed, in your Google account</span><em>→</em><span>Google's Gemini (paid plan)</span><em>✕</em><span class="no">stored copy</span>
     </div>
     <div class="privacy">
-      <div class="pain"><h3>Nothing goes to us</h3><p>No account, no tracking, no analytics. The author never sees your email, calendar, key or usage.</p></div>
-      <div class="pain"><h3>Only the open thread</h3><p>Google's add-on permission lets it read only the thread you have open. It can't read other mail or send email.</p></div>
-      <div class="pain"><h3>Free key or paid key</h3><p><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email. <b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email. Nothing goes to the add-on&#39;s author either way.</p></div>
+      <div class="pain"><h3>Only the thread you open</h3><p>Agreed reads only the thread open in Gmail while its panel is open. It can't browse your mailbox and it can't send email.</p></div>
+      <div class="pain"><h3>Sent on a paid plan</h3><p>The thread text goes to Google's Gemini API on Agreed's paid plan. Under Google's terms, paid-plan prompts aren't used to train or improve Google's models, and are logged only briefly to catch abuse and meet legal duties.</p></div>
+      <div class="pain"><h3>Nothing stored but a count</h3><p>Agreed keeps no copy of your emails. Your settings stay in your own Google account. To count your free checks it keeps a daily tally under a one-way code made from your address (never the address itself), deleted the next day.</p></div>
     </div>
-    <p style="margin-top:22px"><a href="privacy.html">Read the full privacy policy →</a></p>
+    <div class="box" style="margin-top:22px">
+      <h3>You say yes first</h3>
+      <p style="margin-bottom:0">Before it reads any thread, Agreed shows what it will send: the subject and up to 6 latest messages (senders, recipients, dates and trimmed text), the closing lines of each sender's first message (usually a signature, which helps with their time zone), and your address and time zone. Nothing is sent until you tap <b>Turn on Agreed</b>, and you can turn it off again in the control panel. If you add your own Gemini key, the same request goes to Gemini with your key instead, and your key's terms apply.</p>
+    </div>
+    <h3 style="margin-top:34px">What Google will ask you to approve</h3>
+    <ul class="asks">
+      <li><b>Read the email you have open.</b> To find the meeting time. Not the rest of your mail.</li>
+      <li><b>Show Agreed in Gmail.</b> The side panel and its cards.</li>
+      <li><b>See and edit events on your calendar.</b> To create the one invite you send, and to look nearby for duplicates.</li>
+      <li><b>Connect to an outside service.</b> Only to send the thread to Google's Gemini API.</li>
+      <li><b>See your email address.</b> So you aren't invited to your own meeting, and to count your free checks.</li>
+    </ul>
+    <p class="fine" style="margin-top:18px">Agreed's use of information it receives from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use rules. It isn't sold, used for ads or used to train AI models. <a href="privacy.html">Read the full privacy policy →</a></p>
   </div>
 </section>
 
-<section id="faq">
+<section id="self-host">
+  <div class="wrap selfhost">
+    <div>
+      <h2>Open source. Run your own copy if you prefer.</h2>
+      <p class="sub" style="margin-bottom:0">Agreed is MIT-licensed. Developers, and anyone who wants their own private copy with their own Gemini key, can host it themselves. Nothing then goes through Agreed's included AI, and you control the code. It takes about 5 minutes, and a private copy doesn't update itself.</p>
+    </div>
+    <div class="box">
+      <p><a class="btn ghost" href="self-host.html">Host it yourself</a></p>
+      <p><a class="btn ghost" href="https://github.com/aharonzeff/agreed">Source code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
   <div class="wrap faq">
     <h2>Questions</h2>
-    <details><summary>What does it cost?</summary><p>The add-on is free and open source. It uses Google's Gemini AI with your own key. On Google's free tier that costs nothing (with daily and per-minute limits). If you turn on billing for your key, a check costs a fraction of a cent, roughly $1–2 a month for someone who opens about 30 threads every workday. That's an estimate; Google bills you directly.</p></details>
-    <details id="key-type" open><summary>Free key or paid key: which should I pick?</summary><p>Nothing goes to the add-on&#39;s author either way. The difference is what Google may do with the email text sent to Gemini, under <a href="https://ai.google.dev/gemini-api/terms">Google&#39;s Gemini API terms</a> (also on the <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing page</a>):</p>
-      <ul><li><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.</li><li><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.</li></ul>
-      <p>In the EEA, Switzerland and the UK, Google&#39;s terms allow only paid use, so use a paid key there. You pick the key type on the setup card or in the control panel; it doesn&#39;t change how the key works, and if you skip it the add-on treats the key as free and shows the warning.</p></details>
-    <details><summary>How do I get a free key, or a paid one?</summary><p><b>Free:</b> go to <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, sign in with any Google account, click Create API key and copy it. No credit card. <b>Paid:</b> in AI Studio, open <a href="https://aistudio.google.com/projects">Projects</a> and click <b>Set up billing</b> next to the key&#39;s project, add a payment method and prepay credit (Google asks for at least $5). The same key then counts as paid. Google&#39;s guide: <a href="https://ai.google.dev/gemini-api/docs/billing">Gemini API billing</a>. The add-on&#39;s setup card links to both and has a Test key button. Google&#39;s terms say the Gemini API is for people 18 and over.</p></details>
-    <details><summary>Does it work on my phone?</summary><p>Yes. After the one-time install on a computer, it shows up in the Gmail app on Android and iPhone: open a thread, scroll to the bottom and tap the Agreed icon.</p></details>
-    <details><summary>Does it work with Google Workspace (work or school) accounts?</summary><p>Yes, unless your admin blocks it. Some organizations restrict unreviewed apps or Apps Script. If you see a "blocked" message, ask your admin to allow it, or use a personal Gmail account. For work email, use a paid key (billing on), so Google doesn't use the email text to improve its products.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing to use. Agreed includes 10 free AI checks per person per day, paid for by me, so there's no key and no sign-up. If you want unlimited checks you can add your own Gemini key (optional); then you pay Google directly, a fraction of a cent per check, roughly $1&ndash;2 a month for someone who opens about 30 threads every workday. That's an estimate; Google bills you. The daily limits exist because I pay for the included AI. The code is open source, so you can always run your own copy.</p></details>
+    <details><summary>Do I need a Gemini key or any account?</summary><p>No. Install Agreed and open a thread. The first time you tap <b>Turn on Agreed</b>, and that's it. You only ever need a key if you want more than 10 checks a day.</p></details>
+    <details><summary>What happens when my 10 free checks run out?</summary><p>You'll see a plain message with the time they come back (midnight UTC, shown in your own time zone). You can wait, add your own Gemini key in the control panel for unlimited checks, or fill in the invite by hand. The form is right there. There's also a daily total across everyone; if that's used up, you'll see a different message, and the same options apply.</p></details>
+    <details><summary>What exactly is sent to Gemini? Is it used for training?</summary><p>When you open a thread with the Agreed panel open (and you've turned Agreed on), it sends the subject and up to 6 latest messages (senders, recipients, dates and trimmed text), the closing lines of each sender's first message for their time zone, and your address and time zone to Google's Gemini API. On the included checks this is Agreed's <b>paid</b> plan: under <a href="https://ai.google.dev/gemini-api/terms">Google's Gemini API terms</a>, paid use isn't used to improve Google's products, is processed under Google's Data Processing Addendum, and is logged for a limited time only to detect abuse and meet legal requirements. Agreed doesn't store it or use it for training.</p></details>
+    <details><summary>Can you read my email or my calendar?</summary><p>No. Agreed has no server that receives your emails or calendar, and I can't see them. The settings and results it saves stay in your own Google account. What I can see are totals: how many people used Agreed on a day and how many checks they ran, counted by one-way codes, never by address. The <a href="privacy.html">privacy policy</a> has the full list.</p></details>
+    <details id="key-type"><summary>Should I add my own key? Free key or paid key?</summary><p>Only if you want unlimited checks, or prefer to use your own Google account for the AI. Nothing goes to me either way. The difference is what Google may do with the text sent to Gemini:</p>
+      <ul><li><b>Paid key (billing on):</b> Google doesn't use your data to improve its products. Recommended for work email.</li><li><b>Free key:</b> Google may use the text to improve its products, and people may review it. Not recommended for work or sensitive email.</li></ul>
+      <p>In the EEA, Switzerland and the UK, Google's terms allow only paid use, so use a paid key there. Google's terms also say the Gemini API is for people 18 and over. To get a key, open <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, then follow the steps in <b>Add my own key</b> in the control panel. <a href="self-host.html#keys">More on keys</a>.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. Install it in Gmail on a computer, and it also shows up in the Gmail app on Android and iPhone: open a thread, scroll to the bottom and tap the Agreed icon.</p></details>
+    <details><summary>Does it work with Google Workspace (work or school) accounts?</summary><p>Yes, unless your administrator restricts which apps people may install. If you see a "blocked" message, ask your admin to allow Agreed (admins can also install it for their whole organization from the Marketplace). For work email, think about your organization's own rules for AI tools before turning it on.</p></details>
+    <details><summary>Why does Google ask for access to my calendar?</summary><p>To create the one event you confirm with <b>Send invite</b>, and to look at events around that time so it can warn you about duplicates. It doesn't read your calendar for any other reason. See <a href="#privacy">what Google will ask you to approve</a>.</p></details>
     <details><summary>Can I set up an in-person meeting?</summary><p>Yes. Choose "In person" as the meeting type and enter the address or place; it goes on the calendar event and no video link is added. If the thread mentions a café or office, the location is often prefilled for you.</p></details>
     <details><summary>Is every Google Meet link new?</summary><p>Yes. Each invite creates its own Calendar event with its own new Meet link.</p></details>
     <details><summary>The thread mentions Zoom or Teams. What happens?</summary><p>The add-on creates Google Meet links. If the thread mentions another video tool it tells you, so you can switch to In person or paste your own link into the description.</p></details>
-    <details><summary>Why does Google say the app "hasn't verified" it?</summary><p>Because you installed your own private copy, which Google hasn't reviewed. That's normal for personal Apps Script projects. The code is open source, so you or anyone can check it. A verified Google Workspace Marketplace listing is planned.</p></details>
     <details><summary>Will it send anything without asking me?</summary><p>No. Nothing is created until you tap Send invite. The add-on never sends email itself; Google Calendar sends the invitations for the event you created.</p></details>
-    <details><summary>What if Gemini is busy or my key hits its limit?</summary><p>You'll see a plain message ("Gemini is busy, tap Re-check" or "usage limit reached") and you can still fill in the invite by hand. Free keys are busier; billing raises the limits.</p></details>
+    <details><summary>What if Gemini is busy or something fails?</summary><p>You'll see a plain message ("Gemini is busy, tap Re-check") and you can still fill in the invite by hand. A check that fails isn't counted against your 10.</p></details>
+    <details><summary>How do I turn it off or delete my data?</summary><p>In the control panel, <b>Turn off AI reading</b> stops anything being sent to Gemini, and <b>Reset all settings</b> deletes everything Agreed saved in your account. To remove Agreed entirely, uninstall it from Google Workspace Marketplace or remove its access in your Google Account. Your calendar events aren't touched.</p></details>
+    <details><summary>Can I run my own copy instead?</summary><p>Yes. Agreed is open source (MIT). <a href="self-host.html">Host it yourself</a> explains how, with your own Gemini key.</p></details>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap" style="text-align:center">
+    <h2>Install Agreed</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">One click in Google Workspace Marketplace. No key, no setup, 10 free AI checks a day.</p>
+    <p><a class="btn primary big" href="#install" data-install aria-disabled="true"><span data-state="soon">Coming soon to Google Workspace Marketplace</span><span data-state="live">Install from Google Workspace Marketplace</span></a></p>
+    <p class="notice" data-state="soon"><strong>Not live yet.</strong> Google is still reviewing Agreed. You can <a href="self-host.html">run your own copy today</a>, or <a href="mailto:aharonzeff@gmail.com?subject=Tell%20me%20when%20Agreed%20is%20on%20the%20Marketplace">email me</a> and I'll tell you when it's live.</p>
+    <p class="fine">By installing you agree to the <a href="terms.html">Terms</a>. Read the <a href="privacy.html">Privacy policy</a> first if you like.</p>
   </div>
 </section>
 </main>
@@ -201,10 +238,11 @@ clasp push</code></pre>
   <div class="wrap">
     <div>© 2026 Aharon Zeff · <a href="https://github.com/aharonzeff/agreed/blob/main/LICENSE">MIT License</a></div>
     <a class="btn primary" href="mailto:aharonzeff@gmail.com?subject=Agreed%20Gmail%20add-on">Contact Me</a>
-    <div><a href="privacy.html">Privacy</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
-    <div class="legal-note">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet and Gemini are trademarks of Google LLC.</div>
+    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="self-host.html">Host it yourself</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
+    <div class="legal-note">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet, Gemini and Google Workspace Marketplace are trademarks of Google LLC.</div>
   </div>
 </footer>
+
 <script>
 (function(){
   var wide=matchMedia('(min-width:821px)').matches;

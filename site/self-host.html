@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Host Agreed yourself (open source) · Agreed for Gmail</title>
+<meta name="description" content="Run your own private copy of the open-source Agreed Gmail add-on with your own Gemini key: copy the template, install it, paste a key. For developers and anyone who prefers to host it themselves.">
+<link rel="canonical" href="https://agreed.aharonzeff.com/self-host.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site-config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html#top"><img src="assets/logo.svg" alt="">Agreed <small>free &amp; open source</small></a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Free &amp; unlimited</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn primary small" href="index.html#install" data-install aria-disabled="true"><span data-state="soon">Coming soon</span><span data-state="live">Install</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding-bottom:36px">
+  <div class="wrap">
+    <span class="eyebrow">For developers · open source (MIT)</span>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Host Agreed yourself</h1>
+    <p class="lead">Agreed is open source. You can run your own private copy in your own Google account, with your own Gemini key. No Marketplace, no included checks, and the code is yours to change.</p>
+    <p class="notice" style="margin-top:6px"><strong>Most people don't need this.</strong> The <a href="index.html#install">one-click Marketplace install</a> needs no key and no setup. Host it yourself if you want your own copy of the code, your own Gemini key from the start, or you're trying it before the Marketplace listing is live.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What's different about your own copy</h2>
+    <div class="problem">
+      <div class="pain"><h3>You do the setup</h3><p>About 5 minutes on a computer: copy the template, install it, paste a Gemini key. After that it also works in the Gmail phone apps.</p></div>
+      <div class="pain"><h3>Always your own key</h3><p>No included checks. Every check uses your key, so Google's rules for that key apply (see the key notes below). Nothing goes to the author either way.</p></div>
+      <div class="pain"><h3>It doesn't update itself</h3><p>Google shows "hasn't verified this app" because it's your private copy. New versions need pasting in again (see the guide on GitHub). You can read every line before you run it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install your own copy in about 5 minutes</h2>
+    <p class="sub">Each person installs a private copy in their own Google account. No coding.</p>
+    <div class="install-vid" id="install-video">
+      <p class="install-vid-label">Watch the 1-minute walkthrough <span class="fine">(shows the manual self-hosted install, not the Marketplace one)</span></p>
+      <div class="install-vid-frame">
+        <video id="vinstall" controls playsinline preload="none" poster="assets/install-video.png" width="1280" height="800" aria-label="One-minute walkthrough of installing your own copy of Agreed: copy the template, install it in Gmail, approve access, and paste your Gemini key">
+          <source src="assets/install-video.webm" type="video/webm">
+          <source src="assets/install-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="install">
+      <ol class="big">
+        <li><b><a href="https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V" target="_blank" rel="noopener">Open the template project ↗</a></b><span>Signed in to the Google account you use for Gmail. It opens the template's project page (view-only).</span></li>
+        <li><b>Click Make a copy (top right)</b><span>The copy is yours. A new tab opens with “Copy of Agreed.”</span></li>
+        <li><b>Deploy → Test deployments → Install</b><span>In your copy. Then click Done.</span></li>
+        <li><b>Open Gmail and approve</b><span>Refresh Gmail, open an email, click the Agreed icon on the right. Google says "hasn't verified this app" because it's your own private copy: Advanced → Go to … → Allow.</span></li>
+        <li><b>Paste your Gemini key, free or paid</b><span>The setup card links to Google AI Studio. Create a key, paste it, pick the <strong>Key type</strong>, tap Save &amp; test key. Done.</span>
+          <span class="keytypes"><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.<br><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.<br>Nothing goes to the add-on&#39;s author either way. <a href="#keys">Free or paid?</a></span></li>
+      </ol>
+      <div class="box">
+        <h3>Get the add-on</h3>
+        <p>Start from the template, then follow steps 2–5. The step-by-step guide (with a paste-the-files fallback and troubleshooting) lives on GitHub with the source code.</p>
+        <p><a class="btn primary" href="https://script.google.com/home/projects/1-0eXRCnHgzuLT9J8xvXI5YtZjzICqVAqzi0PGGo7Cg4kWqn9XP3XV69V" target="_blank" rel="noopener">Open the template ↗</a></p>
+        <p><a class="btn ghost" href="https://github.com/aharonzeff/agreed/blob/main/docs/INSTALL.md">Step-by-step install guide</a></p>
+        <p><a class="btn ghost" href="https://github.com/aharonzeff/agreed">Source code on GitHub</a></p>
+        <p class="fine">Developer? Install with clasp:</p>
+<pre><code>git clone https://github.com/aharonzeff/agreed
+cd agreed
+clasp create --type standalone --rootDir src
+clasp push</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="panel">
+  <div class="wrap panel-grid">
+    <div>
+      <h2>Your control panel</h2>
+      <p class="sub" style="margin-bottom:18px">Open it from the home card or the add-on's ⋮ menu. With your own key it looks like this.</p>
+      <ul class="ticks">
+        <li><b>Your account and version</b>, with a link to what's new.</li>
+        <li><b>Your Gemini key</b>, masked to the last 4 characters, with Change, Test and Remove, and whether it works, was rejected, or hit its limit.</li>
+        <li><b>Usage this month</b>: how many AI checks ran with your key.</li>
+        <li><b>Defaults</b>: meeting length, time zone (or follow your calendar), reminder, your organization's name for titles.</li>
+        <li><b>Help, privacy, report a problem, source code</b>, plus a Reset that asks before it deletes anything.</li>
+      </ul>
+    </div>
+    <div>
+      <figure class="settings-shot">
+        <picture>
+          <source type="image/webp" srcset="assets/settings-panel.webp">
+          <img src="assets/settings-panel.png" width="1280" height="1140" alt="The Agreed control panel of a self-hosted copy in the Gmail side panel, showing the signed-in account you@example.com, a masked Gemini key, usage this month, and default meeting length, time zone and reminder settings.">
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap faq">
+    <h2>About Gemini keys</h2>
+    <details open><summary>Free key or paid key: which should I pick?</summary><p>Nothing goes to the add-on&#39;s author either way. The difference is what Google may do with the email text sent to Gemini, under <a href="https://ai.google.dev/gemini-api/terms">Google&#39;s Gemini API terms</a> (also on the <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing page</a>):</p>
+      <ul><li><b>Free key:</b> Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.</li><li><b>Paid key (billing on):</b> Google doesn&#39;t use your data to improve its products. Recommended for work email.</li></ul>
+      <p>In the EEA, Switzerland and the UK, Google&#39;s terms allow only paid use, so use a paid key there. You pick the key type on the setup card or in the control panel; it doesn&#39;t change how the key works, and if you skip it the add-on treats the key as free and shows the warning.</p></details>
+    <details><summary>How do I get a free key, or a paid one?</summary><p><b>Free:</b> go to <a href="https://aistudio.google.com/apikey">Google AI Studio</a>, sign in with any Google account, click Create API key and copy it. No credit card. <b>Paid:</b> in AI Studio, open <a href="https://aistudio.google.com/projects">Projects</a> and click <b>Set up billing</b> next to the key&#39;s project, add a payment method and prepay credit (Google asks for at least $5). The same key then counts as paid. Google&#39;s guide: <a href="https://ai.google.dev/gemini-api/docs/billing">Gemini API billing</a>. The add-on&#39;s setup card links to both and has a Test key button. Google&#39;s terms say the Gemini API is for people 18 and over.</p></details>
+    <details><summary>What does it cost?</summary><p>The add-on is free and open source. On Google's free tier a key costs nothing (with daily and per-minute limits). With billing on, a check costs a fraction of a cent, roughly $1&ndash;2 a month for someone who opens about 30 threads every workday. That's an estimate; Google bills you directly.</p></details>
+    <details><summary>Does it work with work or school accounts?</summary><p>Yes, unless your admin blocks it. Some organizations restrict unreviewed apps or Apps Script. If you see a "blocked" message, ask your admin to allow it, or use a personal Gmail account. For work email, use a paid key (billing on).</p></details>
+    <details><summary>Why does Google say the app "hasn't verified" it?</summary><p>Because you installed your own private copy, which Google hasn't reviewed. That's normal for personal Apps Script projects. The code is open source, so you or anyone can check it. The Marketplace version goes through Google's review.</p></details>
+    <details><summary>Does my copy update itself?</summary><p>No. A private copy stays at the version you installed. To update, paste the new files from the repository over your copy (the install guide explains how). The Marketplace version updates for everyone automatically.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Aharon Zeff · <a href="https://github.com/aharonzeff/agreed/blob/main/LICENSE">MIT License</a></div>
+    <a class="btn primary" href="mailto:aharonzeff@gmail.com?subject=Agreed%20Gmail%20add-on">Contact Me</a>
+    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="self-host.html">Host it yourself</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
+    <div class="legal-note">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet, Gemini and Google Workspace Marketplace are trademarks of Google LLC.</div>
+  </div>
+</footer>
+
+</body>
+</html>
