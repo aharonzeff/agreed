@@ -1,6 +1,6 @@
 # Privacy
 
-_Last updated: [publish date]. Draft for the Google Workspace Marketplace edition._
+_Last updated: December 10, 2026._
 
 Agreed is a Gmail add-on that finds the meeting time agreed in an email thread and prefills a Google
 Calendar invite. It is made by Aharon Zeff ("I", "me"). This policy covers both ways to use Agreed:

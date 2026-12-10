@@ -1,6 +1,6 @@
 # Terms of service
 
-_Last updated: [publish date]. Draft._
+_Last updated: December 10, 2026._
 
 These terms cover your use of **Agreed**, a Gmail add-on made by Aharon Zeff ("I", "me"). By installing or
 using Agreed you agree to them. If you don't agree, please don't use Agreed.
@@ -66,7 +66,7 @@ change, the new terms apply.
 
 ## Governing law
 
-[Open decision: the country/state whose law governs these terms and where disputes are handled.]
+These terms are governed by the laws of the State of Israel, and the competent courts in Tel Aviv-Yafo, Israel have jurisdiction over any dispute about them or about Agreed.
 
 ## Contact
 
