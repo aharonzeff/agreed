@@ -5,8 +5,7 @@ _Last updated: December 10, 2026._
 Agreed is a Gmail add-on that finds the meeting time agreed in an email thread and prefills a Google
 Calendar invite. It is made by Aharon Zeff ("I", "me"). This policy covers both ways to use Agreed:
 
-- **Agreed from the Google Workspace Marketplace** (the one-click install). It includes free daily AI
-  checks that I pay for, and you can add your own Gemini API key instead.
+- **Agreed from the Google Workspace Marketplace** (the one-click install). It includes free daily calendar invites that I pay for, and you can add your own Gemini API key instead.
 - **Your own copy** of the open-source template (the original install). It always uses your own key.
 
 The short version: Agreed reads only the thread you have open, sends it to Google's Gemini API to find the
@@ -32,8 +31,8 @@ To find the meeting time, Agreed sends this to Google's Gemini API (`generativel
 
 Nothing else is sent, and nothing is sent to me or anyone other than Google.
 
-**Marketplace edition, free checks.** Before Agreed reads any thread, it shows you what it sends and asks you
-to tap **Turn on Agreed**. You can turn this off any time in the control panel. Free checks run on my **paid**
+**Marketplace edition, free calendar invites.** Before Agreed reads any thread, it shows you what it sends and asks you
+to tap **Turn on Agreed**. You can turn this off any time in the control panel. Free calendar invites run on my **paid**
 Gemini API account. Under [Google's Gemini API terms](https://ai.google.dev/gemini-api/terms), for paid use
 Google doesn't use prompts or responses to improve its products, processes them as my data processor under its
 Data Processing Addendum, and logs them for a limited period only to detect abuse and for legal requirements.
@@ -47,9 +46,9 @@ Users in the European Economic Area, Switzerland or the UK should use a paid key
 
 | What | Where | How long |
 | --- | --- | --- |
-| Your settings (meeting length, time zone, reminder, organization name, other addresses, model), your Gemini key if you add one, whether you turned Agreed on, a monthly count of checks, dismissed threads | Your own Google account (Apps Script user properties); I can't see them | Until you delete them (**Control panel > Reset all settings**) |
+| Your settings (meeting length, time zone, reminder, organization name, other addresses, model), your Gemini key if you add one, whether you turned Agreed on, a monthly count of AI uses, dismissed threads | Your own Google account (Apps Script user properties); I can't see them | Until you delete them (**Control panel > Reset all settings**) |
 | The result of reading a thread (the times found, not the email) | Your own Apps Script cache | Up to 6 hours |
-| A count of your free checks today, filed under a one-way code (a SHA-256 hash of your address with a secret salt), never your address | The add-on's script properties | Deleted on the first check of the next day (UTC), after being added to that day's totals |
+| A count of your free calendar invites today, filed under a one-way code (a SHA-256 hash of your address with a secret salt), never your address | The add-on's script properties | Deleted on the first use of the next day (UTC), after being added to that day's totals |
 | Technical logs (status, counts, error types). Email content, subjects, addresses and times are replaced with "[redacted]" | My Google Cloud project (Cloud Logging) | Up to 30 days (Cloud Logging default) |
 
 Agreed keeps no copy of your emails or calendar. Your Gemini key, if you add one, is shown only masked
@@ -82,7 +81,7 @@ requires it.
 - **Delete your settings and key:** Control panel > Reset all settings.
 - **Uninstall:** on Agreed's Google Workspace Marketplace page, or in Gmail from the add-on menu > Manage add-ons. To remove the
   permission too, visit [your Google Account's third-party connections](https://myaccount.google.com/connections).
-- The daily free-check count is deleted automatically the next day. Before that, it is added to a daily totals summary (number of users, checks, users at the limit, users on their own key), with no codes or addresses; the publisher sees these totals in a private stats view, and they are deleted after 30 days. Logs expire within 30 days.
+- The daily count of free calendar invites is deleted automatically the next day. Before that, it is added to a daily totals summary (number of users, AI uses, users at the limit, users on their own key), with no codes or addresses; the publisher sees these totals in a private stats view, and they are deleted after 30 days. Logs expire within 30 days.
 - To ask about or delete anything else, email me at [aharonzeff@gmail.com](mailto:aharonzeff@gmail.com?subject=Agreed%20privacy).
 
 ## Age

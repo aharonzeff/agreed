@@ -415,7 +415,7 @@ t('control panel: account, masked key + status, model, version, usage, defaults,
   ['set_duration', 'set_tz', 'set_reminder', 'set_company', 'set_addresses', 'set_model'].forEach(f => assert.ok(tx.includes('SelectionInput:' + f) || tx.includes('TextInput:' + f), f));
   assert.ok(out.includes('Follow my Google Calendar (Asia/Jerusalem)'), 'calendar zone option');
   assert.ok(out.includes('/issues/new'), 'issues link');
-  assert.ok(tx.includes('DecoratedText:0') || /AI checks this month/.test(out));
+  assert.ok(tx.includes('DecoratedText:0') || /AI uses this month/.test(out));
 });
 const FREE_LINE = 'Google may use the email text sent to Gemini to improve its products, and people may review it. Not recommended for work or sensitive email.';
 const PAID_LINE = 'Google doesn\'t use your data to improve its products. Recommended for work email.';

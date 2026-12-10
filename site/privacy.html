@@ -22,6 +22,7 @@
       <a href="index.html#pricing">Free &amp; unlimited</a>
       <a href="index.html#privacy">Privacy</a>
       <a href="index.html#faq">FAQ</a>
+      <a href="own-key.html">Own Gemini key</a>
       <a class="btn primary small" href="index.html#install" data-install aria-disabled="true"><span data-state="soon">Coming soon</span><span data-state="live">Install</span></a>
     </nav>
   </div>
@@ -32,8 +33,7 @@
 <p>Agreed is a Gmail add-on that finds the meeting time agreed in an email thread and prefills a Google
 Calendar invite. It is made by Aharon Zeff ("I", "me"). This policy covers both ways to use Agreed:</p>
 <ul>
-<li><strong>Agreed from the Google Workspace Marketplace</strong> (the one-click install). It includes free daily AI
-  checks that I pay for, and you can add your own Gemini API key instead.</li>
+<li><strong>Agreed from the Google Workspace Marketplace</strong> (the one-click install). It includes free daily calendar invites that I pay for, and you can add your own Gemini API key instead.</li>
 <li><strong>Your own copy</strong> of the open-source template (the original install). It always uses your own key.</li>
 </ul>
 <p>The short version: Agreed reads only the thread you have open, sends it to Google's Gemini API to find the
@@ -54,8 +54,8 @@ invited to your own meeting).</p>
 <li>your email address, your organization name if you entered one, today's date and your time zone.</li>
 </ul>
 <p>Nothing else is sent, and nothing is sent to me or anyone other than Google.</p>
-<p><strong>Marketplace edition, free checks.</strong> Before Agreed reads any thread, it shows you what it sends and asks you
-to tap <strong>Turn on Agreed</strong>. You can turn this off any time in the control panel. Free checks run on my <strong>paid</strong>
+<p><strong>Marketplace edition, free calendar invites.</strong> Before Agreed reads any thread, it shows you what it sends and asks you
+to tap <strong>Turn on Agreed</strong>. You can turn this off any time in the control panel. Free calendar invites run on my <strong>paid</strong>
 Gemini API account. Under <a href="https://ai.google.dev/gemini-api/terms">Google's Gemini API terms</a>, for paid use
 Google doesn't use prompts or responses to improve its products, processes them as my data processor under its
 Data Processing Addendum, and logs them for a limited period only to detect abuse and for legal requirements.</p>
@@ -74,7 +74,7 @@ Users in the European Economic Area, Switzerland or the UK should use a paid key
 </thead>
 <tbody>
 <tr>
-<td>Your settings (meeting length, time zone, reminder, organization name, other addresses, model), your Gemini key if you add one, whether you turned Agreed on, a monthly count of checks, dismissed threads</td>
+<td>Your settings (meeting length, time zone, reminder, organization name, other addresses, model), your Gemini key if you add one, whether you turned Agreed on, a monthly count of AI uses, dismissed threads</td>
 <td>Your own Google account (Apps Script user properties); I can't see them</td>
 <td>Until you delete them (<strong>Control panel &gt; Reset all settings</strong>)</td>
 </tr>
@@ -84,9 +84,9 @@ Users in the European Economic Area, Switzerland or the UK should use a paid key
 <td>Up to 6 hours</td>
 </tr>
 <tr>
-<td>A count of your free checks today, filed under a one-way code (a SHA-256 hash of your address with a secret salt), never your address</td>
+<td>A count of your free calendar invites today, filed under a one-way code (a SHA-256 hash of your address with a secret salt), never your address</td>
 <td>The add-on's script properties</td>
-<td>Deleted on the first check of the next day (UTC), after being added to that day's totals</td>
+<td>Deleted on the first use of the next day (UTC), after being added to that day's totals</td>
 </tr>
 <tr>
 <td>Technical logs (status, counts, error types). Email content, subjects, addresses and times are replaced with "[redacted]"</td>
@@ -118,7 +118,7 @@ requires it.</p>
 <li><strong>Delete your settings and key:</strong> Control panel &gt; Reset all settings.</li>
 <li><strong>Uninstall:</strong> on Agreed's Google Workspace Marketplace page, or in Gmail from the add-on menu &gt; Manage add-ons. To remove the
   permission too, visit <a href="https://myaccount.google.com/connections">your Google Account's third-party connections</a>.</li>
-<li>The daily free-check count is deleted automatically the next day. Before that, it is added to a daily totals summary (number of users, checks, users at the limit, users on their own key), with no codes or addresses; the publisher sees these totals in a private stats view, and they are deleted after 30 days. Logs expire within 30 days.</li>
+<li>The daily count of free calendar invites is deleted automatically the next day. Before that, it is added to a daily totals summary (number of users, AI uses, users at the limit, users on their own key), with no codes or addresses; the publisher sees these totals in a private stats view, and they are deleted after 30 days. Logs expire within 30 days.</li>
 <li>To ask about or delete anything else, email me at <a href="mailto:aharonzeff@gmail.com?subject=Agreed%20privacy">aharonzeff@gmail.com</a>.</li>
 </ul>
 <h2>Age</h2>
@@ -135,7 +135,7 @@ requires it.</p>
   <div class="wrap">
     <div>© 2026 Aharon Zeff · <a href="https://github.com/aharonzeff/agreed/blob/main/LICENSE">MIT License</a></div>
     <a class="btn primary" href="mailto:aharonzeff@gmail.com?subject=Agreed%20Gmail%20add-on">Contact Me</a>
-    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="self-host.html">Host it yourself</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
+    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="own-key.html">Own Gemini key</a> · <a href="self-host.html">Host it yourself</a> · <a href="https://github.com/aharonzeff/agreed">GitHub</a> · <a href="https://github.com/aharonzeff/agreed/issues">Report a problem</a></div>
     <div class="legal-note">Not affiliated with or endorsed by Google. Gmail, Google Calendar, Google Meet, Gemini and Google Workspace Marketplace are trademarks of Google LLC.</div>
   </div>
 </footer>

@@ -52,7 +52,7 @@ var Cards = {
         'Just sent a reply that sets the time? Tap <b>Re-check thread</b> on the thread card.'))
     if (llmBackend_() === 'hosted') {
       var q = Hosted.status();
-      s.addWidget(Cards.text_('Free AI checks', q.left + ' of ' + q.limit + ' left today',
+      s.addWidget(Cards.text_('Free calendar invites', q.left + ' of ' + q.limit + ' left today',
         'No key needed. Resets at ' + Panel.resetLocal_(q.resetMs) + ' your time. Want unlimited? Add your own key in the control panel.'));
       s.addWidget(CardService.newTextParagraph().setText(Panel.privacyBlurb_()));
     } else {
@@ -101,7 +101,7 @@ var Cards = {
     var kind = r.errorKind || 'unknown';
     var titles = { invalid_key: 'Gemini key problem', quota: 'Gemini usage limit reached', busy: 'Gemini is busy',
       network: 'Couldn\'t reach Gemini', bad_model: 'Model not available', blocked: 'Gemini unavailable',
-      limit_user: 'Free checks used up for today', limit_global: 'Free checks paused for today', hosted_down: 'AI temporarily unavailable' };
+      limit_user: 'Free calendar invites used up for today', limit_global: 'Free calendar invites paused for today', hosted_down: 'AI temporarily unavailable' };
     var c = CardService.newCardBuilder().setHeader(Cards.header_(titles[kind] || 'Couldn\'t read this thread'));
     var s = CardService.newCardSection().addWidget(Cards.warn_((kind === 'unknown' ? 'Error: ' : '') + Cards.esc_(r.error || 'Unknown error')));
     if (kind === 'limit_user' || kind === 'limit_global' || kind === 'hosted_down') {

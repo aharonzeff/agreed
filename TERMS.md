@@ -11,11 +11,11 @@ Agreed reads the email thread you have open in Gmail, uses Google's Gemini AI to
 agreed or offered, and prefills a Google Calendar invite for you to review. It writes to your calendar only when
 you tap **Send invite**. How it handles your data is described in the [privacy policy](privacy.html).
 
-## Free checks and your own key
+## Free calendar invites and your own key
 
-- The Marketplace edition includes a number of **free AI checks per day** (currently 10), paid for by me.
-  There is also a daily limit for all users together. When a limit is reached, free checks stop until the next
-  day (midnight UTC). I may change these limits, or stop offering free checks, at any time.
+- The Marketplace edition includes a number of **free calendar invites per day** (currently 10), paid for by me.
+  There is also a daily limit for all users together. When a limit is reached, free calendar invites stop until the next
+  day (midnight UTC). I may change these limits, or stop offering free calendar invites, at any time.
 - You can add **your own Gemini API key** for unlimited use. You are then Google's customer for that key: Google's
   terms and any charges on your Google account apply, and you are responsible for them.
 - The software itself is free and open source under the
@@ -26,7 +26,7 @@ you tap **Send invite**. How it handles your data is described in the [privacy p
 - **Check every invite before you send it.** AI can misread dates, times, time zones and guests. You decide what
   is sent and to whom.
 - Use Agreed only for lawful purposes, on email and calendars you're allowed to use.
-- Don't try to get around the free-check limits (for example with scripts or many accounts), overload the
+- Don't try to get around the daily limits (for example with scripts or many accounts), overload the
   service, or reverse engineer the hosted service's keys or settings.
 - Follow Google's terms for the services Agreed uses, including the
   [Google Terms of Service](https://policies.google.com/terms), the
@@ -49,7 +49,7 @@ Some places don't allow these limits, so they may not apply to you.
 
 ## Suspension and ending
 
-You can stop using Agreed and uninstall it at any time. I may suspend or end free checks, or access to the
+You can stop using Agreed and uninstall it at any time. I may suspend or end free calendar invites, or access to the
 hosted service, for anyone who breaks these terms or puts the service at risk, or for everyone if I stop
 offering it.
 

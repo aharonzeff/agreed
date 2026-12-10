@@ -132,7 +132,7 @@ var Hosted = {
       msg = Core.limitMessage(res.reason, Hosted.perUser(), Hosted.resetLocal_());
     } else if (res.reason === 'noid') {
       kind = 'limit_user';
-      msg = 'Free AI checks need to know which Google account you\'re using, and Google didn\'t say. Add your own Gemini API key in the control panel to use the AI.';
+      msg = 'Free calendar invites need to know which Google account you\'re using, and Google didn\'t say. Add your own Gemini API key in the control panel to use the AI.';
     } else {
       kind = 'busy';
       msg = 'Lots of people are using Agreed right now. Tap Re-check in a moment.';

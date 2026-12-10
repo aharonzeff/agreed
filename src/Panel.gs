@@ -29,7 +29,7 @@ var Panel = {
   privacyBlurb_: function () {
     if (llmBackend_() === 'hosted') {
       return '<font color="#5f6368">The open thread is sent to Google\'s Gemini API on Agreed\'s paid plan, so Google doesn\'t use it to improve its products. ' +
-        'Agreed doesn\'t store your emails; it keeps only a daily count of your free checks under a one-way code made from your address. ' +
+        'Agreed doesn\'t store your emails; it keeps only a daily count of your free calendar invites under a one-way code made from your address. ' +
         'With your own key, your key is used instead.</font>';
     }
     return '<font color="#5f6368">Your emails go only from your Google account to Google\'s Gemini API, using your own key. ' +
@@ -56,14 +56,14 @@ var Panel = {
     c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
       'Agreed reads the email thread you have open, finds the meeting time you agreed on, and prefills a Google Calendar invite. ' +
       'Nothing goes on your calendar until you tap <b>Send invite</b>.<br><br>' +
-      'You get <b>' + per + ' free AI checks a day</b>. No key or account needed.')));
+      'You get <b>' + per + ' free calendar invites a day</b>. No key or account needed.')));
     c.addSection(CardService.newCardSection().setHeader('Before you turn it on')
       .addWidget(CardService.newTextParagraph().setText(
         'When you open a thread with this panel open, Agreed sends its subject and latest messages (up to ' + cfg_('MAX_MESSAGES_TO_LLM') +
         ': senders, recipients, dates and trimmed text), the closing lines of each sender\'s first message (usually a signature, for their time zone), ' +
         'and your address and time zone to <b>Google\'s Gemini API</b> to find the meeting time. ' +
         'It is sent on Agreed\'s paid Gemini plan, so Google doesn\'t use it to train or improve its models.<br><br>' +
-        'Agreed doesn\'t store your emails or send them anywhere else. It keeps only a daily count of your free checks, ' +
+        'Agreed doesn\'t store your emails or send them anywhere else. It keeps only a daily count of your free calendar invites, ' +
         'under a one-way code made from your address.'))
       .addWidget(CardService.newButtonSet()
         .addButton(Cards.btn_('Turn on Agreed', 'giveConsent', Cards.recheckParams_(r || {}), true))
@@ -145,8 +145,8 @@ var Panel = {
     var c = CardService.newCardBuilder().setHeader(Cards.header_(mode === 'change' ? (hosted ? 'Add your own Gemini key' : 'Change Gemini key') : 'Welcome! One-minute setup'));
     if (mode === 'change' && hosted) {
       c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
-        'Optional. With your own key you get <b>unlimited checks</b>, and your key is used instead of the free daily checks. ' +
-        'Remove it any time to go back to the free checks.')));
+        'Optional. With your own key you get <b>unlimited calendar invites</b>, and your key is used instead of the free daily calendar invites. ' +
+        'Remove it any time to go back to the free daily calendar invites.')));
     }
     if (mode === 'setup') {
       c.addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
@@ -209,16 +209,16 @@ var Panel = {
       var q = Hosted.status();
       var cs = Number(Settings.get('mi.aiConsent')) || 0;
       ks.addWidget(Cards.text_('Using', 'Agreed\'s included AI (free)',
-        q.left + ' of ' + q.limit + ' free checks left today · resets ' + Panel.resetLocal_(q.resetMs) + ' your time'))
+        q.left + ' of ' + q.limit + ' free calendar invites left today · resets ' + Panel.resetLocal_(q.resetMs) + ' your time'))
         .addWidget(Cards.text_('Reading threads with AI', cs ? 'On since ' + Panel.when_(cs) : 'Off (not turned on yet)'))
         .addWidget(Cards.text_('Model in use', Cards.esc_(Hosted.model())))
-        .addWidget(CardService.newTextParagraph().setText('Want unlimited checks? Add your own Gemini API key. It is used instead of the free checks.'))
+        .addWidget(CardService.newTextParagraph().setText('Want unlimited calendar invites? Add your own Gemini API key. It is used instead of the free daily calendar invites.'))
         .addWidget(CardService.newButtonSet().addButton(Cards.btn_('Add your own key', 'showChangeKey', {}, true))
           .addButton(Cards.linkBtn_('Get a key ↗', L.aiStudio)))
         .addWidget(CardService.newButtonSet().addButton(cs ? Cards.btn_('Turn off AI reading', 'withdrawConsent', {})
           : Cards.btn_('Turn on Agreed', 'giveConsent', {})));
     } else if (Settings.hasKey()) {
-      if (hostedOn) ks.addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Your own key is used for every check, so there is no daily limit.</font>'));
+      if (hostedOn) ks.addWidget(CardService.newTextParagraph().setText('<font color="#5f6368">Your own key is used every time, so there is no daily limit.</font>'));
       ks.addWidget(Cards.text_('Key', Core.maskKey(Settings.apiKey()), Panel.keyStatusText_(st) + (st.atMs ? ' · tested ' + Panel.when_(st.atMs) : '')));
       var help = Panel.keyStatusHelp_(st);
       if (help) ks.addWidget(Cards.warn_(help));
@@ -245,8 +245,8 @@ var Panel = {
 
     // Usage
     c.addSection(CardService.newCardSection().setHeader('Usage')
-      .addWidget(Cards.text_('AI checks this month', String(Settings.usageThisMonth()),
-        (Settings.hasKey() || !hostedOn ? 'Each check is one Gemini request made with your key.' : 'Each check is one Gemini request (free checks included).') +
+      .addWidget(Cards.text_('AI uses this month', String(Settings.usageThisMonth()),
+        (Settings.hasKey() || !hostedOn ? 'Each use is one Gemini request made with your key.' : 'Each use is one Gemini request (included calendar invites).') +
         ' Opening the same thread again uses the cached result.')));
 
     // Defaults (one form, one Save button)
@@ -369,7 +369,7 @@ function saveKeyType(e) {
 function removeKey(e) {
   Settings.set('mi.geminiKey', '');
   Settings.set('mi.keyStatus', '');
-  return update_(Panel.controlPanel(), Hosted.enabled() ? 'Key removed. Back to the free daily checks' : 'Key removed');
+  return update_(Panel.controlPanel(), Hosted.enabled() ? 'Key removed. Back to the free daily calendar invites' : 'Key removed');
 }
 
 function saveSettings(e) {

@@ -222,3 +222,7 @@ html:not(.is-live) .btn[data-install]{background:#fff;color:var(--brand);border-
 html:not(.is-live) .btn[data-install]:hover{background:#fff;transform:none}
 html.is-live .notice{display:none}
 .hero .notice{margin:4px auto 10px}
+
+/* own-key page: mark the current page in the nav */
+.nav nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+/* phones (≤900px) hide the nav links, as before; the footer links to own-key.html on every page */

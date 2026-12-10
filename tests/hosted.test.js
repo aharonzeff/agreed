@@ -169,7 +169,7 @@ t('hex and quotaShard', () => {
 });
 t('limit messages are friendly and offer the own-key way out', () => {
   const u = Core.limitMessage('user', 10, '02:00');
-  assert.ok(/all 10 free AI checks for today/.test(u) && /02:00 your time/.test(u) && /add your own Gemini API key/.test(u), u);
+  assert.ok(/all 10 of today\'s free calendar invites/.test(u) && /02:00 your time/.test(u) && /add your own Gemini API key/.test(u), u);
   const g = Core.limitMessage('global', 10, '02:00');
   assert.ok(/used up for today/.test(g) && /add your own Gemini API key/.test(g), g);
 });
@@ -195,7 +195,7 @@ t('hosted on: first run needs no key, explains what is sent, and sends nothing b
   args2.length = 0; let out = card(api.onHomepage({}));
   assert.ok(!texts().includes('TextInput:geminiKey'), 'no key field on first run');
   assert.ok(texts().includes('TextButton:Turn on Agreed') && /Google.s Gemini API/.test(out) && /doesn.t use it to train/.test(out), out.slice(0, 600));
-  assert.ok(/10 free AI checks a day/.test(out) && texts().includes('TextButton:Use my own Gemini key instead'));
+  assert.ok(/10 free calendar invites a day/.test(out) && texts().includes('TextButton:Use my own Gemini key instead'));
   const n0 = calls.length;
   out = openThread();
   assert.strictEqual(calls.length, n0, 'Gemini called before consent');
@@ -245,8 +245,8 @@ t('10 per user per day: the 11th check shows the friendly limit card with Add my
   const n0 = calls.length;
   const out = openThread();
   assert.strictEqual(calls.length, n0, 'Gemini called over the limit');
-  assert.ok(out.includes('Free checks used up for today'), out.slice(0, 300));
-  assert.ok(/all 10 free AI checks for today/.test(out) && /02:00 your time/.test(out));
+  assert.ok(out.includes('Free calendar invites used up for today'), out.slice(0, 300));
+  assert.ok(/all 10 of today\'s free calendar invites/.test(out) && /02:00 your time/.test(out));
   assert.ok(texts().includes('TextButton:Add my own key'), texts());
   assert.ok(texts().includes('TextButton:Send invite') || /fill in the invite by hand/.test(out), 'manual form still offered');
   assert.strictEqual(usedBy('alex@acme.example'), 10);
@@ -276,11 +276,11 @@ t('own key takes priority: no free check used, works even when the free checks a
 });
 t('removing the own key goes back to the free checks (not the setup card)', () => {
   args2.length = 0; const out = card(api.removeKey({}));
-  assert.ok(/Back to the free daily checks/.test(out), out.slice(-300));
+  assert.ok(/Back to the free daily calendar invites/.test(out), out.slice(-300));
   assert.ok(out.includes('Agreed\'s included AI (free)') && texts().includes('TextButton:Add your own key'));
   assert.ok(!texts().includes('SelectionInput:set_keytype'), 'no key-type radio without an own key');
   args2.length = 0; card(api.showChangeKey({}));
-  assert.ok(texts().includes('TextInput:geminiKey') && /unlimited checks/.test(texts()));
+  assert.ok(texts().includes('TextInput:geminiKey') && /unlimited calendar invites/.test(texts()));
 });
 t('a failed hosted call gives the check back and never marks the user\'s key as broken', () => {
   as('erin@third.example');
@@ -314,7 +314,7 @@ t('global daily cap stops free checks for everyone, with its own message', () =>
   const n0 = calls.length;
   const out = openThread();
   assert.strictEqual(calls.length, n0);
-  assert.ok(out.includes('Free checks paused for today') && /used up for today/.test(out), out.slice(0, 300));
+  assert.ok(out.includes('Free calendar invites paused for today') && /used up for today/.test(out), out.slice(0, 300));
   assert.ok(texts().includes('TextButton:Add my own key'));
   delete script.HOSTED_DAILY_GLOBAL_CAP;
 });
@@ -322,7 +322,7 @@ t('per-user limit is configurable; 0 turns free checks off', () => {
   as('hana@sixth.example');
   script.HOSTED_DAILY_PER_USER = '1';
   openThread();
-  assert.ok(openThread().includes('Free checks used up for today'));
+  assert.ok(openThread().includes('Free calendar invites used up for today'));
   script.HOSTED_DAILY_PER_USER = '0';
   as('ivan@seventh.example');
   const n0 = calls.length;

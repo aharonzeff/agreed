@@ -780,10 +780,10 @@ var Core = (function () {
    */
   function limitMessage(reason, perUser, resetLocal) {
     var back = resetLocal ? ' They come back at ' + resetLocal + ' your time (midnight UTC).' : ' They come back at midnight UTC.';
-    var own = ' For unlimited checks right now, add your own Gemini API key in the control panel. It takes about a minute, and your key is then used instead.';
-    if (reason === 'user') return 'You\'ve used all ' + perUser + ' free AI checks for today.' + back + own;
-    if (reason === 'global') return 'Agreed\'s free AI checks are used up for today. There is a daily total so the add-on can stay free for everyone.' + back + own;
-    return 'Free AI checks are switched off right now.' + own;
+    var own = ' For unlimited calendar invites right now, add your own Gemini API key in the control panel. It takes about a minute, and your key is then used instead.';
+    if (reason === 'user') return 'You\'ve used all ' + perUser + ' of today\'s free calendar invites.' + back + own;
+    if (reason === 'global') return 'Agreed\'s free calendar invites are used up for today. There is a daily total so the add-on can stay free for everyone.' + back + own;
+    return 'Free calendar invites are switched off right now.' + own;
   }
 
   /** The UTC day key (YYYYMMDD) n days before the day of ms. */

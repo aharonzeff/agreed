@@ -55,7 +55,8 @@ t('install buttons carry both states and no hard-coded listing URL', () => {
 t('the home page tells the one-click story and keeps the self-host path', () => {
   const idx = read('index.html');
   assert.ok(/Install from Google Workspace Marketplace/.test(idx));
-  assert.ok(/10 free AI checks/.test(idx) && /own Gemini key/.test(idx));
+  assert.ok(/10 daily calendar invites/.test(idx) && /own Gemini key/.test(idx));
+  assert.ok(!/AI checks/.test(idx), 'old "AI checks" wording is back on the home page');
   assert.ok(/Turn on Agreed/.test(idx) && /paid plan/.test(idx));
   assert.ok(/href="self-host\.html"/.test(idx));
   assert.ok(!/Install it free in about 5 minutes/.test(idx), 'old manual-install headline still on the home page');
@@ -68,6 +69,26 @@ t('no keys, secrets or the work address anywhere on the site', () => {
     const s = fs.readFileSync(path.join(site, f), 'utf8');
     assert.ok(!/AIza[0-9A-Za-z_-]{30,}/.test(s), f + ' looks like it has an API key');
     assert.ok(!/fiveblocks/i.test(s), f + ' mentions the work address');
+  });
+});
+t('own-key.html exists and every page links it from the header nav (and the footer)', () => {
+  assert.ok(pages.includes('own-key.html'), 'missing own-key.html');
+  pages.forEach(p => {
+    const h = read(p);
+    const nav = (h.match(/<nav aria-label="Main">[\s\S]*?<\/nav>/) || [''])[0];
+    assert.ok(/<a href="own-key\.html"[^>]*>Own Gemini key<\/a>/.test(nav), p + ' header has no Own Gemini key link');
+    const foot = (h.match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    assert.ok(/href="own-key\.html"/.test(foot), p + ' footer has no own-key link');
+  });
+  const idx = read('index.html');
+  assert.ok(/Why is it limited to 10 calendar invites a day\?/.test(idx), 'FAQ about the daily limit missing');
+  assert.ok((idx.match(/href="own-key\.html"/g) || []).length >= 4, 'home page should link own-key from nav, Free section, FAQ and footer');
+});
+t('the free allowance is called "calendar invites" everywhere on the site', () => {
+  pages.forEach(p => {
+    const h = read(p);
+    assert.ok(!/(free|unlimited|included|daily)\s+(AI\s+)?checks\b/i.test(h), p + ' still says "free/unlimited/included checks"');
+    assert.ok(!/AI checks/i.test(h), p + ' still says "AI checks"');
   });
 });
 console.log('\n' + ok + ' site tests passed');
