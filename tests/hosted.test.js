@@ -297,6 +297,18 @@ t('a failed hosted call gives the check back and never marks the user\'s key as 
   assert.strictEqual(total(), t0);
   reply = () => ({ code: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(fakeModel) }] } }] }) });
 });
+t('hosted 402 (depleted prepay credits) shows an honest billing card, not "Gemini is busy"', () => {
+  as('gina@fifth.example');
+  reply = () => ({ code: 402, text: JSON.stringify({ error: { code: 402, status: 'RESOURCE_EXHAUSTED', message: 'Your prepayment credits are depleted.' } }) });
+  const t0 = total();
+  const out = openThread();
+  assert.ok(out.includes('Gemini billing credits used up'), out.slice(0, 300));
+  assert.ok(/billing credits that pay for it are used up/.test(out), out.slice(0, 600));
+  assert.ok(!out.includes('Gemini is busy'), 'must not be reported as busy');
+  assert.ok(texts().includes('TextButton:Add my own key'));
+  assert.strictEqual(total(), t0);
+  reply = () => ({ code: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(fakeModel) }] } }] }) });
+});
 t('lock contention: a busy lock fails safe (no Gemini call, no count), then works', () => {
   lock.busy = true;
   const n0 = calls.length, t0 = total();

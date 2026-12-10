@@ -680,7 +680,7 @@ var Core = (function () {
 
   /**
    * Maps a Gemini API HTTP failure to a friendly, typed error.
-   * Returns {kind, message, retry}. kind: invalid_key | quota | busy | blocked | bad_model | network | unknown.
+   * Returns {kind, message, retry}. kind: invalid_key | billing | quota | busy | blocked | bad_model | network | unknown.
    */
   function classifyGeminiError(code, bodyText) {
     var body = String(bodyText || ''), status = '', reason = '', msg = '';
@@ -695,6 +695,12 @@ var Core = (function () {
         code === 401 || (code === 403 && /permission_denied|api_key|referer|blocked/.test(all) && !/billing/.test(all))) {
       return { kind: 'invalid_key', retry: false,
         message: 'Your Gemini API key was rejected. It may be mistyped, deleted, or restricted. Open the control panel and paste a fresh key from Google AI Studio.' };
+    }
+    // Since Sep 2026 a depleted Prepay balance returns 402 with status RESOURCE_EXHAUSTED. Check it before the
+    // quota test, or it looks like a temporary rate limit ("busy"). Retrying won't help until credits are added.
+    if (code === 402 || /prepayment credits are depleted|prepay credit balance is depleted|payment required/.test(all)) {
+      return { kind: 'billing', retry: false,
+        message: 'The Gemini API says the prepayment credits for this key are depleted.' };
     }
     if (code === 429 || /resource_exhausted|quota|rate limit/.test(all)) {
       return { kind: 'quota', retry: true,

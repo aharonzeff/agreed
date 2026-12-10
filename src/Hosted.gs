@@ -147,6 +147,7 @@ var Hosted = {
     var c = code === 0 ? { kind: 'network' } : Core.classifyGeminiError(code, text);
     var kind, msg;
     if (c.kind === 'network') { kind = 'network'; msg = 'Couldn\'t reach Google\'s Gemini service. Check your connection and tap Re-check.'; }
+    else if (c.kind === 'billing') { kind = 'billing'; msg = 'Agreed\'s included AI can\'t run right now because the Gemini billing credits that pay for it are used up. Trying again won\'t help until they are added. You can add your own Gemini API key in the control panel for unlimited use.'; }
     else if (c.kind === 'busy' || c.kind === 'quota') { kind = 'busy'; msg = 'Google\'s Gemini service is busy right now. Tap Re-check in a moment.'; }
     else if (c.kind === 'unknown') { kind = 'unknown'; msg = 'The AI request failed (HTTP ' + code + '). Tap Re-check to try again.'; }
     else { kind = 'hosted_down'; msg = 'Agreed\'s included AI isn\'t working right now. Try again later, or add your own Gemini API key in the control panel.'; }

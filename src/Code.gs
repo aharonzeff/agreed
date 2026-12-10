@@ -46,7 +46,7 @@ function onGmailMessageOpen(e) {
  * content (subjects, evidence, addresses, times) is redacted and only state fields are kept.
  */
 var LOG_SAFE_KEYS = ['state', 'status', 'modelStatus', 'reason', 'backend', 'kind', 'ok', 'force', 'messages', 'confidence',
-  'slots', 'invite_sender', 'outcome'];
+  'slots', 'invite_sender', 'outcome', 'http'];
 function log_(what, obj) {
   try {
     var hosted = false;

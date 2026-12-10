@@ -335,6 +335,14 @@ t('classifyGeminiError: invalid key, quota, busy, model, region, unknown', () =>
   assert.strictEqual(Core.classifyGeminiError(400, JSON.stringify({ error: { status: 'FAILED_PRECONDITION', message: 'User location is not supported' } })).kind, 'blocked');
   const u = Core.classifyGeminiError(418, 'teapot'); assert.strictEqual(u.kind, 'unknown'); assert.ok(u.message.includes('418'));
 });
+t('classifyGeminiError: 402 depleted prepay credits is billing, not quota or busy', () => {
+  const body = JSON.stringify({ error: { code: 402, status: 'RESOURCE_EXHAUSTED',
+    message: 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing.' } });
+  const c = Core.classifyGeminiError(402, body);
+  assert.strictEqual(c.kind, 'billing'); assert.strictEqual(c.retry, false);
+  // a plain 429 rate limit is still quota
+  assert.strictEqual(Core.classifyGeminiError(429, JSON.stringify({ error: { status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded' } })).kind, 'quota');
+});
 t('remindersFor maps the control panel choice to a Calendar reminders resource', () => {
   assert.deepStrictEqual(Core.remindersFor('default'), { useDefault: true });
   assert.deepStrictEqual(Core.remindersFor(undefined), { useDefault: true });

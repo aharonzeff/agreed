@@ -157,7 +157,9 @@ var Gas = {
       r = Gas.geminiFetch_(Hosted.key_(), Hosted.model(), body);
       if (r.code !== 200) {
         Hosted.release(res.ticket);   // a failed call doesn't use up a free check
-        throw Hosted.hostedError_(r.code, r.text);
+        var herr = Hosted.hostedError_(r.code, r.text);
+        log_('gemini http', { backend: 'hosted', http: r.code, kind: herr.kind });   // status + kind only: no key, no body
+        throw herr;
       }
     } else {
       Settings.bumpUsage();
@@ -165,6 +167,7 @@ var Gas = {
       if (r.code === 200) Stats.recordOwnCheck();   // publisher stats (hosted deployments only)
       if (r.code !== 200) {
         var err = Gas.geminiError_(r.code, r.text);
+        log_('gemini http', { backend: 'own', http: r.code, kind: err.kind });   // status + kind only: no key, no body
         if (err.kind === 'invalid_key' || err.kind === 'quota' || err.kind === 'bad_model') Settings.setKeyStatus(err.kind, '');
         throw err;
       }
